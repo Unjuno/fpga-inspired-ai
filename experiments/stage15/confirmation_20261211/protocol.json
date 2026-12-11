@@ -1,0 +1,52 @@
+{
+  "seeds": [
+    1501,
+    1502,
+    1503
+  ],
+  "sizes": [
+    [
+      168,
+      3
+    ],
+    [
+      288,
+      6
+    ]
+  ],
+  "steps": 120,
+  "batch": 2,
+  "context": 64,
+  "vocab": 2048,
+  "methods": [
+    "dense",
+    "narrow",
+    "mapped_scratch",
+    "late",
+    "progressive",
+    "guarded"
+  ],
+  "schedule": {
+    "late": [
+      96
+    ],
+    "progressive": [
+      24,
+      48,
+      72
+    ],
+    "guarded": [
+      24,
+      48,
+      72,
+      96
+    ]
+  },
+  "target": "All attention shared KV rank D/4; first third FFN dense, others affine rank D/4.",
+  "guard": "Choose remaining group with lowest validation NLL delta; accept iff <=0.05 nat/token; no forced completion.",
+  "calibration": "Four train-only batches, ridge fit then SVD for FFN, stacked KV weight SVD.",
+  "optimizer": "AdamW lr .002 first 96 steps, .001 thereafter; weight decay .01, grad clip 1; retain unchanged parameter optimizer state.",
+  "pass": "Target topology attained, NLL <= dense +0.05, training time including selection and conversion <=0.9*dense, NLL <= parameter-matched narrow.",
+  "timing": "CPU one thread FP32; common monitor/test evaluation excluded; all selection and conversion costs included; randomized method order; fixed seeds, exploratory.",
+  "timing_amendment": "After first 168/1501 run, lazy Adam initialization and timing instability were observed. Archive pilot unchanged; re-run all planned cells with a disposable 3-step dense warm-up and CPU affinity 0. Learning data, methods, thresholds and seeds unchanged."
+}
