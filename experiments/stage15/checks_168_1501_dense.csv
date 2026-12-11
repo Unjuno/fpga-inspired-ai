@@ -1,0 +1,2 @@
+D,N,seed,mode,decode_error,argmax_match,causal_error,final_shape_ok
+168,3,1501,dense,4.76837158203125e-06,1,0.0,True

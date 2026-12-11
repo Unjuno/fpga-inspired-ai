@@ -1,0 +1,2 @@
+D,N,seed,mode,decode_error,argmax_match,causal_error,final_shape_ok
+168,3,1502,progressive,4.291534423828125e-06,1,0.0,True

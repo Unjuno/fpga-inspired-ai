@@ -31,7 +31,7 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 | 12 | Streaming attention, KV buffers and cross-entropy |
 | 13 | Jointly optimized Transformer and architecture reuse |
 | 14 | Cross-scale transfer, scratch training versus conversion |
-| 15 | Progressive reconfiguration during training |
+| 15 | [Progressive reconfiguration during training — exploratory FAIL](experiments/stage15/README.md) |
 
 ## Findings and limitations
 

@@ -1,0 +1,2 @@
+D,N,seed,mode,width,initial_params,final_params,final_forward_mac_per_token,train_forward_mac,reconfig_forward_mac,train_tokens,train_sec,reconfig_sec,total_sec,wall_sec,test_nll,test_ppl,test_acc,test_tokens,reconfig_events
+168,3,1502,mapped,168,766248,766248,750792,13838598144,0,18432,2.3853001260013116,0.0,2.3853001260013116,2.669552491000104,3.8978585402170816,49.29676894288819,0.2600911458333333,3072,0

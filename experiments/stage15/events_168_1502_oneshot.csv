@@ -1,0 +1,2 @@
+D,N,seed,mode,step,chosen,remaining,pre_val_nll,post_val_nll,delta,sec,cal_tokens,selection_val_tokens,extra_forward_mac,optimizer_state_preserved_params,optimizer_state_new_params,mac_before,mac_after
+168,3,1502,oneshot,72,2;1;0,0,4.375324845314026,4.375163276990254,-0.00016156832377145491,0.11141489700003149,512,1536,1925984256,502824,263424,1054200,750792
