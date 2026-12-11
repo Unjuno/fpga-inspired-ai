@@ -1,0 +1,5 @@
+projection seed 7 elapsed 2.263
+projection seed 15 elapsed 4.59
+projection seed 23 elapsed 6.824
+projection seed 31 elapsed 9.207
+{'rows': 1536, 'conditions': 384, 'seconds': 9.213295450000032}

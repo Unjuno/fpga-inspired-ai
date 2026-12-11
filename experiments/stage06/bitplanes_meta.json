@@ -1,0 +1,11 @@
+{
+  "synthetic": {
+    "rows": 720,
+    "conditions": 144,
+    "seconds": 13.90090039000006
+  },
+  "real": {
+    "rows": 72,
+    "seconds": 2.1382516849998865
+  }
+}

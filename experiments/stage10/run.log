@@ -1,0 +1,22 @@
+801 skip_learned NLL 2.9705 MAC 14090 train 1.089
+801 shared_learned NLL 2.8418 MAC 14256 train 1.165
+801 flat_frozen NLL 2.8614 MAC 14112 train 0.993
+801 dense NLL 2.814 MAC 27648 train 0.876
+801 static48 NLL 2.8406 MAC 13824 train 0.786
+801 flat_learned NLL 2.852 MAC 14112 train 1.063
+finished 801
+802 shared_learned NLL 2.826 MAC 14256 train 1.142
+802 static48 NLL 2.8226 MAC 13824 train 0.842
+802 skip_learned NLL 2.9455 MAC 13969 train 1.093
+802 flat_frozen NLL 2.8367 MAC 14112 train 1.019
+802 dense NLL 2.7954 MAC 27648 train 0.956
+802 flat_learned NLL 2.8357 MAC 14112 train 1.096
+finished 802
+803 skip_learned NLL 3.0038 MAC 13530 train 1.08
+803 flat_learned NLL 2.9211 MAC 14112 train 1.267
+803 shared_learned NLL 2.9114 MAC 14256 train 1.17
+803 static48 NLL 2.9085 MAC 13824 train 0.888
+803 dense NLL 2.8823 MAC 27648 train 0.935
+803 flat_frozen NLL 2.9272 MAC 14112 train 1.104
+finished 803
+DONE 28.9216602280012

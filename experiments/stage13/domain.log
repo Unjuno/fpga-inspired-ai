@@ -1,0 +1,12 @@
+domain {'seed': 1101, 'name': 'dense', 'nll': 3.4148813088734946, 'ppl': 30.41333941981496, 'acc': 0.2970377604166667, 'tokens': 12288}
+domain {'seed': 1101, 'name': 'integrated_stream', 'nll': 3.427987039089203, 'ppl': 30.81455178906971, 'acc': 0.2952473958333333, 'tokens': 12288}
+domain {'seed': 1101, 'name': 'mqa_uniform', 'nll': 3.53141713142395, 'ppl': 34.17236004268752, 'acc': 0.2840983072916667, 'tokens': 12288}
+domain {'seed': 1101, 'name': 'latent_uniform', 'nll': 3.472328007221222, 'ppl': 32.211644165276, 'acc': 0.2857259114583333, 'tokens': 12288}
+domain {'seed': 1102, 'name': 'dense', 'nll': 3.468837320804596, 'ppl': 32.09939943608098, 'acc': 0.2823079427083333, 'tokens': 12288}
+domain {'seed': 1102, 'name': 'integrated_stream', 'nll': 3.47873055934906, 'ppl': 32.4185425281684, 'acc': 0.2802734375, 'tokens': 12288}
+domain {'seed': 1102, 'name': 'mqa_uniform', 'nll': 3.5668970346450806, 'ppl': 35.40655720071505, 'acc': 0.2721354166666667, 'tokens': 12288}
+domain {'seed': 1102, 'name': 'latent_uniform', 'nll': 3.5399984320004783, 'ppl': 34.46686514678695, 'acc': 0.2740885416666667, 'tokens': 12288}
+domain {'seed': 1103, 'name': 'dense', 'nll': 3.646813154220581, 'ppl': 38.352248388627395, 'acc': 0.279541015625, 'tokens': 12288}
+domain {'seed': 1103, 'name': 'integrated_stream', 'nll': 3.6514822244644165, 'ppl': 38.53173642541571, 'acc': 0.2760416666666667, 'tokens': 12288}
+domain {'seed': 1103, 'name': 'mqa_uniform', 'nll': 3.728806436061859, 'ppl': 41.62939115966481, 'acc': 0.2696126302083333, 'tokens': 12288}
+domain {'seed': 1103, 'name': 'latent_uniform', 'nll': 3.7021660208702087, 'ppl': 40.53500901622287, 'acc': 0.271728515625, 'tokens': 12288}

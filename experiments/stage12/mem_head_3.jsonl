@@ -1,0 +1,3 @@
+{"task": "head", "method": "dense", "rep": 3, "initial_peak_kib": 295164, "final_peak_kib": 478864, "additional_peak_kib": 183700}
+{"task": "head", "method": "vocab512", "rep": 3, "initial_peak_kib": 295268, "final_peak_kib": 326972, "additional_peak_kib": 31704}
+{"task": "head", "method": "token64", "rep": 3, "initial_peak_kib": 295156, "final_peak_kib": 339392, "additional_peak_kib": 44236}

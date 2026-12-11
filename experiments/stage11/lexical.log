@@ -1,0 +1,9 @@
+independent cases 9180
+lexical vocab 2048 sizes [('train', 577351), ('val', 102518), ('test', 48741)]
+trained 1101 3.646710514000006
+evaluated 1101
+trained 1102 3.2954766459999973
+evaluated 1102
+trained 1103 3.3888366630000064
+evaluated 1103
+DONE lexical 32.25316684699999

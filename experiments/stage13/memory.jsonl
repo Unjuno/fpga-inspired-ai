@@ -1,0 +1,9 @@
+{"seed": 1101, "name": "dense", "base_kib": 325172, "peak_kib": 357336, "additional_kib": 32164, "loss": 11.057601928710938}
+{"seed": 1101, "name": "dense_stream", "base_kib": 325380, "peak_kib": 339888, "additional_kib": 14508, "loss": 11.05760383605957}
+{"seed": 1101, "name": "integrated_stream", "base_kib": 325656, "peak_kib": 337768, "additional_kib": 12112, "loss": 11.2716646194458}
+{"seed": 1102, "name": "dense", "base_kib": 325272, "peak_kib": 357456, "additional_kib": 32184, "loss": 11.021310806274414}
+{"seed": 1102, "name": "dense_stream", "base_kib": 325412, "peak_kib": 339700, "additional_kib": 14288, "loss": 11.021308898925781}
+{"seed": 1102, "name": "integrated_stream", "base_kib": 325556, "peak_kib": 337916, "additional_kib": 12360, "loss": 11.072003364562988}
+{"seed": 1103, "name": "dense", "base_kib": 325116, "peak_kib": 357332, "additional_kib": 32216, "loss": 11.468202590942383}
+{"seed": 1103, "name": "dense_stream", "base_kib": 325544, "peak_kib": 340028, "additional_kib": 14484, "loss": 11.468202590942383}
+{"seed": 1103, "name": "integrated_stream", "base_kib": 325436, "peak_kib": 337740, "additional_kib": 12304, "loss": 11.443632125854492}

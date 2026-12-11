@@ -1,0 +1,2359 @@
+{
+  "numpy_docs": {
+    "package": "numpy",
+    "kind": "docs",
+    "splits": {
+      "train": {
+        "chars": 434394,
+        "groups": [
+          "__init__",
+          "_array_api_info",
+          "_globals",
+          "_pyinstaller",
+          "_typing",
+          "_utils",
+          "conftest",
+          "ctypeslib",
+          "doc",
+          "dtypes",
+          "exceptions",
+          "f2py",
+          "fft",
+          "matlib",
+          "matrixlib",
+          "polynomial",
+          "random",
+          "typing"
+        ],
+        "sha256": "369a2320373ec86147af8821262cb66efba3833249c31370f20bec89a75d950a"
+      },
+      "val": {
+        "chars": 849563,
+        "groups": [
+          "__config__",
+          "_core",
+          "_pytesttester",
+          "lib"
+        ],
+        "sha256": "ab22f20865f221d77d6113a1208005fd5fae82b9a6c76ac32c0c52caf3a443d2"
+      },
+      "test": {
+        "chars": 233876,
+        "groups": [
+          "_distributor_init",
+          "_expired_attrs_2_0",
+          "core",
+          "linalg",
+          "ma"
+        ],
+        "sha256": "33b9a0c6ad352ad9ce8aa184d1f057407b6a0d0707ed777a2907b810096e3d9a"
+      }
+    },
+    "files": [
+      {
+        "file": "__config__.py",
+        "group": "__config__",
+        "chars": 701,
+        "sha256": "86ff0f4375bfdc7a3f157052eb0a0e35474cdc3937cb43705016db593c7a0093"
+      },
+      {
+        "file": "__init__.py",
+        "group": "__init__",
+        "chars": 3340,
+        "sha256": "bfe9dc87e092c47759029065af700f249339e02dbaddffcd581030e34fd5b284"
+      },
+      {
+        "file": "_array_api_info.py",
+        "group": "_array_api_info",
+        "chars": 5221,
+        "sha256": "39a5cb0ed450c3349100288a7f45cf0d3a93e460af434ab54b6609ba578a6311"
+      },
+      {
+        "file": "_core/__init__.py",
+        "group": "_core",
+        "chars": 194,
+        "sha256": "8507a96024ba5ea7151174cb107c542c2c634e055a45868d0bf8d028d5c6c918"
+      },
+      {
+        "file": "_core/_add_newdocs.py",
+        "group": "_core",
+        "chars": 362,
+        "sha256": "4813de2bda3c1eba152c25d2a4c67ddb544a394e754988845ee9021951a4969b"
+      },
+      {
+        "file": "_core/_add_newdocs_scalars.py",
+        "group": "_core",
+        "chars": 185,
+        "sha256": "b44446ac3ea3c68fa41e6a2039231f6fd2cb9e08fa2ba9550ac3ffbf775defcd"
+      },
+      {
+        "file": "_core/_asarray.py",
+        "group": "_core",
+        "chars": 2181,
+        "sha256": "5a068966e5db86d691976c17a1e4f9b3095b8637bfe089291fb4cbb03c89f529"
+      },
+      {
+        "file": "_core/_dtype.py",
+        "group": "_core",
+        "chars": 1667,
+        "sha256": "4912f4b6a3b180d7eccc6d5451b550db41e8f750528671cb6e7eb56fed010bdd"
+      },
+      {
+        "file": "_core/_dtype_ctypes.py",
+        "group": "_core",
+        "chars": 846,
+        "sha256": "4d15d322ca31b0accf53a02c64cc1fbdba825827248cbc703a47b927f5fc10ad"
+      },
+      {
+        "file": "_core/_exceptions.py",
+        "group": "_core",
+        "chars": 521,
+        "sha256": "03b0d1b4c86e3eb4b8bb9965a2c091b20b493762d77bbe378216189c2d788033"
+      },
+      {
+        "file": "_core/_internal.py",
+        "group": "_core",
+        "chars": 4170,
+        "sha256": "c82aae2d8e0f70be7bdab5b1a3cbc42e80dd374cea79535de052c5efed794f8a"
+      },
+      {
+        "file": "_core/_machar.py",
+        "group": "_core",
+        "chars": 3240,
+        "sha256": "1b675ab6dc7fcc9193f8e72a8c8d8a9f07614747ffd5dcd9676010d06b448987"
+      },
+      {
+        "file": "_core/_methods.py",
+        "group": "_core",
+        "chars": 119,
+        "sha256": "935e3aea39dc8044956040a5d49d489a5ce850687eef19b9dc42522faa3364d8"
+      },
+      {
+        "file": "_core/_string_helpers.py",
+        "group": "_core",
+        "chars": 1943,
+        "sha256": "b675adb4a73e5ff489e409bc8fcd504f6967de241159cf81b222907318dc9006"
+      },
+      {
+        "file": "_core/_type_aliases.py",
+        "group": "_core",
+        "chars": 603,
+        "sha256": "97d6e80a4f6722bed96d2fe1b94360030570576fc8f6c7964d164ff5e8259106"
+      },
+      {
+        "file": "_core/_ufunc_config.py",
+        "group": "_core",
+        "chars": 10122,
+        "sha256": "77bd34757c2ffcf8b73a82396e47f012806da781c1d46396f163783d1bb30e76"
+      },
+      {
+        "file": "_core/arrayprint.py",
+        "group": "_core",
+        "chars": 23612,
+        "sha256": "170e43d077e5b5e31ff6614a6b110d946a40b0501f4688b8a113ca35b6afd62f"
+      },
+      {
+        "file": "_core/cversions.py",
+        "group": "_core",
+        "chars": 123,
+        "sha256": "51b672374efa49bc5fc6d65cc438739381d86df542d0260a6b60ebdc75e32482"
+      },
+      {
+        "file": "_core/defchararray.py",
+        "group": "_core",
+        "chars": 21331,
+        "sha256": "aaf7d0c09f89f2dbaf8bc45b2e5a5b9c586741e9851dfc07f6a9e9991d738b0b"
+      },
+      {
+        "file": "_core/einsumfunc.py",
+        "group": "_core",
+        "chars": 23592,
+        "sha256": "ca656bd63a9dd3bbf202e9793a2a04551e0737adfc0676b08888a56d81b5d77b"
+      },
+      {
+        "file": "_core/fromnumeric.py",
+        "group": "_core",
+        "chars": 109184,
+        "sha256": "27fc8dd664af04361138637cf5dcfbb39ccf9701584dfd646d7207d637c0e496"
+      },
+      {
+        "file": "_core/function_base.py",
+        "group": "_core",
+        "chars": 11741,
+        "sha256": "ebaef720d7b5d1710889d3d82bd7b744675656bda548795785625dd92f4a51d9"
+      },
+      {
+        "file": "_core/getlimits.py",
+        "group": "_core",
+        "chars": 6399,
+        "sha256": "4b2ba2e03053e9f739ce69adf6d77466cec25d4dd63f3a59ab0c999b21dad603"
+      },
+      {
+        "file": "_core/memmap.py",
+        "group": "_core",
+        "chars": 6560,
+        "sha256": "8a6a648aa2849808f18176be2606364c824b279023813154530f9a7daa12995a"
+      },
+      {
+        "file": "_core/multiarray.py",
+        "group": "_core",
+        "chars": 44756,
+        "sha256": "ae592895090326ad8281cd2870b1b8587570fa440991eb94d626c3fe926df74f"
+      },
+      {
+        "file": "_core/numeric.py",
+        "group": "_core",
+        "chars": 51706,
+        "sha256": "e02d4c281559c786e81eefabc077c187cb30ae66ea9dd34e03fbabbee6535099"
+      },
+      {
+        "file": "_core/numerictypes.py",
+        "group": "_core",
+        "chars": 8432,
+        "sha256": "6af64fa304f7957e6bf36f9a601942db947ad09cbf247b38b16cbb5c8929f92c"
+      },
+      {
+        "file": "_core/overrides.py",
+        "group": "_core",
+        "chars": 1610,
+        "sha256": "c97fe6d3d5cecd3fe6745d575231803600ae638506af5ef9ab5dbafbf634d4d2"
+      },
+      {
+        "file": "_core/printoptions.py",
+        "group": "_core",
+        "chars": 260,
+        "sha256": "7aaa41e8b8366b579fd469b81961c38dee867fae520f20b4ef874759a178117a"
+      },
+      {
+        "file": "_core/records.py",
+        "group": "_core",
+        "chars": 13350,
+        "sha256": "027d4afc78a8d677768c29972f9e6b0c3b0095ad309770db240881160edad6a3"
+      },
+      {
+        "file": "_core/shape_base.py",
+        "group": "_core",
+        "chars": 18054,
+        "sha256": "d987e1ac238924371a0234c2acb0ce327eae84855ddcbca7ce0845025c8309b7"
+      },
+      {
+        "file": "_core/strings.py",
+        "group": "_core",
+        "chars": 29783,
+        "sha256": "d2be62d2fe8cdbb2346b16620a7ec943357bae3b906104dd961eda68e7a8c78b"
+      },
+      {
+        "file": "_core/umath.py",
+        "group": "_core",
+        "chars": 258,
+        "sha256": "a77d5bb7766e7b882d220eda06f6a8f5bc406f9869012ee8f2067626504acbe7"
+      },
+      {
+        "file": "_distributor_init.py",
+        "group": "_distributor_init",
+        "chars": 323,
+        "sha256": "ad0872c63549dabb58901a7d722f54e4f3dc7d0d498e73174badcdb9633b4c02"
+      },
+      {
+        "file": "_expired_attrs_2_0.py",
+        "group": "_expired_attrs_2_0",
+        "chars": 116,
+        "sha256": "a9ffa7128069e5f3b0fb7fbea1250194bc57e7deba3eb2b2979a0ea92a9b001b"
+      },
+      {
+        "file": "_globals.py",
+        "group": "_globals",
+        "chars": 1989,
+        "sha256": "1d3841a47e50f8505e94df444fe8458c1e371d8b2ed3750cde9d6993cefc0f4c"
+      },
+      {
+        "file": "_pyinstaller/hook-numpy.py",
+        "group": "_pyinstaller",
+        "chars": 218,
+        "sha256": "0605f67e67157bdea7f2fc33823e1f7493d506ed7caf62facf020b0396eb2608"
+      },
+      {
+        "file": "_pytesttester.py",
+        "group": "_pytesttester",
+        "chars": 3035,
+        "sha256": "5ee8667cee32b3e5a0da609b1390caf4be1503ab3ee79eed5eaa66f6f42d1277"
+      },
+      {
+        "file": "_typing/_add_docstring.py",
+        "group": "_typing",
+        "chars": 370,
+        "sha256": "e41d24d2f56ee9a8da3ec9ef9f54813aed42e0936c97e506937bc1ac839482e6"
+      },
+      {
+        "file": "_typing/_extended_precision.py",
+        "group": "_typing",
+        "chars": 216,
+        "sha256": "de2ad652810768710bc953263bf65a12b98e32de8acbc77d283812556af7e94c"
+      },
+      {
+        "file": "_typing/_nbit_base.py",
+        "group": "_typing",
+        "chars": 1507,
+        "sha256": "48eb95de52421f62b877298f5d487a820378acfe17217737692ac6dc3b3be0d0"
+      },
+      {
+        "file": "_typing/_nested_sequence.py",
+        "group": "_typing",
+        "chars": 1104,
+        "sha256": "4d68c3b6ceecc9a64e8d7ff24825b4e4b5d0863e6b01a3a049968585394b4f16"
+      },
+      {
+        "file": "_utils/__init__.py",
+        "group": "_utils",
+        "chars": 1603,
+        "sha256": "9132055cf1c75d73b41ce5e6ecd423c430d2af80d28e5a5d9d5bd47cd48e3670"
+      },
+      {
+        "file": "_utils/_inspect.py",
+        "group": "_utils",
+        "chars": 3637,
+        "sha256": "3ec443927aa934d218c5908b5fb6c324a543faee40254d12df8139d3deb3c31d"
+      },
+      {
+        "file": "_utils/_pep440.py",
+        "group": "_utils",
+        "chars": 527,
+        "sha256": "88dc6e0c3b895d945c31879f577cbd9829fcdadf62377b6703a83c14b3ff370c"
+      },
+      {
+        "file": "conftest.py",
+        "group": "conftest",
+        "chars": 202,
+        "sha256": "ab230cc20aa6ade4a36d9bf82b5617778f68a769318280cdb9d729b135d300d5"
+      },
+      {
+        "file": "core/__init__.py",
+        "group": "core",
+        "chars": 184,
+        "sha256": "518f5376a6b840517b63713b45de52ada8b70716f64125b8ff2098ff4710ae3f"
+      },
+      {
+        "file": "ctypeslib/_ctypeslib.py",
+        "group": "ctypeslib",
+        "chars": 6595,
+        "sha256": "0888bacda5ef518909255da585061c39b97990cc47098c2f9e93e89fe105fa4b"
+      },
+      {
+        "file": "doc/ufuncs.py",
+        "group": "doc",
+        "chars": 5404,
+        "sha256": "d6cdc987522a67c56b17c66c7d457d600fa24d75912ee1a9603e3eb1123ea280"
+      },
+      {
+        "file": "dtypes.py",
+        "group": "dtypes",
+        "chars": 794,
+        "sha256": "3c5656eb44df050d930ddc635bb66fa4250333abd466d96e9dd6bd5eb4f81e0a"
+      },
+      {
+        "file": "exceptions.py",
+        "group": "exceptions",
+        "chars": 5781,
+        "sha256": "09e5481901de09a4188361c4d3e19616b1e84f2499ffbdfb1e381dbd0fda9d9e"
+      },
+      {
+        "file": "f2py/__init__.py",
+        "group": "f2py",
+        "chars": 1574,
+        "sha256": "a75cf8cd22aeb0950d67fafa3e681d7b6d3d7c6cb84b060575617562813ab830"
+      },
+      {
+        "file": "f2py/_isocbind.py",
+        "group": "f2py",
+        "chars": 358,
+        "sha256": "c72fe157acc152959811eb48309370af5c1ee301685d0767ce0d13479220a23d"
+      },
+      {
+        "file": "f2py/_src_pyf.py",
+        "group": "f2py",
+        "chars": 133,
+        "sha256": "f5dddd5199f5c719c83a4a5d96f54e26d1634197f9f96e7c6933d9f4613c9cb4"
+      },
+      {
+        "file": "f2py/auxfuncs.py",
+        "group": "f2py",
+        "chars": 1707,
+        "sha256": "eb3ca3bb3d497dba2540e1442aaeaf4f02226e17a028a2efe3dc9207dbe44e01"
+      },
+      {
+        "file": "f2py/capi_maps.py",
+        "group": "f2py",
+        "chars": 854,
+        "sha256": "68bbf7742936f9cd94e4eb19993ad0e13a1e113ea8dadec56fc7b726a5528ba9"
+      },
+      {
+        "file": "f2py/cb_rules.py",
+        "group": "f2py",
+        "chars": 307,
+        "sha256": "83febb23a304a29a159aab22b728e8763160b7b30d8af6fcff0df8eb9d1ffa24"
+      },
+      {
+        "file": "f2py/cfuncs.py",
+        "group": "f2py",
+        "chars": 509,
+        "sha256": "186247643f2b0c6a682117b18115cc4e581153540cc67aed87c49f8be6d38669"
+      },
+      {
+        "file": "f2py/common_rules.py",
+        "group": "f2py",
+        "chars": 309,
+        "sha256": "ae30fe857192032cb5d7f621b5b2caf2d3db76a5b1322b8574d8f68afa7d6e1a"
+      },
+      {
+        "file": "f2py/crackfortran.py",
+        "group": "f2py",
+        "chars": 13040,
+        "sha256": "bb1bb95964aa399a437e6d6df9578bffa973bb0839ebff832ac4cf1071fc5716"
+      },
+      {
+        "file": "f2py/f2py2e.py",
+        "group": "f2py",
+        "chars": 924,
+        "sha256": "fa05da6cb7d5a809efd4a30b147c0e0291365fc3ce569eaecf2473e9e1fb463b"
+      },
+      {
+        "file": "f2py/f90mod_rules.py",
+        "group": "f2py",
+        "chars": 306,
+        "sha256": "9b00f90767b4a36b29ac1d6236555d056b6be5c405c852e65773b9456efbddd3"
+      },
+      {
+        "file": "f2py/func2subr.py",
+        "group": "f2py",
+        "chars": 314,
+        "sha256": "e594638e1bd3ee7bcc9c200b6554a065bb633f0262b99627aa18ee809caf6d5a"
+      },
+      {
+        "file": "f2py/rules.py",
+        "group": "f2py",
+        "chars": 810,
+        "sha256": "c7a42de89c7b2f1f2c002e0de8cd8cb409578e9182fe9dfd90d56d36b0acbb32"
+      },
+      {
+        "file": "f2py/symbolic.py",
+        "group": "f2py",
+        "chars": 2235,
+        "sha256": "1631a2c7c7e399cb11d74ffe803cc25c4d3186af59109815bf938bd7b0a21003"
+      },
+      {
+        "file": "f2py/use_rules.py",
+        "group": "f2py",
+        "chars": 322,
+        "sha256": "c1426987a060695ecab850b2d0aad9dd58f9775d76456027245d5f066471a44a"
+      },
+      {
+        "file": "fft/__init__.py",
+        "group": "fft",
+        "chars": 7844,
+        "sha256": "5c2e55463dfe834ceb8e813bddf5b05f4e5dcd7f90cdf776ff14afa53678acbb"
+      },
+      {
+        "file": "fft/_helper.py",
+        "group": "fft",
+        "chars": 4347,
+        "sha256": "21908e109d07056804a7485eb302457a197621fdd25e69d51b8a73552ab87f2d"
+      },
+      {
+        "file": "fft/_pocketfft.py",
+        "group": "fft",
+        "chars": 49913,
+        "sha256": "2ea3e119d8b2a15abbd2ddea176bc382ae9e3762a7fadce29bfc2032ff3a07f8"
+      },
+      {
+        "file": "lib/__init__.py",
+        "group": "lib",
+        "chars": 330,
+        "sha256": "44902bb629488590795935106dd013fba8e23d8d4c0788a9952c1b3eeada74a8"
+      },
+      {
+        "file": "lib/_array_utils_impl.py",
+        "group": "lib",
+        "chars": 753,
+        "sha256": "cd22a7bd407e61983e1daefb4714cd923a547b741a0d2e55084ca6c6ab5888df"
+      },
+      {
+        "file": "lib/_arraypad_impl.py",
+        "group": "lib",
+        "chars": 12918,
+        "sha256": "2fa5847a3cb9c0096c35b0493df7acf7b102d060ebf71e307dcd43c2ac8f2b21"
+      },
+      {
+        "file": "lib/_arraysetops_impl.py",
+        "group": "lib",
+        "chars": 21145,
+        "sha256": "c1a46482030ea26df0b6905c1b1b3f22cfd22225cb282ad61dd83a9f745881ae"
+      },
+      {
+        "file": "lib/_arrayterator_impl.py",
+        "group": "lib",
+        "chars": 2886,
+        "sha256": "e559309ba1bc37b937fa35e84924ede5e9476c5c7b533ea1dad3e3f376ef5888"
+      },
+      {
+        "file": "lib/_datasource.py",
+        "group": "lib",
+        "chars": 11143,
+        "sha256": "b3b6e3c39de072ca7b3fb769649fa21952a21a0d7cfd2fe0119c3c70441bca13"
+      },
+      {
+        "file": "lib/_format_impl.py",
+        "group": "lib",
+        "chars": 15300,
+        "sha256": "9b031e2377a0ae1bfc6615f7ff639d1562d0d259d7e017e6029e4aef1c7b88d0"
+      },
+      {
+        "file": "lib/_function_base_impl.py",
+        "group": "lib",
+        "chars": 104418,
+        "sha256": "78a8a72eac15dfb25e133d680e94d661f0652ccb6f746126dbb02e415b6d0075"
+      },
+      {
+        "file": "lib/_histograms_impl.py",
+        "group": "lib",
+        "chars": 18823,
+        "sha256": "ae139aed7861d5f09dc060159abdf51475cb8065990fccc0edbc0ac1fd321483"
+      },
+      {
+        "file": "lib/_index_tricks_impl.py",
+        "group": "lib",
+        "chars": 17288,
+        "sha256": "73da019b8c5f7be31bbdd7ff8eaed0e5d065962c4a12352d55db6e24944afb2e"
+      },
+      {
+        "file": "lib/_iotools.py",
+        "group": "lib",
+        "chars": 10688,
+        "sha256": "1ad79a69dd3e462d8d6b830f842bf5dcc06c4824e09129b4a5bdf28bb99f4030"
+      },
+      {
+        "file": "lib/_nanfunctions_impl.py",
+        "group": "lib",
+        "chars": 44524,
+        "sha256": "724d0cfa6430d8847cf39eb778f4f21b7f26b9d689dfa7df0b3c9f6d26872901"
+      },
+      {
+        "file": "lib/_npyio_impl.py",
+        "group": "lib",
+        "chars": 41873,
+        "sha256": "06a53d1ac98f52df27e93a6db98a7e16d2cf0ce46339458a2b0804bec4a46a26"
+      },
+      {
+        "file": "lib/_polynomial_impl.py",
+        "group": "lib",
+        "chars": 23819,
+        "sha256": "5446ac658614ed41a9278651d1e31686b8b3e55e5b513df88a69bc5c9f7dbfb8"
+      },
+      {
+        "file": "lib/_scimath_impl.py",
+        "group": "lib",
+        "chars": 11558,
+        "sha256": "c85adc2c481165a1ca8b48b7f9a83fc95765d2e6cff5d454b034a7cc8b488879"
+      },
+      {
+        "file": "lib/_shape_base_impl.py",
+        "group": "lib",
+        "chars": 22847,
+        "sha256": "6968b361a85f0a7ab4a06753eba3cfda513b70256e099167f3477a4b1786c3b5"
+      },
+      {
+        "file": "lib/_stride_tricks_impl.py",
+        "group": "lib",
+        "chars": 10289,
+        "sha256": "f12ed2279324310044999381947bbf92bddeb1796f16d8d073c67dd086b1addd"
+      },
+      {
+        "file": "lib/_twodim_base_impl.py",
+        "group": "lib",
+        "chars": 23920,
+        "sha256": "6b5274aa75c3f57d7c72f9cc56f24fada44ef8d8ab9ba1767bd7c4a41e078da8"
+      },
+      {
+        "file": "lib/_type_check_impl.py",
+        "group": "lib",
+        "chars": 11509,
+        "sha256": "2c53cf5fb6c26bdbdce4b31fb1d2317bb623920ffc66b5630a7bcda085ae5e0b"
+      },
+      {
+        "file": "lib/_ufunclike_impl.py",
+        "group": "lib",
+        "chars": 4281,
+        "sha256": "117c8b2f75971dc1408d9dcb7de009838c932cb9a0196b3a3d2f5f5d377e9cbb"
+      },
+      {
+        "file": "lib/_user_array_impl.py",
+        "group": "lib",
+        "chars": 445,
+        "sha256": "1ad262ba899a271182d595b12e50fa4e7117e68e7dc97923873cb07cb784415a"
+      },
+      {
+        "file": "lib/_utils_impl.py",
+        "group": "lib",
+        "chars": 8061,
+        "sha256": "c2832dc098ed5eb1b4a787e512ef8d68aa8b14f237e971e3b90d0ed4adab46ed"
+      },
+      {
+        "file": "lib/_version.py",
+        "group": "lib",
+        "chars": 1423,
+        "sha256": "1ed193ec43ca4a531f1a1e36ebf8e6384a0f3aa89c8d08fa96fe400badc6c19d"
+      },
+      {
+        "file": "lib/introspect.py",
+        "group": "lib",
+        "chars": 1444,
+        "sha256": "b5c4170bd07b3ae45ff9a3dcbba6b8307bc0b282b5a4ca90d7cd7071d1ff0bc0"
+      },
+      {
+        "file": "lib/mixins.py",
+        "group": "lib",
+        "chars": 3630,
+        "sha256": "f0fd8ef310addd76e9058670ceb5db128865747a6b575e08a6ac0a9143d3fc02"
+      },
+      {
+        "file": "lib/recfunctions.py",
+        "group": "lib",
+        "chars": 23608,
+        "sha256": "1878de65cfb26d95783eaaabbcdff6616fe298b3909bc7026b77d520dbbb2f8b"
+      },
+      {
+        "file": "linalg/__init__.py",
+        "group": "linalg",
+        "chars": 1857,
+        "sha256": "3cf96256a6610692f67edc00b0816f926c0f15a5b0797c1dcffa436c755c8e39"
+      },
+      {
+        "file": "linalg/_linalg.py",
+        "group": "linalg",
+        "chars": 71152,
+        "sha256": "ea2b6d3f7992d2cbd9bbec458c10bb4a85ef743762f034650b127b93c4a82763"
+      },
+      {
+        "file": "ma/__init__.py",
+        "group": "ma",
+        "chars": 1155,
+        "sha256": "7f9874fde9b1348b94866f6621840df3c0646866a1af2d0139732d93127cee0d"
+      },
+      {
+        "file": "ma/core.py",
+        "group": "ma",
+        "chars": 117451,
+        "sha256": "cd4b4f141b86d3473ba0720845133e5d63b08b45af86421366fa592b99353c7b"
+      },
+      {
+        "file": "ma/extras.py",
+        "group": "ma",
+        "chars": 35426,
+        "sha256": "a5f5c27d52717778c6481feab396e6beb187f38f5fde87507e4e22688babd291"
+      },
+      {
+        "file": "ma/mrecords.py",
+        "group": "ma",
+        "chars": 4925,
+        "sha256": "5a42eaacaa00f1f3080eb0286e249e9611391cc4292ffcc4d2c871db82ea85a4"
+      },
+      {
+        "file": "ma/testutils.py",
+        "group": "ma",
+        "chars": 1287,
+        "sha256": "b48a27cb90cc1953c529c02c22441b55d0ee0579b90fcb42ad0ac8e1db0fb58c"
+      },
+      {
+        "file": "matlib.py",
+        "group": "matlib",
+        "chars": 7366,
+        "sha256": "19969234ae25ac8ad16375e81cc742f2403fb2f3630d3fb53acd67bb7ee2c5e9"
+      },
+      {
+        "file": "matrixlib/defmatrix.py",
+        "group": "matrixlib",
+        "chars": 16085,
+        "sha256": "7babbc0c76fa696db84f0343b9fa4adca6e94581d150ab7ce668bf7c56d1628a"
+      },
+      {
+        "file": "polynomial/__init__.py",
+        "group": "polynomial",
+        "chars": 5669,
+        "sha256": "fabe85672ec71206286206ed1080f75dfbd5f6f00a0cf8077e91e5fd83faf3cf"
+      },
+      {
+        "file": "polynomial/_polybase.py",
+        "group": "polynomial",
+        "chars": 15712,
+        "sha256": "2d4a7e0826a2bf81e4e02cc4eb101718890db051f2958f302a722dd59a80ef85"
+      },
+      {
+        "file": "polynomial/chebyshev.py",
+        "group": "polynomial",
+        "chars": 44543,
+        "sha256": "0d1209be2190f2cc8cf665f83aed56fb334bddcf30c626d6e3f20c6b6b6db354"
+      },
+      {
+        "file": "polynomial/hermite.py",
+        "group": "polynomial",
+        "chars": 40392,
+        "sha256": "e8b22ed7103b041c041b84da694e1772fdecacdb1a5b78cac72c4ec7e2e8a7e6"
+      },
+      {
+        "file": "polynomial/hermite_e.py",
+        "group": "polynomial",
+        "chars": 38465,
+        "sha256": "cefda95cce5a445609128dc2e2def6bd1a6a7a4c24f101b094bbc95c1bfb219f"
+      },
+      {
+        "file": "polynomial/laguerre.py",
+        "group": "polynomial",
+        "chars": 39001,
+        "sha256": "12c73c4e897588738fd21d625383ef8825919412b06742dcb0ef2c4d28f020f6"
+      },
+      {
+        "file": "polynomial/legendre.py",
+        "group": "polynomial",
+        "chars": 37528,
+        "sha256": "a04b10cf5fe87316fb5d501ef04f7adb2ecda6a4d3ab72453d908370e6f06286"
+      },
+      {
+        "file": "polynomial/polynomial.py",
+        "group": "polynomial",
+        "chars": 39397,
+        "sha256": "ec4de49c81bc39f618bbca3232a944c44f72eade0b3e182f4977529085e55017"
+      },
+      {
+        "file": "polynomial/polyutils.py",
+        "group": "polynomial",
+        "chars": 11067,
+        "sha256": "8ed4a77c6163f9a7599e3500e438da6c87539809bcb8108b82af5e15f64948d2"
+      },
+      {
+        "file": "random/__init__.py",
+        "group": "random",
+        "chars": 5901,
+        "sha256": "6db51a89c7e235b2ec6227721fbabd6a619bdd405263dbf85b1b439011a60fb9"
+      },
+      {
+        "file": "random/_examples/cffi/parse.py",
+        "group": "random",
+        "chars": 190,
+        "sha256": "8c7c03a01f607fb28f37848f1bfbb69bd35e5fb61278612d9cbf71a6b34cd096"
+      },
+      {
+        "file": "random/_examples/numba/extending_distributions.py",
+        "group": "random",
+        "chars": 1059,
+        "sha256": "e20fe677d43dbf57810a82a5b3911b5bf7c606d528882b4ce8ffcb392b664ac3"
+      },
+      {
+        "file": "random/_pickle.py",
+        "group": "random",
+        "chars": 1120,
+        "sha256": "f88e9121fcce215875ae33ba1813fb61ca38788ef794adbc3b1a653a027ed738"
+      },
+      {
+        "file": "typing/__init__.py",
+        "group": "typing",
+        "chars": 4733,
+        "sha256": "5a3d519262eac00fb1498ea43ecbf09efb806035b07b251aeae17b73acead3c2"
+      },
+      {
+        "file": "typing/mypy_plugin.py",
+        "group": "typing",
+        "chars": 1852,
+        "sha256": "fea8aaa777c6e98bd95fc7c589647a35579eee7a32e8118597be15328125e7b1"
+      }
+    ]
+  },
+  "sklearn_code": {
+    "package": "sklearn",
+    "kind": "code",
+    "splits": {
+      "train": {
+        "chars": 1722844,
+        "groups": [
+          "__init__",
+          "_config",
+          "_loss",
+          "base",
+          "calibration",
+          "cluster",
+          "covariance",
+          "cross_decomposition",
+          "datasets",
+          "decomposition",
+          "discriminant_analysis",
+          "dummy",
+          "ensemble",
+          "experimental",
+          "feature_selection",
+          "frozen",
+          "gaussian_process",
+          "impute",
+          "kernel_approximation",
+          "linear_model",
+          "manifold",
+          "model_selection",
+          "multiclass",
+          "naive_bayes",
+          "neighbors",
+          "neural_network",
+          "pipeline",
+          "preprocessing",
+          "random_projection",
+          "semi_supervised"
+        ],
+        "sha256": "6fc3913b94dcf06b6a125ff879bc71f59d7c47094f4ed2f0d46d2bcd02d463e4"
+      },
+      "val": {
+        "chars": 781152,
+        "groups": [
+          "__check_build",
+          "conftest",
+          "feature_extraction",
+          "isotonic",
+          "metrics",
+          "svm",
+          "utils"
+        ],
+        "sha256": "ca1c3eaa3a35a021f7a7939bfb27a3ecd4374d1c9d997aeabc92daf693caee65"
+      },
+      "test": {
+        "chars": 193889,
+        "groups": [
+          "_build_utils",
+          "_min_dependencies",
+          "compose",
+          "exceptions",
+          "inspection",
+          "kernel_ridge",
+          "mixture",
+          "multioutput",
+          "tree"
+        ],
+        "sha256": "d286ee2c8d6e0737c84691ace2e84ead6bdd2e2d5a1763444bce192cea668ebc"
+      }
+    },
+    "files": [
+      {
+        "file": "__check_build/__init__.py",
+        "group": "__check_build",
+        "chars": 1425,
+        "sha256": "5106c60672f751b496df99f84762a7333e4f6beff1cca4a4fa37471b0d426d63"
+      },
+      {
+        "file": "__init__.py",
+        "group": "__init__",
+        "chars": 1786,
+        "sha256": "fb26574efa9da0f4de14498f32ecd4630d48d969849ec7bc2e2cdb9ad5611046"
+      },
+      {
+        "file": "_build_utils/tempita.py",
+        "group": "_build_utils",
+        "chars": 1172,
+        "sha256": "204deb2c44eee395a7e87e49ccb88fa6bee92d1d0d64b5bf3a21bd85061d3785"
+      },
+      {
+        "file": "_build_utils/version.py",
+        "group": "_build_utils",
+        "chars": 297,
+        "sha256": "b4f04f203d26dad5fe7605de1659d2aca31eda63d6526817bdcc7f855758e220"
+      },
+      {
+        "file": "_config.py",
+        "group": "_config",
+        "chars": 3123,
+        "sha256": "b03aa61e2f7cc78750a2db702b4a717167018d933d4e7e7b598d717a09ba9e26"
+      },
+      {
+        "file": "_loss/__init__.py",
+        "group": "_loss",
+        "chars": 402,
+        "sha256": "ba0211fcda150284815f02ed1d0458eb74020794c24cadeb3ade25bd2881d159"
+      },
+      {
+        "file": "_loss/link.py",
+        "group": "_loss",
+        "chars": 3395,
+        "sha256": "bb690d659fc65ef4b844f983291d245fe1b07f4b15f4005273b27f6663146940"
+      },
+      {
+        "file": "_loss/loss.py",
+        "group": "_loss",
+        "chars": 14657,
+        "sha256": "33f5ba1dfa303df7fd1c39a2c3ca188dc63421f90a5c2d15ef8c2db4eb9c8a45"
+      },
+      {
+        "file": "_min_dependencies.py",
+        "group": "_min_dependencies",
+        "chars": 2104,
+        "sha256": "824a17d20e0fe6eadad37b88ac5385b5005bbf6385246f3345d9532b2aaaa957"
+      },
+      {
+        "file": "base.py",
+        "group": "base",
+        "chars": 15074,
+        "sha256": "56ffc612a07752d7e5590e023b0a7e8a030e12b292fe7dbd7e5f7c21f67366fb"
+      },
+      {
+        "file": "calibration.py",
+        "group": "calibration",
+        "chars": 21038,
+        "sha256": "3364ef68c1aceb75ea0deec98213a8ceb806be0a1f82d2f94971d7eb697266fd"
+      },
+      {
+        "file": "cluster/__init__.py",
+        "group": "cluster",
+        "chars": 1357,
+        "sha256": "0da0563bee8c30479c090fab82cf704368c26f40bc402190b4534f44913a6bf2"
+      },
+      {
+        "file": "cluster/_affinity_propagation.py",
+        "group": "cluster",
+        "chars": 8011,
+        "sha256": "bae7167fc417716a5c4be28556343b6770780bee108c4ead76a56ce547e2a790"
+      },
+      {
+        "file": "cluster/_agglomerative.py",
+        "group": "cluster",
+        "chars": 18512,
+        "sha256": "1f7eedf08c20fc91efea58cbd6092c07cb42c26a148e560da06dfd3541c74db2"
+      },
+      {
+        "file": "cluster/_bicluster.py",
+        "group": "cluster",
+        "chars": 9916,
+        "sha256": "867af1e88ece0b33e2bd9ef77875acad1574e6203f9378c8f30f9464c05acf31"
+      },
+      {
+        "file": "cluster/_birch.py",
+        "group": "cluster",
+        "chars": 12161,
+        "sha256": "e227e05dfe44af87cf03032fa4fa5d2e7fd0946117c99e57f020bcfecac9c2d1"
+      },
+      {
+        "file": "cluster/_bisect_k_means.py",
+        "group": "cluster",
+        "chars": 7639,
+        "sha256": "45d04e2d8c4d6451f2c3ed1ef4d60e59ddc00b43b522a5e78e8978747546ec92"
+      },
+      {
+        "file": "cluster/_dbscan.py",
+        "group": "cluster",
+        "chars": 3805,
+        "sha256": "7275c4fc7f76df5df0ee31b6f21eada4cf9ce4f20d57a9b4bd6a73441813a5d3"
+      },
+      {
+        "file": "cluster/_feature_agglomeration.py",
+        "group": "cluster",
+        "chars": 894,
+        "sha256": "d18023e6be8cd50670d95ef364f642e9f7db797d2fdaefafaf68fe5aad12fd60"
+      },
+      {
+        "file": "cluster/_hdbscan/hdbscan.py",
+        "group": "cluster",
+        "chars": 14799,
+        "sha256": "9b440b8096a7197ad1dd3455710c2353a67819fdd37897358d2c654d040e7029"
+      },
+      {
+        "file": "cluster/_kmeans.py",
+        "group": "cluster",
+        "chars": 30997,
+        "sha256": "01b72568aaf13e4fda97ea2c4df2a93724e27b387ff35d03c8d351d364e85802"
+      },
+      {
+        "file": "cluster/_mean_shift.py",
+        "group": "cluster",
+        "chars": 6415,
+        "sha256": "b02b1ff2e2b21c76c69e59860fa317e32f29df60dbb225065eb75651f4c2d1ec"
+      },
+      {
+        "file": "cluster/_optics.py",
+        "group": "cluster",
+        "chars": 14231,
+        "sha256": "2825958d97c1a69add9e05d5f511977ca53c83a35dbde2f8e410b7e0105a5607"
+      },
+      {
+        "file": "cluster/_spectral.py",
+        "group": "cluster",
+        "chars": 7960,
+        "sha256": "ea255cc4dba9540ecd3f6b24893cf057ef58ef5d78f62b2f208fc4011e33716a"
+      },
+      {
+        "file": "compose/__init__.py",
+        "group": "compose",
+        "chars": 290,
+        "sha256": "726d218bf78a7fdb0a2e43337aa9fcacca47960275ee50a71bd30ae08f2365e0"
+      },
+      {
+        "file": "compose/_column_transformer.py",
+        "group": "compose",
+        "chars": 25461,
+        "sha256": "d44542a18f1d24782ce640238c388f4362c8ea9480de6a902e72c5f6d51a4d23"
+      },
+      {
+        "file": "compose/_target.py",
+        "group": "compose",
+        "chars": 5746,
+        "sha256": "156481561b0cf24f7f9f4c9f86592a19eb9b2423e2905a4394d4a9dc7769ed43"
+      },
+      {
+        "file": "conftest.py",
+        "group": "conftest",
+        "chars": 9386,
+        "sha256": "80fc390abe2b8865c2976e0bba9a1d5e99ab9f34d40daecdd41f740892cbda97"
+      },
+      {
+        "file": "covariance/__init__.py",
+        "group": "covariance",
+        "chars": 774,
+        "sha256": "f209b83283e06553325730cfa95c1bac62fe558a21e2926b0408fcf1e925b5fb"
+      },
+      {
+        "file": "covariance/_elliptic_envelope.py",
+        "group": "covariance",
+        "chars": 1608,
+        "sha256": "2d34f1c053f4f9073b61555d39c4a5a267f9c722478efad8c6682d6f5eb5748d"
+      },
+      {
+        "file": "covariance/_empirical_covariance.py",
+        "group": "covariance",
+        "chars": 3884,
+        "sha256": "adbd15fe4d0aa13711bfc9724fe12597fddcd79531d072c0d30849a98ebdf20d"
+      },
+      {
+        "file": "covariance/_graph_lasso.py",
+        "group": "covariance",
+        "chars": 14881,
+        "sha256": "8458ae85d2b3656e257bec0feb8428d3e55dc73a808b075ae6227af09d9c04cc"
+      },
+      {
+        "file": "covariance/_robust_covariance.py",
+        "group": "covariance",
+        "chars": 13703,
+        "sha256": "419d3d2106d3df85dc56e5f29589a05f8b1466b4cef047f7c5d2fb3c4c9ec1eb"
+      },
+      {
+        "file": "covariance/_shrunk_covariance.py",
+        "group": "covariance",
+        "chars": 6910,
+        "sha256": "4f8fbbc74c6d228bcc7577a63cc39cb8e43a8a8c84463988345f9e51da61e40e"
+      },
+      {
+        "file": "cross_decomposition/__init__.py",
+        "group": "cross_decomposition",
+        "chars": 148,
+        "sha256": "ace1b0a9f327a8dfc82541cd0e3d0431ab579087b1e2c5dba57763593279bfd4"
+      },
+      {
+        "file": "cross_decomposition/_pls.py",
+        "group": "cross_decomposition",
+        "chars": 13274,
+        "sha256": "bd6060a2bac6fd9b97b86aa63a6bdb4c35f4b8d0a73897c14aabb0b38b32f399"
+      },
+      {
+        "file": "datasets/__init__.py",
+        "group": "datasets",
+        "chars": 4843,
+        "sha256": "d543294a384c9149e97f75444584c16efc9b457d00134f9e7f15d29e0fd52484"
+      },
+      {
+        "file": "datasets/_arff_parser.py",
+        "group": "datasets",
+        "chars": 9035,
+        "sha256": "6e188a54e7595e942e7a47ca621a8a0f37738d41dca53f625eec9effb7bbfb36"
+      },
+      {
+        "file": "datasets/_base.py",
+        "group": "datasets",
+        "chars": 17411,
+        "sha256": "ff002f02cf99dba379d09a777fa4152e549f79533e595d55cf104e2c6b89dac1"
+      },
+      {
+        "file": "datasets/_california_housing.py",
+        "group": "datasets",
+        "chars": 2675,
+        "sha256": "2aa4576580a7d9d12f26687c97f7bd8beef47199089b10a4175e366ae2ba67b4"
+      },
+      {
+        "file": "datasets/_covtype.py",
+        "group": "datasets",
+        "chars": 3502,
+        "sha256": "2f1b53bbc1f93379605448fb57d16f69f74b03739678550e2152d602772df5a3"
+      },
+      {
+        "file": "datasets/_kddcup99.py",
+        "group": "datasets",
+        "chars": 7347,
+        "sha256": "c80f34ca4eaf1058dcb98b0380eb636ee535a5792b2a7ac1d7acbb3803a3485d"
+      },
+      {
+        "file": "datasets/_lfw.py",
+        "group": "datasets",
+        "chars": 10178,
+        "sha256": "90cd64602d64b2388515ab707ffd721c52df554bd447bf389f4b70bcac238d73"
+      },
+      {
+        "file": "datasets/_olivetti_faces.py",
+        "group": "datasets",
+        "chars": 2357,
+        "sha256": "acca2f41e779e93e5041e05271ae4aae8c47555d78e7b79e07e3f24de659f46f"
+      },
+      {
+        "file": "datasets/_openml.py",
+        "group": "datasets",
+        "chars": 18234,
+        "sha256": "905fd0e4d0d309704b4bd5e9534de94a350120beacb05171128270e8431afe70"
+      },
+      {
+        "file": "datasets/_rcv1.py",
+        "group": "datasets",
+        "chars": 6431,
+        "sha256": "1f75b5cfc7c96d88eb52f57a7d7aa86dde908c33f6ec9b0049fcf9d0937e8f0e"
+      },
+      {
+        "file": "datasets/_samples_generator.py",
+        "group": "datasets",
+        "chars": 29322,
+        "sha256": "3ab517c02a5f04c35ed6b60473e4be5410d0181913b0f97fdf93acc7a9a0d264"
+      },
+      {
+        "file": "datasets/_species_distributions.py",
+        "group": "datasets",
+        "chars": 3735,
+        "sha256": "08398a6dc98d8a0484c384ad4e782c86f178d6e060a935493e38d65f14abc5ed"
+      },
+      {
+        "file": "datasets/_svmlight_format_io.py",
+        "group": "datasets",
+        "chars": 6791,
+        "sha256": "7d5dddd86a6e32723eb78236965c88e80daa0796c0ff5986e634b55dbeb2dadb"
+      },
+      {
+        "file": "datasets/_twenty_newsgroups.py",
+        "group": "datasets",
+        "chars": 8963,
+        "sha256": "ea52f177b34819c46408727072f02ea7e6565a68f2e8b558c2f84b0f02bffa9c"
+      },
+      {
+        "file": "decomposition/__init__.py",
+        "group": "decomposition",
+        "chars": 1157,
+        "sha256": "81193ac9fed8260f2394f6e318eb65e66d2e2e2bb22c6db60096415ca3b76de3"
+      },
+      {
+        "file": "decomposition/_base.py",
+        "group": "decomposition",
+        "chars": 3551,
+        "sha256": "eb0e4d0cbd7646a9b4364cd593dd4fefdfced897100e60ef1261eff3af6a57bb"
+      },
+      {
+        "file": "decomposition/_dict_learning.py",
+        "group": "decomposition",
+        "chars": 27250,
+        "sha256": "b71aee2db33ea382950ccf062d40c241c023c090a806a82629ddd332abc8d3b7"
+      },
+      {
+        "file": "decomposition/_factor_analysis.py",
+        "group": "decomposition",
+        "chars": 6887,
+        "sha256": "b77aae17a05e9170867f8de4ee1c7b88f7cd26bd951be910a947df6a2a5460ff"
+      },
+      {
+        "file": "decomposition/_fastica.py",
+        "group": "decomposition",
+        "chars": 9697,
+        "sha256": "1951e6d97babc1b22d2c75059cfd81cbb99d61accf7a51d99fc5960fa922d592"
+      },
+      {
+        "file": "decomposition/_incremental_pca.py",
+        "group": "decomposition",
+        "chars": 5705,
+        "sha256": "b2eccd144b00f9e1533c723978fb09eb88b087f89cb48dd1731f513fef5655b8"
+      },
+      {
+        "file": "decomposition/_kernel_pca.py",
+        "group": "decomposition",
+        "chars": 7137,
+        "sha256": "33ffd5575e3a66b8424594b447c9e2bde3644c4512400fea0bb166833a1393bd"
+      },
+      {
+        "file": "decomposition/_lda.py",
+        "group": "decomposition",
+        "chars": 14777,
+        "sha256": "451f9c13b6b2a1a853d3d17d2e0ca52bb00e7f0642cb8f925d232087daf82b15"
+      },
+      {
+        "file": "decomposition/_nmf.py",
+        "group": "decomposition",
+        "chars": 30620,
+        "sha256": "a418dbe75420d467ef1dec88f723bf47816503be6bb9abc58e75f00e915ee1ab"
+      },
+      {
+        "file": "decomposition/_pca.py",
+        "group": "decomposition",
+        "chars": 12502,
+        "sha256": "0425cd249b09b347206fff993eeb59b13d9b17061fe18801f82011992d1c7e9c"
+      },
+      {
+        "file": "decomposition/_sparse_pca.py",
+        "group": "decomposition",
+        "chars": 5930,
+        "sha256": "e39bd7e4fca9436c195290a4e2cd83397ad053ed8c0022f7d5f1f0e1f2b5e8f7"
+      },
+      {
+        "file": "decomposition/_truncated_svd.py",
+        "group": "decomposition",
+        "chars": 3884,
+        "sha256": "561603b915de66a7421ebf09d910b3196047b0903b8a9d2998fab14039a60e39"
+      },
+      {
+        "file": "discriminant_analysis.py",
+        "group": "discriminant_analysis",
+        "chars": 15898,
+        "sha256": "f44bf5ba9f84a7d13a8f1709726ab187c857881edc96beb28b56e932bcb3ed7a"
+      },
+      {
+        "file": "dummy.py",
+        "group": "dummy",
+        "chars": 10445,
+        "sha256": "e812361e390d8aa8413131482e95b9e84522bee512d63e646267296164c98911"
+      },
+      {
+        "file": "ensemble/__init__.py",
+        "group": "ensemble",
+        "chars": 1237,
+        "sha256": "7598b290d94668430a83ab945e10b54a4c73e15d9778a1885ee2e8737e70f04f"
+      },
+      {
+        "file": "ensemble/_bagging.py",
+        "group": "ensemble",
+        "chars": 23195,
+        "sha256": "6b51c650c67dd3ef53f7747449645fed159f3113b7649b845bed7afc39baea3a"
+      },
+      {
+        "file": "ensemble/_base.py",
+        "group": "ensemble",
+        "chars": 4835,
+        "sha256": "408b7aad28bc271917a2ee8a6859ce378c1757b3280a8501e65fe1c158feb0f5"
+      },
+      {
+        "file": "ensemble/_forest.py",
+        "group": "ensemble",
+        "chars": 30199,
+        "sha256": "94af588906073b963c0b4ce307d32d9d74fa72e16eb8dd7d1f8c39872155bcb9"
+      },
+      {
+        "file": "ensemble/_gb.py",
+        "group": "ensemble",
+        "chars": 30442,
+        "sha256": "9b296498545e541064271748f72c071fa01003c3fb5dbe7312b72b4cedad9e8c"
+      },
+      {
+        "file": "ensemble/_hist_gradient_boosting/binning.py",
+        "group": "ensemble",
+        "chars": 5491,
+        "sha256": "5db82e59e7d3faf4edfd597366eb5bb62a27cc37ab1faee247961aa274d7b5bc"
+      },
+      {
+        "file": "ensemble/_hist_gradient_boosting/gradient_boosting.py",
+        "group": "ensemble",
+        "chars": 40138,
+        "sha256": "55311aef9151e8aa8f3e0f49f0725f43f7b61ca4918b05b8fdd82c9355f17068"
+      },
+      {
+        "file": "ensemble/_hist_gradient_boosting/grower.py",
+        "group": "ensemble",
+        "chars": 16706,
+        "sha256": "64dc3cb76bbe791ece71da27bc54a40380beb8b431739c84367440ae2086eed7"
+      },
+      {
+        "file": "ensemble/_hist_gradient_boosting/predictor.py",
+        "group": "ensemble",
+        "chars": 1623,
+        "sha256": "8805c1b7426dbf2b09d6276c2ef5a1e23bc6a2bf50fce530559acd1af9d093f3"
+      },
+      {
+        "file": "ensemble/_hist_gradient_boosting/utils.py",
+        "group": "ensemble",
+        "chars": 3991,
+        "sha256": "53c5439b1f57156697c693eaafb72b7dc68708996ac9f48e35abd150ad25140c"
+      },
+      {
+        "file": "ensemble/_iforest.py",
+        "group": "ensemble",
+        "chars": 7028,
+        "sha256": "e84d4202b9533b46a880e699c2a98a5d59b034c5e68ec0f8323d5adbbb52f027"
+      },
+      {
+        "file": "ensemble/_stacking.py",
+        "group": "ensemble",
+        "chars": 14402,
+        "sha256": "c87de36c54baccd6a9930934c7a420087a9c37437e0a763ee384be47657ff6b9"
+      },
+      {
+        "file": "ensemble/_voting.py",
+        "group": "ensemble",
+        "chars": 8472,
+        "sha256": "8b2f2091addff758cddcdfb83d3e6eade8aeb7689d1c6b2a2d12284bccf78797"
+      },
+      {
+        "file": "ensemble/_weight_boosting.py",
+        "group": "ensemble",
+        "chars": 12544,
+        "sha256": "045501bf8be9aaa811f674b6a548df1719d02267a61c920303ed5db37b0429fa"
+      },
+      {
+        "file": "exceptions.py",
+        "group": "exceptions",
+        "chars": 2515,
+        "sha256": "96913e0acf40eed3c74ad381092d3296357f7308c88f7e2ff8f3da0d2d2e1793"
+      },
+      {
+        "file": "experimental/enable_halving_search_cv.py",
+        "group": "experimental",
+        "chars": 361,
+        "sha256": "dcf43efbf636ad58aa0a3e5f0105b2592cab399d26304b740b93194ec1397302"
+      },
+      {
+        "file": "experimental/enable_hist_gradient_boosting.py",
+        "group": "experimental",
+        "chars": 251,
+        "sha256": "6fadfe95fc52eb348e63a875207be77839166b027e40f90ebe96f897194ac991"
+      },
+      {
+        "file": "experimental/enable_iterative_imputer.py",
+        "group": "experimental",
+        "chars": 176,
+        "sha256": "9e9f81b81ef600fa83419b9106d2f1e0a055ed681729360493d5417307cb8cdc"
+      },
+      {
+        "file": "feature_extraction/__init__.py",
+        "group": "feature_extraction",
+        "chars": 351,
+        "sha256": "4284200381475794d5d26f1afa69402c6b4b33bb055741c7a8852f71d3442dc3"
+      },
+      {
+        "file": "feature_extraction/_dict_vectorizer.py",
+        "group": "feature_extraction",
+        "chars": 7192,
+        "sha256": "35096fc534890e20e731d7a258fa96e1b75347543fe92a4b02c77705a15f237e"
+      },
+      {
+        "file": "feature_extraction/_hash.py",
+        "group": "feature_extraction",
+        "chars": 2416,
+        "sha256": "ac756c3a6c5133ae97834ce8114198a812dc47c184a714d224fc4d57bfced110"
+      },
+      {
+        "file": "feature_extraction/_stop_words.py",
+        "group": "feature_extraction",
+        "chars": 2898,
+        "sha256": "0fa808e89c1856f974e54d3ba1be133c91aba1675c5150241b99cea5e9e002a3"
+      },
+      {
+        "file": "feature_extraction/image.py",
+        "group": "feature_extraction",
+        "chars": 9314,
+        "sha256": "95f06bcd9b108585a00f8e49084a91e1c658c3956d96defe5edf9ad769eb3956"
+      },
+      {
+        "file": "feature_extraction/text.py",
+        "group": "feature_extraction",
+        "chars": 28014,
+        "sha256": "fd2e226a4c461255343b450122ed975b82c7b2e45e31a7359a3bcbc2182ea02c"
+      },
+      {
+        "file": "feature_selection/__init__.py",
+        "group": "feature_selection",
+        "chars": 957,
+        "sha256": "8a817cc00f20c4f9284e96d7dc150c3ea423e43755648b2da0201ce111da4a67"
+      },
+      {
+        "file": "feature_selection/_base.py",
+        "group": "feature_selection",
+        "chars": 4019,
+        "sha256": "7364a34b804efec8d809061b32ac935790acc99d2150154b35ad43779e06cf76"
+      },
+      {
+        "file": "feature_selection/_from_model.py",
+        "group": "feature_selection",
+        "chars": 8528,
+        "sha256": "cec2812a4fc1c5c760b6bef9156cb700f991bff63986aedd467952b18bba311e"
+      },
+      {
+        "file": "feature_selection/_mutual_info.py",
+        "group": "feature_selection",
+        "chars": 6224,
+        "sha256": "9c0908ca0ffc11ff1f1dc332ce681990d2813f3b1a719b2554f3140be7a09ff7"
+      },
+      {
+        "file": "feature_selection/_rfe.py",
+        "group": "feature_selection",
+        "chars": 12758,
+        "sha256": "9527304202c983a97d6c888f6a3d4ddf011391e2376b651b8a5b9cbff57a0eb0"
+      },
+      {
+        "file": "feature_selection/_sequential.py",
+        "group": "feature_selection",
+        "chars": 5373,
+        "sha256": "fd82a4792a19daa21e5eb17d567f89d062488d9403f3707f922365cdf9c5c5c1"
+      },
+      {
+        "file": "feature_selection/_univariate_selection.py",
+        "group": "feature_selection",
+        "chars": 11271,
+        "sha256": "505477712746ee0a2a775a69b5fb778837ab2eaf13f55de788d913dc9c26b25e"
+      },
+      {
+        "file": "feature_selection/_variance_threshold.py",
+        "group": "feature_selection",
+        "chars": 1925,
+        "sha256": "796bd0b765815517632f702b7baf97bf16c8dfcf8337369c5c5db0846abdf1c3"
+      },
+      {
+        "file": "frozen/_frozen.py",
+        "group": "frozen",
+        "chars": 1816,
+        "sha256": "ba9424b4ba0350525c79f29fef46c04655c6d0042a04eea61d3099995038b8f1"
+      },
+      {
+        "file": "gaussian_process/__init__.py",
+        "group": "gaussian_process",
+        "chars": 260,
+        "sha256": "fcd16a580b1dced66ea1f24407ac422cf09609a58a500001a8ff6793ef6de167"
+      },
+      {
+        "file": "gaussian_process/_gpc.py",
+        "group": "gaussian_process",
+        "chars": 13962,
+        "sha256": "a85a9d39bc488bc82dc757e82ea536392ad76888485c8a28f9cacb0dbe26d559"
+      },
+      {
+        "file": "gaussian_process/_gpr.py",
+        "group": "gaussian_process",
+        "chars": 11229,
+        "sha256": "bdd9942119f0fe7ffa2dfa7fe3a9f092f163e7ce94f2b2c26bddf4481494e1c3"
+      },
+      {
+        "file": "gaussian_process/kernels.py",
+        "group": "gaussian_process",
+        "chars": 29809,
+        "sha256": "4f4c7920d7680f805f2eafb3b1fec6e1f4c66c04b107ab76650de38ef38f8816"
+      },
+      {
+        "file": "impute/__init__.py",
+        "group": "impute",
+        "chars": 634,
+        "sha256": "4bb8500e35ba95987ed17c012fe609d47838c1e2b74baea39e794861ce05e9d3"
+      },
+      {
+        "file": "impute/_base.py",
+        "group": "impute",
+        "chars": 21020,
+        "sha256": "f4d4f98d32d48e773bbd4e1dba65aba7bdf4dedb6574d4bb94cfe24eaa26342e"
+      },
+      {
+        "file": "impute/_iterative.py",
+        "group": "impute",
+        "chars": 15172,
+        "sha256": "cc358d6aaa48c69e470f2b0db40bf46e013f2a51d21076a6f9c095d83e66aec2"
+      },
+      {
+        "file": "impute/_knn.py",
+        "group": "impute",
+        "chars": 6015,
+        "sha256": "acf0419bb3cbb4aa12f32e52caf1b75957200398e8b0752bd0e5d5ad40ab09e2"
+      },
+      {
+        "file": "inspection/__init__.py",
+        "group": "inspection",
+        "chars": 423,
+        "sha256": "0c35af62cf5ac9bf2a2f531522e5aa052d0d775438ae8bc39d68af4f5fdeaa5e"
+      },
+      {
+        "file": "inspection/_partial_dependence.py",
+        "group": "inspection",
+        "chars": 11611,
+        "sha256": "b93f2caa3ae71f202036d56f3368f9957d5e75226ab545c4d3c1f35bb3617aa0"
+      },
+      {
+        "file": "inspection/_pd_utils.py",
+        "group": "inspection",
+        "chars": 1021,
+        "sha256": "cc1f940f5a43310bc0a3bea8ed41a9a7d89ee1066d20af5160bea6e349be11dc"
+      },
+      {
+        "file": "inspection/_permutation_importance.py",
+        "group": "inspection",
+        "chars": 3864,
+        "sha256": "c10230115e38efcf30487420762c944e368fced5292757a9ae3496bb66b72dad"
+      },
+      {
+        "file": "inspection/_plot/decision_boundary.py",
+        "group": "inspection",
+        "chars": 8984,
+        "sha256": "f4988eef42d291d1e3bc0d3e4cacc1819862d97e59b55589e59083a84a0a9f25"
+      },
+      {
+        "file": "inspection/_plot/partial_dependence.py",
+        "group": "inspection",
+        "chars": 22946,
+        "sha256": "f1a22466e07afdcd5451b30dc656fedec6423cc326b6f3178db6c7eb350be64e"
+      },
+      {
+        "file": "isotonic.py",
+        "group": "isotonic",
+        "chars": 6728,
+        "sha256": "d62c6a19059ef75ccfeca6ea4a609fa71e84c70a9e06dfe59ce419763233eac7"
+      },
+      {
+        "file": "kernel_approximation.py",
+        "group": "kernel_approximation",
+        "chars": 14884,
+        "sha256": "190efa7dbe4a0167275d650b21527fd535b9d76f58af85792632457ed5a4898a"
+      },
+      {
+        "file": "kernel_ridge.py",
+        "group": "kernel_ridge",
+        "chars": 2684,
+        "sha256": "c58e26e5c72c24793f39bc18a1353c4fbe63df7fd2ab128da0c47a28f80f6d50"
+      },
+      {
+        "file": "linear_model/__init__.py",
+        "group": "linear_model",
+        "chars": 2160,
+        "sha256": "17885208745b2d1d05b4c8f6ff0fc4714096ad864280637e34c58190cd130207"
+      },
+      {
+        "file": "linear_model/_base.py",
+        "group": "linear_model",
+        "chars": 12248,
+        "sha256": "e36629894a1fa4e8a6311289bfc0c852a2ce29773c22f3ad30f11858f111f357"
+      },
+      {
+        "file": "linear_model/_bayes.py",
+        "group": "linear_model",
+        "chars": 11979,
+        "sha256": "28ed78f53e2f3a60ef6a67f6a71a9259401963eafdfb55601a2ad9cc08e56a03"
+      },
+      {
+        "file": "linear_model/_coordinate_descent.py",
+        "group": "linear_model",
+        "chars": 33194,
+        "sha256": "619eeda6635872e279b8e6b0e8422c7be48aaa44f50b767a7a4bd94c1fb4ec3b"
+      },
+      {
+        "file": "linear_model/_glm/__init__.py",
+        "group": "linear_model",
+        "chars": 223,
+        "sha256": "e1224b6007ed0104bc3f21b757e142fb8ac4ef16544b611ac8f4389da51947e7"
+      },
+      {
+        "file": "linear_model/_glm/_newton_solver.py",
+        "group": "linear_model",
+        "chars": 11855,
+        "sha256": "ec8aee115045a3b275d78cc2b7e503ea8dca9916562322f584ae4f239cd8bdb9"
+      },
+      {
+        "file": "linear_model/_glm/glm.py",
+        "group": "linear_model",
+        "chars": 8345,
+        "sha256": "3ae2f1b24c3c7ed941f1e0f5d828aade2ec5c599a5bf4c4c09564e9c7519f75f"
+      },
+      {
+        "file": "linear_model/_huber.py",
+        "group": "linear_model",
+        "chars": 5128,
+        "sha256": "6d02fc16957c836cb9464f42834b02c6c2cff3fa4ddfd13e3038f17bbb007fa2"
+      },
+      {
+        "file": "linear_model/_least_angle.py",
+        "group": "linear_model",
+        "chars": 27293,
+        "sha256": "922885969f415a5662cadae88bc6fa01f5281b41f8e615e811e309f66fb1c67e"
+      },
+      {
+        "file": "linear_model/_linear_loss.py",
+        "group": "linear_model",
+        "chars": 13766,
+        "sha256": "849620a1296d5da020111a7cec5af4811957a7d4e3a3c4746f6cc124d562ca76"
+      },
+      {
+        "file": "linear_model/_logistic.py",
+        "group": "linear_model",
+        "chars": 31844,
+        "sha256": "c55af8c61349d1a117cbdd20d0ecad26f4ae48c94ff44930217f1d07c69394be"
+      },
+      {
+        "file": "linear_model/_omp.py",
+        "group": "linear_model",
+        "chars": 14838,
+        "sha256": "6a649495ef8266e98f1e9b502cfa6a4ffa607287a162787fc9d98c543b885e1f"
+      },
+      {
+        "file": "linear_model/_passive_aggressive.py",
+        "group": "linear_model",
+        "chars": 4537,
+        "sha256": "4f44f30401ed9a2a33e50059727cd0181fcab5c6c524a7c63295df92c613b0f5"
+      },
+      {
+        "file": "linear_model/_perceptron.py",
+        "group": "linear_model",
+        "chars": 1330,
+        "sha256": "45da2b11fc9ec89f4b7952c06a0fa353837043c67e32844b8162ffe2a07b685f"
+      },
+      {
+        "file": "linear_model/_quantile.py",
+        "group": "linear_model",
+        "chars": 4442,
+        "sha256": "3434eacf09d95bb96869f5d6d7352f1713de44b6dced2facf6fcb3a8738ace69"
+      },
+      {
+        "file": "linear_model/_ransac.py",
+        "group": "linear_model",
+        "chars": 11378,
+        "sha256": "031d5b564f316fc427dfabd09bafb171af0e8386be0546b8b624c41e6db33d47"
+      },
+      {
+        "file": "linear_model/_ridge.py",
+        "group": "linear_model",
+        "chars": 45975,
+        "sha256": "b71af77c8e6fc5aeb7cbe4a54c441809d27c3af333bf0db6243fba9e79271fd4"
+      },
+      {
+        "file": "linear_model/_sag.py",
+        "group": "linear_model",
+        "chars": 4409,
+        "sha256": "08a846cd1ad145bf64895c18b7c3ff101ae5d5ed70fd01d2f1812378aa074524"
+      },
+      {
+        "file": "linear_model/_stochastic_gradient.py",
+        "group": "linear_model",
+        "chars": 38337,
+        "sha256": "dc8e583d55f490723277f929ea4f4892e6a219636d4e99220b30c0bf23e5776b"
+      },
+      {
+        "file": "linear_model/_theil_sen.py",
+        "group": "linear_model",
+        "chars": 6438,
+        "sha256": "a81ec1f56b2211bd83bd909440ea281a254ea32a8e1dbde6fb113329d45751b2"
+      },
+      {
+        "file": "manifold/__init__.py",
+        "group": "manifold",
+        "chars": 565,
+        "sha256": "9e87ff396810220ddcc4ba7243586fe29eb560624ab492aa9db25411bbae21e8"
+      },
+      {
+        "file": "manifold/_classical_mds.py",
+        "group": "manifold",
+        "chars": 1899,
+        "sha256": "f4206c6c00e28e2839a981aa5ab04df84e55d773afe5fb0461b94fcdb068a255"
+      },
+      {
+        "file": "manifold/_isomap.py",
+        "group": "manifold",
+        "chars": 6327,
+        "sha256": "44a0a218412d234cc95f04de7f6c3f823950acde6cb752707f18b74ff6ef70ef"
+      },
+      {
+        "file": "manifold/_locally_linear.py",
+        "group": "manifold",
+        "chars": 13085,
+        "sha256": "8f952f146a322ddcf3165ad71eba1504613c5da357300d8bc4b98b00beb72c6b"
+      },
+      {
+        "file": "manifold/_mds.py",
+        "group": "manifold",
+        "chars": 10514,
+        "sha256": "895aada973c3974634a7eb1daa8793b2480e32bde3b3a3a0b3a8ab4cf62772d3"
+      },
+      {
+        "file": "manifold/_spectral_embedding.py",
+        "group": "manifold",
+        "chars": 10821,
+        "sha256": "b9efdfffb56d1d50d7dcd91f698a0c49a0f9d0d01d52285276cfd4fbb85981de"
+      },
+      {
+        "file": "manifold/_t_sne.py",
+        "group": "manifold",
+        "chars": 15807,
+        "sha256": "3168d6a0bf06b78c1d7e9c88a213e76f3e7b19dbe263b889295460afbb60936a"
+      },
+      {
+        "file": "metrics/__init__.py",
+        "group": "metrics",
+        "chars": 4110,
+        "sha256": "7eea93ab72043dc0f50cddd096bb1489490101fe70a9af939ba0dcb256298f46"
+      },
+      {
+        "file": "metrics/_base.py",
+        "group": "metrics",
+        "chars": 3232,
+        "sha256": "cd51ec918199b15139efeda48300dce40ebecd8bf71bfd3f74368f101fa965fc"
+      },
+      {
+        "file": "metrics/_classification.py",
+        "group": "metrics",
+        "chars": 47675,
+        "sha256": "ff3047fcfd2cd85b8aa036d634d1d1502a0ab51e1a87227a7e14c7b402285115"
+      },
+      {
+        "file": "metrics/_pairwise_distances_reduction/__init__.py",
+        "group": "metrics",
+        "chars": 347,
+        "sha256": "e0ad138b64df919361e6018d5d6e781df49655d68da83a96e522a04a24c20f37"
+      },
+      {
+        "file": "metrics/_pairwise_distances_reduction/_dispatcher.py",
+        "group": "metrics",
+        "chars": 6821,
+        "sha256": "59cbfa930da8e5c8e4ac3d10a39ed2ad7a19f50fa3dc162876cb6fba10980a71"
+      },
+      {
+        "file": "metrics/_plot/confusion_matrix.py",
+        "group": "metrics",
+        "chars": 4453,
+        "sha256": "a00f723813fa6ff37d3ef20aee2f5bbd2229a9459569fbaf066f9357ba5eeab6"
+      },
+      {
+        "file": "metrics/_plot/det_curve.py",
+        "group": "metrics",
+        "chars": 2968,
+        "sha256": "f23184fb906439af8e8423db2fc41b1655b5929c0dd8a3cbc34a0d726a48e041"
+      },
+      {
+        "file": "metrics/_plot/precision_recall_curve.py",
+        "group": "metrics",
+        "chars": 4752,
+        "sha256": "baa15bbe59d72421928e95f1438653626f26785bb51bcb579e86454de8fd4b2d"
+      },
+      {
+        "file": "metrics/_plot/regression.py",
+        "group": "metrics",
+        "chars": 4167,
+        "sha256": "b0032c7361295a8961b0e51d22875439e4bebe0b33ae47a07b9b8a2e99f38631"
+      },
+      {
+        "file": "metrics/_plot/roc_curve.py",
+        "group": "metrics",
+        "chars": 6466,
+        "sha256": "6943537ffb3b1cc1a0a3ea2be5c79ec7a91ac3456437533d686b65512f0dedab"
+      },
+      {
+        "file": "metrics/_ranking.py",
+        "group": "metrics",
+        "chars": 25616,
+        "sha256": "ae88227172168a6ec069a94e7542a86dacc8ac1738ea9f60941bfd3eae154a96"
+      },
+      {
+        "file": "metrics/_regression.py",
+        "group": "metrics",
+        "chars": 20786,
+        "sha256": "45a896b127e89ea5a44e6d1e232793bf1f2b6b961cbad722882683996be8ca90"
+      },
+      {
+        "file": "metrics/_scorer.py",
+        "group": "metrics",
+        "chars": 19777,
+        "sha256": "d7490cbb30cac79ada7b6d3c85db466bf1c2c091e60556abaddda12ea45b6e70"
+      },
+      {
+        "file": "metrics/cluster/__init__.py",
+        "group": "metrics",
+        "chars": 1008,
+        "sha256": "7d4ac325603f2c03f57019b7507c208391053076ed0a3610b834e396b1b8e064"
+      },
+      {
+        "file": "metrics/cluster/_bicluster.py",
+        "group": "metrics",
+        "chars": 1558,
+        "sha256": "e464dbf6204039eadf8f8b7b774a820b54a04b3cf6489079d8cb2841993e9de0"
+      },
+      {
+        "file": "metrics/cluster/_supervised.py",
+        "group": "metrics",
+        "chars": 11577,
+        "sha256": "ffe96905c02034e0b2d707870fb41e6fa36daf276f0362d9db5b97328c45079c"
+      },
+      {
+        "file": "metrics/cluster/_unsupervised.py",
+        "group": "metrics",
+        "chars": 7022,
+        "sha256": "2dc4db6a948e9470c89cbaa16ac96cb4fb0734cbec5add8338e8138af1621610"
+      },
+      {
+        "file": "metrics/pairwise.py",
+        "group": "metrics",
+        "chars": 29841,
+        "sha256": "fccef2838cf62c980623ae47a0be13210b0946664bdae4d1aaf027f3136e5c6e"
+      },
+      {
+        "file": "mixture/__init__.py",
+        "group": "mixture",
+        "chars": 190,
+        "sha256": "0e430bdfbbc7a04d15d0cb2815624e6994aa13d8918c3d8bf5f090c766f6447d"
+      },
+      {
+        "file": "mixture/_base.py",
+        "group": "mixture",
+        "chars": 10840,
+        "sha256": "18009a50dea479e9ee88da9f44b40f24a177b2fba12d234d017c1d2974ef084a"
+      },
+      {
+        "file": "mixture/_bayesian_mixture.py",
+        "group": "mixture",
+        "chars": 11903,
+        "sha256": "c1e09f17dd2fd3262eab615b74a52e9690ee340504f1955d532027ded473c1a3"
+      },
+      {
+        "file": "mixture/_gaussian_mixture.py",
+        "group": "mixture",
+        "chars": 15213,
+        "sha256": "62da0432a1c1f079a09045303548e76ac11854518ae8c0fa28e76877fcb6539d"
+      },
+      {
+        "file": "model_selection/__init__.py",
+        "group": "model_selection",
+        "chars": 2086,
+        "sha256": "0408a915f57cf2480fc9b3246892bfe2ee7adc21db504bd05f7583b5454e2098"
+      },
+      {
+        "file": "model_selection/_classification_threshold.py",
+        "group": "model_selection",
+        "chars": 11442,
+        "sha256": "0c8dc145fc265c45e794a7fde7759a4d5e8f64c958ae6bc866be1b5695fe8dcb"
+      },
+      {
+        "file": "model_selection/_plot.py",
+        "group": "model_selection",
+        "chars": 7091,
+        "sha256": "857854cd4fa0782d33dbe888d7b7ba1313b1edd90a64742fe7fb12501c7f25f0"
+      },
+      {
+        "file": "model_selection/_search.py",
+        "group": "model_selection",
+        "chars": 24752,
+        "sha256": "eb5bbd16f8863bf3805e0b754459399aa487dc30a150a605ffab8d76e1ae7e9e"
+      },
+      {
+        "file": "model_selection/_search_successive_halving.py",
+        "group": "model_selection",
+        "chars": 11565,
+        "sha256": "38dfdaa5ca0e98f3bafddb0d05b876a3312399e869e41f2d77dad9fc2f2a8d74"
+      },
+      {
+        "file": "model_selection/_split.py",
+        "group": "model_selection",
+        "chars": 33003,
+        "sha256": "8657ac476157041921e858fab5201172cf5aa79f49ad6c4acc9a426b909ed342"
+      },
+      {
+        "file": "model_selection/_validation.py",
+        "group": "model_selection",
+        "chars": 35076,
+        "sha256": "706b03d2fe76d9f34a89c1c9d5a1828977e2668c26204a82a2f9f2c98a43f977"
+      },
+      {
+        "file": "multiclass.py",
+        "group": "multiclass",
+        "chars": 16781,
+        "sha256": "ff4ad4e6c887838094839edeb5eac43a91effc61c823ad5c2d0f528d532afe49"
+      },
+      {
+        "file": "multioutput.py",
+        "group": "multioutput",
+        "chars": 17174,
+        "sha256": "57c220184b5e3982e59af2adc6535955b6de9a3d0955c0350b5589a331d2ec49"
+      },
+      {
+        "file": "naive_bayes.py",
+        "group": "naive_bayes",
+        "chars": 20896,
+        "sha256": "4702ea2fa1dc1881d535af28d7ce5fb2dd871baf7eb69fecb04d86349783d42a"
+      },
+      {
+        "file": "neighbors/__init__.py",
+        "group": "neighbors",
+        "chars": 1219,
+        "sha256": "7b5f4be326cf13e78ef5fa8386ba2d154ea1c2a0cc1db30c04c9720ef9c6dd7a"
+      },
+      {
+        "file": "neighbors/_base.py",
+        "group": "neighbors",
+        "chars": 27792,
+        "sha256": "4ac8848ec3c473bf4deb8e16405429f9e3ccc964e251aff4293c815e17bc6157"
+      },
+      {
+        "file": "neighbors/_classification.py",
+        "group": "neighbors",
+        "chars": 12311,
+        "sha256": "c112429ff0565b95c005487d560367107f51598c4042e754d6c3a8edeacc29f3"
+      },
+      {
+        "file": "neighbors/_graph.py",
+        "group": "neighbors",
+        "chars": 5044,
+        "sha256": "12eebe9faba4bca6c948aa4091e9d436bf6e222ff9ccab574ae7cf51b7885cfd"
+      },
+      {
+        "file": "neighbors/_kde.py",
+        "group": "neighbors",
+        "chars": 4871,
+        "sha256": "c96b36b50d0ce4c6e761b836faac995e5d806d37a9702647a746745d721c2f8e"
+      },
+      {
+        "file": "neighbors/_lof.py",
+        "group": "neighbors",
+        "chars": 5676,
+        "sha256": "11c68ebc97ee178e978595d5d4203c53db385d5f0ed506e92fa87d45f7a0942d"
+      },
+      {
+        "file": "neighbors/_nca.py",
+        "group": "neighbors",
+        "chars": 8490,
+        "sha256": "3ce8e6d85d16fdc7fe4cafc608179efc714e73ea91f7e6dd561a510d4413462a"
+      },
+      {
+        "file": "neighbors/_nearest_centroid.py",
+        "group": "neighbors",
+        "chars": 6819,
+        "sha256": "a06923c12db13f9325df4e1add6a5f75413a0b8cf1b3b8742c203fcf7835f067"
+      },
+      {
+        "file": "neighbors/_regression.py",
+        "group": "neighbors",
+        "chars": 3627,
+        "sha256": "de896efb8b0ee5a8bccb2eda34d35b19fc75191e1411682ac95965e4c05a1649"
+      },
+      {
+        "file": "neighbors/_unsupervised.py",
+        "group": "neighbors",
+        "chars": 637,
+        "sha256": "fe4ce61a0a1ba817c8f0f7f70dc93420b9ade459b5a9c433ae7988f02a892650"
+      },
+      {
+        "file": "neural_network/__init__.py",
+        "group": "neural_network",
+        "chars": 200,
+        "sha256": "1b80ed2dabff5467c7cea51dceca4ecb2a1e3f5651bd88205148000cae9978e6"
+      },
+      {
+        "file": "neural_network/_base.py",
+        "group": "neural_network",
+        "chars": 2124,
+        "sha256": "948fee87ce606c74ce37b115006240c92101e9fa8c84134ed16e00e443f35d5c"
+      },
+      {
+        "file": "neural_network/_multilayer_perceptron.py",
+        "group": "neural_network",
+        "chars": 25812,
+        "sha256": "0db5ca7d76319ddfc19e7fc4462878a548eda91d3c2bb5647bbbd48ad6d9870d"
+      },
+      {
+        "file": "neural_network/_rbm.py",
+        "group": "neural_network",
+        "chars": 6274,
+        "sha256": "b5d33dc38d1da22004dcef15f162096e4dbd2ed3711dc3f46ccbc9fe9b7fade6"
+      },
+      {
+        "file": "neural_network/_stochastic_optimizers.py",
+        "group": "neural_network",
+        "chars": 2929,
+        "sha256": "64d63c505ea1dceee2054d80384c304a7adb49339b375a99c2568feee5a7e722"
+      },
+      {
+        "file": "pipeline.py",
+        "group": "pipeline",
+        "chars": 31128,
+        "sha256": "b98390f6f7af476edf495d41c99421fec6ebd81fa0882015f925352262376a4b"
+      },
+      {
+        "file": "preprocessing/__init__.py",
+        "group": "preprocessing",
+        "chars": 1296,
+        "sha256": "edb87f78c64174b887576d32ec5a10f3bd6f180d9bbd1d74322b0f7972200be0"
+      },
+      {
+        "file": "preprocessing/_data.py",
+        "group": "preprocessing",
+        "chars": 42676,
+        "sha256": "d64d24060d456cf99377b614bbd498fa47052073973266695b15596a066a23fc"
+      },
+      {
+        "file": "preprocessing/_discretization.py",
+        "group": "preprocessing",
+        "chars": 8551,
+        "sha256": "fa06d94f15234fe17fdd5c9a5aa40a37d8ec0661d915de34d622e086778c9fbb"
+      },
+      {
+        "file": "preprocessing/_encoders.py",
+        "group": "preprocessing",
+        "chars": 30530,
+        "sha256": "51b28e0041eec11593336b837a2a38f1f932acccd5b6cbffe928e5e68e807dae"
+      },
+      {
+        "file": "preprocessing/_function_transformer.py",
+        "group": "preprocessing",
+        "chars": 6835,
+        "sha256": "02ee8fa3c834c6f40945196731f8f93ac10ce18e9226632ed0ba9b44e591bce8"
+      },
+      {
+        "file": "preprocessing/_label.py",
+        "group": "preprocessing",
+        "chars": 16862,
+        "sha256": "f3a21fe3c1910fe346f38934c1383c4bdef252de479e75928fe2edfa85d332bb"
+      },
+      {
+        "file": "preprocessing/_polynomial.py",
+        "group": "preprocessing",
+        "chars": 23921,
+        "sha256": "9c906ccdac9bf67adb09e54887b6208ccfb61e87d0653ec9ed19242aa6854527"
+      },
+      {
+        "file": "preprocessing/_target_encoder.py",
+        "group": "preprocessing",
+        "chars": 7421,
+        "sha256": "06c145771cc0cde70a095f6c11dde2d9b270e754ea69b23f1f2158ab86e8e808"
+      },
+      {
+        "file": "random_projection.py",
+        "group": "random_projection",
+        "chars": 8183,
+        "sha256": "803f4441fdda24ff8ea51cc525997c482df76d705cf9e398826addc68dd13717"
+      },
+      {
+        "file": "semi_supervised/__init__.py",
+        "group": "semi_supervised",
+        "chars": 238,
+        "sha256": "9ac9950156ce4c9d02dffbe9b756106a752e6980cb84e5a9caeb5750edff518d"
+      },
+      {
+        "file": "semi_supervised/_label_propagation.py",
+        "group": "semi_supervised",
+        "chars": 7684,
+        "sha256": "949849ee0a15262469c70647fdc440e25e1df8ff87415a93342808073d7c2ce3"
+      },
+      {
+        "file": "semi_supervised/_self_training.py",
+        "group": "semi_supervised",
+        "chars": 7700,
+        "sha256": "bd224c66fa9c9a8f0e6f5248b72278c8bf19d5d1d422cf8b5ee0ce0851ebdd10"
+      },
+      {
+        "file": "svm/__init__.py",
+        "group": "svm",
+        "chars": 229,
+        "sha256": "f24ccb13b69f32f3e2410b6eac1b218dd3337f6348ccb7a1db2a3ff3ec87e16e"
+      },
+      {
+        "file": "svm/_base.py",
+        "group": "svm",
+        "chars": 23295,
+        "sha256": "e99ef220b4499a637dca9134636ca5397e0861f6696fa09cedae122d223ff41b"
+      },
+      {
+        "file": "svm/_bounds.py",
+        "group": "svm",
+        "chars": 1227,
+        "sha256": "03bc0e0dc63d22bf9ed3801dc35e19927631ecd42904acd7af491b4f9c2f6d0c"
+      },
+      {
+        "file": "svm/_classes.py",
+        "group": "svm",
+        "chars": 9286,
+        "sha256": "4fa62ea3441110debfe929eba871f33e04222b7d7b5c6e7c36ccd437015f8988"
+      },
+      {
+        "file": "tree/__init__.py",
+        "group": "tree",
+        "chars": 387,
+        "sha256": "03d419d1f417efd46f4414027c20ce2b8b05b0461c56ea9122f1b580e6cdba58"
+      },
+      {
+        "file": "tree/_classes.py",
+        "group": "tree",
+        "chars": 20602,
+        "sha256": "2b7449789da651bf83dfaef00eb3d07c10bff3299eed747c3a646af0ab0cc4b2"
+      },
+      {
+        "file": "tree/_export.py",
+        "group": "tree",
+        "chars": 24090,
+        "sha256": "6791f1937aa4a6eb982d3e4035c95f6091af369ab66855c90ba06f8022f9ea45"
+      },
+      {
+        "file": "tree/_reingold_tilford.py",
+        "group": "tree",
+        "chars": 4372,
+        "sha256": "87b4d4dca5f0c91a71e9bbfc1de5b6363306d864b48f98d9f3664d8089851c52"
+      },
+      {
+        "file": "utils/__init__.py",
+        "group": "utils",
+        "chars": 1610,
+        "sha256": "16b470b96d6e27ce81bc8ff20c0a03996893a702ae45785a6c6bc3e691c404d4"
+      },
+      {
+        "file": "utils/_arpack.py",
+        "group": "utils",
+        "chars": 208,
+        "sha256": "7d4e8ba0995d932797e91b3463e77707745d6ff3c43461fc42f39967e65935f5"
+      },
+      {
+        "file": "utils/_array_api.py",
+        "group": "utils",
+        "chars": 21318,
+        "sha256": "45f9905986eb96e267b497db986bed0157aba1f2be30bab36ac59ade262e669e"
+      },
+      {
+        "file": "utils/_available_if.py",
+        "group": "utils",
+        "chars": 1088,
+        "sha256": "cccb9a7af26f6bf50a33ec4c8289e9bfc2720562ce847f347825162e1668e488"
+      },
+      {
+        "file": "utils/_bunch.py",
+        "group": "utils",
+        "chars": 916,
+        "sha256": "28270c84066f1bcc48ceba08d7a6c5094b270b0c15601cee677c9ab05cd981f0"
+      },
+      {
+        "file": "utils/_chunking.py",
+        "group": "utils",
+        "chars": 2069,
+        "sha256": "4673c01f3ba5436bda2542c75ba9cbe064187ff57e2050a371535f7f38090dcb"
+      },
+      {
+        "file": "utils/_dataframe.py",
+        "group": "utils",
+        "chars": 951,
+        "sha256": "5e3058954fa09a4d4ea51f62ced107027e18aa9a7eced9c3750dfb5589861027"
+      },
+      {
+        "file": "utils/_encode.py",
+        "group": "utils",
+        "chars": 7395,
+        "sha256": "685360c45831e656e6ae657ad36ee74924d4c48f1434397cdc9680f831465dd1"
+      },
+      {
+        "file": "utils/_indexing.py",
+        "group": "utils",
+        "chars": 14099,
+        "sha256": "50a738dc648e110d183715d292114f379ec564b7b87a641a29f0ae8d67b8fc92"
+      },
+      {
+        "file": "utils/_mask.py",
+        "group": "utils",
+        "chars": 1826,
+        "sha256": "66eae62a30e2e9129c5ced4480d080e716a092b7309fd5c7d1a70b9370849e5b"
+      },
+      {
+        "file": "utils/_metadata_requests.py",
+        "group": "utils",
+        "chars": 21949,
+        "sha256": "08a76ee3392db7316b16b86fe8aba2679740ed98d9ab2ca88a68a8e8b5c007d7"
+      },
+      {
+        "file": "utils/_missing.py",
+        "group": "utils",
+        "chars": 304,
+        "sha256": "4bcb1492eb3dc73a2e610bb13ee00a87bee11035cbbc804fd6511ca0e7a75175"
+      },
+      {
+        "file": "utils/_mocking.py",
+        "group": "utils",
+        "chars": 6329,
+        "sha256": "4bdaff0de84eee2a1232fb183d8f741230ee139905d2db132e865ba3ec35b879"
+      },
+      {
+        "file": "utils/_optional_dependencies.py",
+        "group": "utils",
+        "chars": 443,
+        "sha256": "2c18b3d5f575f072d0405ad52096f19661c0b43fa4cac8845f8a5f7c256abd87"
+      },
+      {
+        "file": "utils/_param_validation.py",
+        "group": "utils",
+        "chars": 16721,
+        "sha256": "91ed43fc053e2465451de85e7da1864a0adc524c49f2872883751ca66306c059"
+      },
+      {
+        "file": "utils/_plotting.py",
+        "group": "utils",
+        "chars": 10646,
+        "sha256": "c0d8b49cb2716f570b2490ecd10ad5b09974798cb3175fe7f3af45de1e1aa9e6"
+      },
+      {
+        "file": "utils/_pprint.py",
+        "group": "utils",
+        "chars": 10165,
+        "sha256": "4f1089996e8bfbe421667a3531bcc072a482668ad7d90dff9cea6b5e2fab0279"
+      },
+      {
+        "file": "utils/_repr_html/base.py",
+        "group": "utils",
+        "chars": 1921,
+        "sha256": "20b565fd1d542e1f8227cfae8fb16e505eccc36c534820a9c7b47d04b6891097"
+      },
+      {
+        "file": "utils/_repr_html/estimator.py",
+        "group": "utils",
+        "chars": 9306,
+        "sha256": "4da9f251863dd1028eb629f6f9dc7b7cebd65570318ad8a5420bdbdf0bc8a5a5"
+      },
+      {
+        "file": "utils/_repr_html/params.py",
+        "group": "utils",
+        "chars": 3602,
+        "sha256": "d6a49b557209e010269e29177b36ffe3e6b5cc3527339a5c7a2cd210af901ae1"
+      },
+      {
+        "file": "utils/_response.py",
+        "group": "utils",
+        "chars": 3527,
+        "sha256": "69518ed6e0e5d723502bce4fa2eaaf06f152d03ecc431d4277813f95fb5289f4"
+      },
+      {
+        "file": "utils/_set_output.py",
+        "group": "utils",
+        "chars": 7748,
+        "sha256": "716e5e9ac650f9d3bfa33b765fa288e6eb75e40ef46538d03a9c8ef741493512"
+      },
+      {
+        "file": "utils/_show_versions.py",
+        "group": "utils",
+        "chars": 1547,
+        "sha256": "ac3a621ac1c1972102c832923ca77a105b4ff28d9489375d45ab780cc7f6e3ba"
+      },
+      {
+        "file": "utils/_tags.py",
+        "group": "utils",
+        "chars": 2134,
+        "sha256": "6768a2621cc11a6d192bf8e3f5accecbb7a3abc222aab8189adcfd4f80d6cd1a"
+      },
+      {
+        "file": "utils/_test_common/instance_generator.py",
+        "group": "utils",
+        "chars": 37023,
+        "sha256": "d8ed80a75f40c853ebcf870a3f4b38deddeaca203e020070aa471fe07d4e2e7b"
+      },
+      {
+        "file": "utils/_testing.py",
+        "group": "utils",
+        "chars": 29456,
+        "sha256": "a91cfb14a6495ca7c1fc346b214948e34459f1d2e27d971745abd7dc98e669ed"
+      },
+      {
+        "file": "utils/_unique.py",
+        "group": "utils",
+        "chars": 998,
+        "sha256": "97832db22b22a88f1ab6840a83ce1b252cf90738821fc0d78515f142389ce118"
+      },
+      {
+        "file": "utils/_user_interface.py",
+        "group": "utils",
+        "chars": 675,
+        "sha256": "c9a97af7fbae1af3ed42a59272772bba4c9923be23af18d008990a6e859d9c12"
+      },
+      {
+        "file": "utils/class_weight.py",
+        "group": "utils",
+        "chars": 4177,
+        "sha256": "87d219af61f35f872ffae44fe6757fbe60e5dce804aa72b7274f92802e05e7b9"
+      },
+      {
+        "file": "utils/deprecation.py",
+        "group": "utils",
+        "chars": 1939,
+        "sha256": "53e7360f41bac63521e9f97c5e01a4800cc85cfcb5b02a1dfc288ade3bcf4cb2"
+      },
+      {
+        "file": "utils/discovery.py",
+        "group": "utils",
+        "chars": 4147,
+        "sha256": "4515f579c959b3d3a07e1bf1256ed8af0bbef3c3e4a0fc76ce5bb20100008d97"
+      },
+      {
+        "file": "utils/estimator_checks.py",
+        "group": "utils",
+        "chars": 139816,
+        "sha256": "12fabfae21355e5e26843710543396e5880c3185c1e54c3694c1bffff3d198eb"
+      },
+      {
+        "file": "utils/extmath.py",
+        "group": "utils",
+        "chars": 16172,
+        "sha256": "f5168296b47621f3ae2dc7426ea3f59050bef02eab7bb7eb1d721780568e72b4"
+      },
+      {
+        "file": "utils/fixes.py",
+        "group": "utils",
+        "chars": 8804,
+        "sha256": "220d42ee9b30caa6914342c5ff8d73289dfddd18d51aa6c7cb85f50671e13577"
+      },
+      {
+        "file": "utils/graph.py",
+        "group": "utils",
+        "chars": 2215,
+        "sha256": "7e80a41081bc0bd6f5ecad9e7079550a99e43b051d5cb4ed2a6bcff1dfd31d00"
+      },
+      {
+        "file": "utils/metadata_routing.py",
+        "group": "utils",
+        "chars": 275,
+        "sha256": "2e52ccdb65ec6399b9ae41f5d144f1c4173ce8a589e9a7888b39b2285344b90b"
+      },
+      {
+        "file": "utils/metaestimators.py",
+        "group": "utils",
+        "chars": 3104,
+        "sha256": "496fb1fadbfad745947d5e8696829681ebeee9e003fb069c0f494e751a36523b"
+      },
+      {
+        "file": "utils/multiclass.py",
+        "group": "utils",
+        "chars": 10416,
+        "sha256": "f1022e914e904859a6957dd093ae216942dcc27c7d32959a71443be9323d343d"
+      },
+      {
+        "file": "utils/optimize.py",
+        "group": "utils",
+        "chars": 6324,
+        "sha256": "63180c2b599958616b3ddc83942935a2a48574d942f53a021523ec0a393430ec"
+      },
+      {
+        "file": "utils/parallel.py",
+        "group": "utils",
+        "chars": 3750,
+        "sha256": "db50349b2fd0247cf2f389ca2c8001c614c7165021dc6988d2ec406d043bd03e"
+      },
+      {
+        "file": "utils/random.py",
+        "group": "utils",
+        "chars": 2312,
+        "sha256": "b16e6fb824bedb33d048db662d8414c28d8c9e1e71888bd06eb4b0fc490ec801"
+      },
+      {
+        "file": "utils/sparsefuncs.py",
+        "group": "utils",
+        "chars": 9310,
+        "sha256": "8c6bd5c3ced1365fd56ed0b5ad091f45cbca5a6c14ac0bccee2f1cb9fb2f3785"
+      },
+      {
+        "file": "utils/stats.py",
+        "group": "utils",
+        "chars": 3604,
+        "sha256": "57e0dc96d3c12ce9911807880752d235d1da1bebc16d5f631b14e6ece4215a0d"
+      },
+      {
+        "file": "utils/validation.py",
+        "group": "utils",
+        "chars": 44876,
+        "sha256": "08bbfbb7b8f6e4b8d9eebbbecf038a65c2551a08c54c51081b7434593aff2606"
+      }
+    ]
+  }
+}

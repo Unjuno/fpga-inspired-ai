@@ -1,0 +1,848 @@
+{
+  "A01": {
+    "status": "PASS",
+    "random_truth_tables": 20,
+    "inputs_per_table": 16,
+    "lut_bits": 16,
+    "lut_fit_accuracy": 1.0,
+    "linear_fit_accuracy": {
+      "median": 0.75,
+      "minimum": 0.5,
+      "maximum": 0.875
+    },
+    "unseen_inputs": 0,
+    "wall_seconds": 0.0199
+  },
+  "A03": {
+    "status": "PASS",
+    "gate_types": 16,
+    "discrete_gates_recovered": 16,
+    "soft_mse": {
+      "median": 0.000234970742357098,
+      "minimum": 0.0002320803874500338,
+      "maximum": 0.00023965671532436128
+    },
+    "iterations": 400,
+    "all_truth_rows_in_training": true,
+    "wall_seconds": 0.0667
+  },
+  "A04": {
+    "status": "PASS",
+    "candidate_muxes": 60,
+    "train_inputs": 16,
+    "test_inputs": 16,
+    "test_accuracy": {
+      "median": 1.0,
+      "minimum": 1.0,
+      "maximum": 1.0
+    },
+    "matching_candidates": {
+      "median": 1.0,
+      "minimum": 1.0,
+      "maximum": 1.0
+    },
+    "trials": [
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ],
+      [
+        1.0,
+        1
+      ]
+    ],
+    "wall_seconds": 0.0014
+  },
+  "A05": {
+    "status": "PASS",
+    "input_pairs": 65536,
+    "operand_bits": 8,
+    "ripple_carry_dependency_steps": 8,
+    "prefix_combining_stages": 3,
+    "exact_addition": true,
+    "physical_carry_chain_tested": false,
+    "wall_seconds": 0.0255
+  },
+  "A08": {
+    "status": "PASS",
+    "candidate_fsms": 64,
+    "matching_fsms": 1,
+    "training_sequences": 15,
+    "test_sequences": 8176,
+    "test_correct": [
+      8176
+    ],
+    "state_count": 2,
+    "test_max_length": 12,
+    "wall_seconds": 0.0042
+  },
+  "B02": {
+    "status": "PASS",
+    "circuits": 100,
+    "truth_inputs_each": 16,
+    "gates_before": 920,
+    "gates_after": 406,
+    "reduction": 0.558695652173913,
+    "wall_seconds": 0.0145
+  },
+  "B05": {
+    "status": "PASS",
+    "samples": 4096,
+    "inputs_per_sample": 32,
+    "gates_before": 31,
+    "gates_after": 31,
+    "depth_before": 31,
+    "depth_after": 5,
+    "wall_seconds": 0.0008
+  },
+  "B06": {
+    "status": "PASS",
+    "outputs": 2,
+    "equivalent_inputs": 16,
+    "baseline_unique_gates": 6,
+    "factored_shared_gates": 3,
+    "constructed_example": true,
+    "wall_seconds": 0.0001
+  },
+  "B08": {
+    "status": "PASS",
+    "truth_inputs": 256,
+    "baseline_weight_terms": 8,
+    "optimized_weight_terms": 4,
+    "uniform_disagreement": 0.046875,
+    "threshold": 11,
+    "kept_mask": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "near_boundary_disagreement": 0.25,
+    "near_boundary_count": 48,
+    "full_distribution_known": true,
+    "wall_seconds": 0.0214
+  },
+  "C01": {
+    "status": "PASS",
+    "train_n": 80,
+    "test_n": 1024,
+    "dense_edges": 32,
+    "selected_edges": 4,
+    "dense_rmse": {
+      "median": 0.7376111641713738,
+      "minimum": 0.6795728754453583,
+      "maximum": 0.8605811922404474
+    },
+    "sparse_rmse": {
+      "median": 0.6210167738800152,
+      "minimum": 0.5822587896914482,
+      "maximum": 2.045801323588523
+    },
+    "support_recovered": {
+      "median": 4.0,
+      "minimum": 3.0,
+      "maximum": 4.0
+    },
+    "trials": [
+      [
+        0.7204736714075728,
+        0.6147672921011047,
+        4
+      ],
+      [
+        0.8298177830383838,
+        1.5471480838275,
+        3
+      ],
+      [
+        0.8572128686935754,
+        0.6006847696414843,
+        4
+      ],
+      [
+        0.7534660901722099,
+        0.6173212123576471,
+        4
+      ],
+      [
+        0.8605811922404474,
+        2.045801323588523,
+        3
+      ],
+      [
+        0.6795728754453583,
+        0.6140534468717944,
+        4
+      ],
+      [
+        0.830942201255207,
+        0.6106471321325253,
+        4
+      ],
+      [
+        0.69485858996882,
+        1.3322085326910187,
+        3
+      ],
+      [
+        0.7326750066469866,
+        0.5822587896914482,
+        4
+      ],
+      [
+        0.702002576075877,
+        0.6089602264761169,
+        4
+      ],
+      [
+        0.7311323495910519,
+        1.391332241589162,
+        3
+      ],
+      [
+        0.8275606355130606,
+        1.4745451163613144,
+        3
+      ],
+      [
+        0.7263072264994642,
+        0.6247123354023834,
+        4
+      ],
+      [
+        0.7357890600783836,
+        0.6379123649931074,
+        4
+      ],
+      [
+        0.7394332682643641,
+        0.6251636012488017,
+        4
+      ],
+      [
+        0.7082735665844935,
+        0.6141659887832881,
+        4
+      ],
+      [
+        0.6918198962841404,
+        0.6083703343546473,
+        4
+      ],
+      [
+        0.836727630665857,
+        0.6477243551014674,
+        4
+      ],
+      [
+        0.7855431831135227,
+        0.603000294068886,
+        4
+      ],
+      [
+        0.8334548478391226,
+        1.2133372196606862,
+        3
+      ]
+    ],
+    "wall_seconds": 0.0164
+  },
+  "C02": {
+    "status": "PASS",
+    "nodes": 16,
+    "local_edges": 24,
+    "cost": "Manhattan wirelength in grid units",
+    "wirelength_before": {
+      "median": 65.5,
+      "minimum": 57.0,
+      "maximum": 69.0
+    },
+    "wirelength_after": {
+      "median": 33.0,
+      "minimum": 28.0,
+      "maximum": 37.0
+    },
+    "reduction": {
+      "median": 0.48820414058738565,
+      "minimum": 0.38596491228070173,
+      "maximum": 0.5483870967741935
+    },
+    "complete_graph_invariant": true,
+    "trials": [
+      [
+        57,
+        35,
+        0.38596491228070173
+      ],
+      [
+        66,
+        36,
+        0.4545454545454546
+      ],
+      [
+        65,
+        37,
+        0.4307692307692308
+      ],
+      [
+        62,
+        32,
+        0.4838709677419355
+      ],
+      [
+        67,
+        34,
+        0.4925373134328358
+      ],
+      [
+        58,
+        32,
+        0.4482758620689655
+      ],
+      [
+        66,
+        32,
+        0.5151515151515151
+      ],
+      [
+        66,
+        32,
+        0.5151515151515151
+      ],
+      [
+        62,
+        28,
+        0.5483870967741935
+      ],
+      [
+        69,
+        34,
+        0.5072463768115942
+      ]
+    ],
+    "wall_seconds": 0.3764
+  },
+  "C03": {
+    "status": "PASS",
+    "train_n": 48,
+    "test_n": 512,
+    "dense_edges": 128,
+    "sparse_edges": 24,
+    "max_fan_in": 3,
+    "dense_rmse": {
+      "median": 0.9863349633563968,
+      "minimum": 0.9476676631371489,
+      "maximum": 1.0485935155822466
+    },
+    "sparse_rmse": {
+      "median": 0.8279502243359214,
+      "minimum": 0.8122735016259005,
+      "maximum": 0.8517902165636285
+    },
+    "trials": [
+      [
+        0.9476676631371489,
+        0.8293092762945574
+      ],
+      [
+        0.9984212519469394,
+        0.8261156302193472
+      ],
+      [
+        0.9999015429576222,
+        0.8305372821851718
+      ],
+      [
+        0.9556196483155135,
+        0.8192748901867066
+      ],
+      [
+        0.9860119965571933,
+        0.8326654959605794
+      ],
+      [
+        1.0242709518361892,
+        0.8517902165636285
+      ],
+      [
+        1.0485935155822466,
+        0.8327169050409121
+      ],
+      [
+        0.9843501715408173,
+        0.8397867896898774
+      ],
+      [
+        0.9767635756452454,
+        0.8403742394192811
+      ],
+      [
+        0.9762845795644411,
+        0.8217708682671884
+      ],
+      [
+        1.0335606031211673,
+        0.8470633257046031
+      ],
+      [
+        0.9922545898740743,
+        0.8147479713561492
+      ],
+      [
+        0.994499078869097,
+        0.8122735016259005
+      ],
+      [
+        0.9701615281979772,
+        0.8368494227340401
+      ],
+      [
+        0.9813019436933058,
+        0.8265911723772854
+      ],
+      [
+        0.9529649917119745,
+        0.8214712252533035
+      ],
+      [
+        0.9531621154704415,
+        0.8158090626769662
+      ],
+      [
+        0.9866579301556003,
+        0.8156721718379221
+      ],
+      [
+        1.01774220868678,
+        0.8355287168553147
+      ],
+      [
+        1.019669441365765,
+        0.8151618484506877
+      ]
+    ],
+    "wall_seconds": 0.0275
+  },
+  "C04": {
+    "status": "PASS",
+    "samples": 4096,
+    "groups": 8,
+    "values_per_group": 16,
+    "centralized_intergroup_scalars": 112,
+    "hierarchical_intergroup_scalars": 7,
+    "additions_each": 127,
+    "root_fan_in_before": 128,
+    "root_fan_in_after": 8,
+    "assume_root_in_group_zero": true,
+    "wall_seconds": 0.0022
+  },
+  "D01": {
+    "status": "PASS",
+    "validation_n": 1024,
+    "test_n": 3072,
+    "uniform_bits": 32,
+    "mixed_bits": 20,
+    "selected_widths": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "uniform_test_mse": 0.0,
+    "mixed_test_mse": 0.0,
+    "mse_limit": 1e-05,
+    "range": "signed fixed point [-1,1), width includes sign",
+    "metadata_bits_excluded": true,
+    "wall_seconds": 0.0148
+  },
+  "D02": {
+    "status": "PASS",
+    "weight_format": "signed int16 with 8 fractional bits",
+    "activation_format": "raw integer pixels 0..16, interpreted /16",
+    "accumulator": "int64",
+    "test_n": 540,
+    "agreement": {
+      "median": 1.0,
+      "minimum": 0.9981481481481481,
+      "maximum": 1.0
+    },
+    "accuracy_delta": {
+      "median": 0.0,
+      "minimum": -0.0018518518518518823,
+      "maximum": 0.0
+    },
+    "max_abs_accumulator": 41842,
+    "trials": [
+      [
+        1.0,
+        0.0,
+        40819
+      ],
+      [
+        1.0,
+        0.0,
+        37482
+      ],
+      [
+        0.9981481481481481,
+        -0.0018518518518518823,
+        37418
+      ],
+      [
+        1.0,
+        0.0,
+        41193
+      ],
+      [
+        1.0,
+        0.0,
+        35922
+      ],
+      [
+        1.0,
+        0.0,
+        37746
+      ],
+      [
+        1.0,
+        0.0,
+        40296
+      ],
+      [
+        1.0,
+        0.0,
+        37412
+      ],
+      [
+        1.0,
+        0.0,
+        41842
+      ],
+      [
+        1.0,
+        0.0,
+        39549
+      ]
+    ],
+    "wall_seconds": 0.0606
+  },
+  "D04": {
+    "status": "PASS",
+    "samples": 4096,
+    "features": 16,
+    "baseline_multiplications_per_dot": 16,
+    "distributed_arithmetic_multiplications_per_dot": 0,
+    "table_lookups_per_dot": 32,
+    "table_entries": 64,
+    "precomputation_excluded": true,
+    "accumulator": "int64",
+    "speed_tested": false,
+    "wall_seconds": 0.0023
+  },
+  "D05": {
+    "status": "PASS",
+    "samples": 10001,
+    "iterations": 16,
+    "fixed_point_fractional_bits": 24,
+    "max_cos_error": 3.0541981754755865e-05,
+    "max_sin_error": 3.054198175458933e-05,
+    "angle_range_radians": [
+      -1.5707963267948966,
+      1.5707963267948966
+    ],
+    "lookup_constants_precomputed": true,
+    "wall_seconds": 0.0011
+  },
+  "E01": {
+    "status": "PASS",
+    "cycles": 4096,
+    "registers": 16,
+    "always_clocked_register_events": 65536,
+    "gated_register_events": 6784,
+    "event_reduction": 0.896484375,
+    "power_measured": false,
+    "wall_seconds": 0.012
+  },
+  "E03": {
+    "status": "PASS",
+    "samples": 100,
+    "assumed_stage_cycles": [
+      2,
+      3,
+      1
+    ],
+    "serial_cycles": 600,
+    "pipelined_cycles": 303,
+    "initiation_interval_cycles": 3,
+    "simulated_schedule": true,
+    "wall_seconds": 0.0002
+  },
+  "E04": {
+    "status": "PASS",
+    "cycles": 4096,
+    "registers_before": 2,
+    "registers_after": 1,
+    "initial_states_compatible": true,
+    "physical_timing_tested": false,
+    "wall_seconds": 0.0029
+  },
+  "E05": {
+    "status": "PASS",
+    "vectors": 4096,
+    "parallel_multipliers": 4,
+    "folded_multipliers": 1,
+    "parallel_assumed_cycles_per_vector": 1,
+    "folded_assumed_cycles_per_vector": 4,
+    "register_mux_overhead_excluded": true,
+    "wall_seconds": 0.0002
+  },
+  "E06": {
+    "status": "PASS",
+    "input_scalars": 8192,
+    "kernel_size": 5,
+    "output_scalars": 8188,
+    "materialized_batch_input_scalars": 8192,
+    "streaming_input_buffer_scalars": 5,
+    "output_and_weights_excluded": true,
+    "physical_memory_measured": false,
+    "wall_seconds": 0.0065
+  },
+  "F01": {
+    "status": "PASS",
+    "sat_by_gate_count": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "minimum_nand_gates": 4,
+    "circuit": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "all_four_truth_rows_verified": true,
+    "solver": "SymPy dpll2",
+    "wall_seconds": 0.0557
+  },
+  "F02": {
+    "status": "PASS",
+    "inputs": 256,
+    "two_input_luts": 7,
+    "three_input_luts": 5,
+    "tree_only_mapping": true,
+    "exact_truth_table": true,
+    "wall_seconds": 0.0004
+  },
+  "F03": {
+    "status": "PASS",
+    "equivalence_miter_satisfiable": false,
+    "mutant_miter_satisfiable": true,
+    "counterexample": {
+      "a": true,
+      "c": true,
+      "b": false
+    },
+    "solver": "SymPy dpll2",
+    "wall_seconds": 0.0007
+  },
+  "F04": {
+    "status": "PASS",
+    "models": 10,
+    "pareto_points": 7,
+    "front": [
+      {
+        "depth": 1,
+        "nodes": 3,
+        "validation_error": 0.2200557103064067
+      },
+      {
+        "depth": 2,
+        "nodes": 7,
+        "validation_error": 0.1977715877437326
+      },
+      {
+        "depth": 3,
+        "nodes": 15,
+        "validation_error": 0.14484679665738162
+      },
+      {
+        "depth": 4,
+        "nodes": 31,
+        "validation_error": 0.12534818941504178
+      },
+      {
+        "depth": 5,
+        "nodes": 49,
+        "validation_error": 0.12256267409470752
+      },
+      {
+        "depth": 6,
+        "nodes": 69,
+        "validation_error": 0.08356545961002786
+      },
+      {
+        "depth": 8,
+        "nodes": 93,
+        "validation_error": 0.0807799442896936
+      }
+    ],
+    "selected": {
+      "depth": 6,
+      "nodes": 69,
+      "validation_error": 0.08356545961002786
+    },
+    "selected_test_accuracy": 0.875,
+    "best_validation_model": {
+      "depth": 8,
+      "nodes": 93,
+      "validation_error": 0.0807799442896936
+    },
+    "best_validation_model_test_accuracy": 0.8805555555555555,
+    "train_n": 1078,
+    "validation_n": 359,
+    "test_n": 360,
+    "trials": [
+      {
+        "depth": 1,
+        "nodes": 3,
+        "validation_error": 0.2200557103064067
+      },
+      {
+        "depth": 2,
+        "nodes": 7,
+        "validation_error": 0.1977715877437326
+      },
+      {
+        "depth": 3,
+        "nodes": 15,
+        "validation_error": 0.14484679665738162
+      },
+      {
+        "depth": 4,
+        "nodes": 31,
+        "validation_error": 0.12534818941504178
+      },
+      {
+        "depth": 5,
+        "nodes": 49,
+        "validation_error": 0.12256267409470752
+      },
+      {
+        "depth": 6,
+        "nodes": 69,
+        "validation_error": 0.08356545961002786
+      },
+      {
+        "depth": 7,
+        "nodes": 83,
+        "validation_error": 0.08913649025069638
+      },
+      {
+        "depth": 8,
+        "nodes": 93,
+        "validation_error": 0.0807799442896936
+      },
+      {
+        "depth": 9,
+        "nodes": 101,
+        "validation_error": 0.08635097493036212
+      },
+      {
+        "depth": 10,
+        "nodes": 107,
+        "validation_error": 0.08356545961002786
+      }
+    ],
+    "wall_seconds": 0.0782
+  }
+}

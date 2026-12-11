@@ -1,0 +1,75 @@
+numpy_docs [('train', 434394, 18), ('val', 849563, 4), ('test', 233876, 5)]
+sklearn_code [('train', 1722844, 30), ('val', 781152, 7), ('test', 193889, 9)]
+801 numpy_docs blocks_all new 2.831 old+ 0.048 sec 1.836 hist 
+801 numpy_docs cycle new 2.87 old+ 0.02 sec 0.838 hist 01201201
+801 numpy_docs dynamic new 2.927 old+ 0.017 sec 0.651 hist 22222222
+801 numpy_docs fixed2 new 2.927 old+ 0.017 sec 0.605 hist 
+801 numpy_docs fixed0 new 2.851 old+ 0.019 sec 0.896 hist 
+801 numpy_docs guard new 2.927 old+ 0.017 sec 0.685 hist 22222222
+801 numpy_docs frozen new 2.992 old+ 0.0 sec 0.0 hist 
+801 numpy_docs fixed_probe new 2.927 old+ 0.017 sec 0.666 hist 2
+801 numpy_docs full_replay new 2.818 old+ 0.045 sec 1.494 hist 
+801 numpy_docs fixed1 new 2.869 old+ 0.022 sec 0.804 hist 
+801 numpy_docs lora4 new 2.9 old+ 0.005 sec 1.38 hist 
+801 numpy_docs full new 2.825 old+ 0.057 sec 1.221 hist 
+801 sklearn_code frozen new 3.023 old+ 0.0 sec 0.0 hist 
+801 sklearn_code fixed0 new 2.625 old+ 0.268 sec 1.045 hist 
+801 sklearn_code lora4 new 2.731 old+ 0.235 sec 1.352 hist 
+801 sklearn_code fixed_probe new 2.79 old+ 0.18 sec 0.657 hist 2
+801 sklearn_code full new 2.544 old+ 0.353 sec 1.173 hist 
+801 sklearn_code guard new 2.79 old+ 0.18 sec 0.724 hist 22222222
+801 sklearn_code fixed2 new 2.79 old+ 0.18 sec 0.715 hist 
+801 sklearn_code dynamic new 2.79 old+ 0.18 sec 0.71 hist 22222222
+801 sklearn_code fixed1 new 2.698 old+ 0.246 sec 0.878 hist 
+801 sklearn_code full_replay new 2.546 old+ 0.307 sec 1.451 hist 
+801 sklearn_code blocks_all new 2.581 old+ 0.317 sec 1.17 hist 
+801 sklearn_code cycle new 2.658 old+ 0.259 sec 0.853 hist 01201201
+802 numpy_docs frozen new 3.041 old+ 0.0 sec 0.0 hist 
+802 numpy_docs fixed0 new 2.887 old+ 0.031 sec 0.951 hist 
+802 numpy_docs lora4 new 2.932 old+ 0.022 sec 1.298 hist 
+802 numpy_docs fixed_probe new 2.95 old+ 0.018 sec 0.618 hist 2
+802 numpy_docs full new 2.829 old+ 0.061 sec 1.193 hist 
+802 numpy_docs guard new 2.95 old+ 0.018 sec 0.703 hist 22222222
+802 numpy_docs fixed2 new 2.95 old+ 0.018 sec 0.613 hist 
+802 numpy_docs dynamic new 2.95 old+ 0.018 sec 0.654 hist 22222222
+802 numpy_docs fixed1 new 2.909 old+ 0.031 sec 0.783 hist 
+802 numpy_docs full_replay new 2.827 old+ 0.053 sec 1.395 hist 
+802 numpy_docs blocks_all new 2.853 old+ 0.053 sec 1.206 hist 
+802 numpy_docs cycle new 2.897 old+ 0.032 sec 0.828 hist 01201201
+802 sklearn_code lora4 new 2.783 old+ 0.195 sec 1.318 hist 
+802 sklearn_code guard new 2.825 old+ 0.193 sec 0.71 hist 22222222
+802 sklearn_code dynamic new 2.825 old+ 0.193 sec 0.652 hist 22222222
+802 sklearn_code fixed0 new 2.667 old+ 0.247 sec 0.899 hist 
+802 sklearn_code fixed1 new 2.735 old+ 0.235 sec 0.789 hist 
+802 sklearn_code full_replay new 2.604 old+ 0.305 sec 1.372 hist 
+802 sklearn_code frozen new 3.073 old+ 0.0 sec 0.0 hist 
+802 sklearn_code fixed2 new 2.825 old+ 0.193 sec 0.777 hist 
+802 sklearn_code cycle new 2.705 old+ 0.229 sec 0.894 hist 01201201
+802 sklearn_code fixed_probe new 2.825 old+ 0.193 sec 0.661 hist 2
+802 sklearn_code blocks_all new 2.636 old+ 0.323 sec 1.152 hist 
+802 sklearn_code full new 2.606 old+ 0.36 sec 1.178 hist 
+803 numpy_docs lora4 new 2.944 old+ 0.026 sec 1.407 hist 
+803 numpy_docs guard new 2.947 old+ 0.028 sec 0.775 hist 22222202
+803 numpy_docs dynamic new 2.961 old+ 0.027 sec 0.722 hist 22222222
+803 numpy_docs fixed0 new 2.883 old+ 0.035 sec 0.982 hist 
+803 numpy_docs fixed1 new 2.921 old+ 0.034 sec 0.793 hist 
+803 numpy_docs full_replay new 2.821 old+ 0.051 sec 1.386 hist 
+803 numpy_docs frozen new 3.041 old+ 0.0 sec 0.0 hist 
+803 numpy_docs fixed2 new 2.961 old+ 0.027 sec 0.6 hist 
+803 numpy_docs cycle new 2.915 old+ 0.037 sec 0.764 hist 01201201
+803 numpy_docs fixed_probe new 2.961 old+ 0.027 sec 0.605 hist 2
+803 numpy_docs blocks_all new 2.852 old+ 0.051 sec 1.096 hist 
+803 numpy_docs full new 2.823 old+ 0.059 sec 1.316 hist 
+803 sklearn_code blocks_all new 2.644 old+ 0.425 sec 1.275 hist 
+803 sklearn_code lora4 new 2.805 old+ 0.277 sec 1.301 hist 
+803 sklearn_code fixed0 new 2.661 old+ 0.359 sec 0.983 hist 
+803 sklearn_code cycle new 2.731 old+ 0.275 sec 0.82 hist 01201201
+803 sklearn_code dynamic new 2.861 old+ 0.229 sec 0.657 hist 22222222
+803 sklearn_code frozen new 3.115 old+ 0.0 sec 0.0 hist 
+803 sklearn_code fixed2 new 2.861 old+ 0.229 sec 0.643 hist 
+803 sklearn_code fixed1 new 2.764 old+ 0.284 sec 0.785 hist 
+803 sklearn_code full new 2.609 old+ 0.464 sec 1.162 hist 
+803 sklearn_code full_replay new 2.606 old+ 0.404 sec 1.359 hist 
+803 sklearn_code guard new 2.861 old+ 0.229 sec 0.722 hist 22222222
+803 sklearn_code fixed_probe new 2.861 old+ 0.229 sec 0.645 hist 2
+DONE 88.77298408000024

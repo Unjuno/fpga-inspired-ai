@@ -1,0 +1,17 @@
+selected 1101 {'seed': 1101, 'ats': 'r12/r12/r12', 'ffs': 'F/L/L', 'block_mac': 30528, 'cache_elements': 36, 'val_nll': 3.8705708980560303} search seconds 8.231739067000035 count 160
+result 1101 gqa_uniform 3.74698 1.797
+result 1101 dense 3.6603 1.828
+result 1101 mqa_uniform 3.75969 1.652
+result 1101 latent_uniform 3.71224 1.692
+result 1101 integrated_dense 3.67083 2.007
+result 1101 integrated_stream 3.67083 1.67
+result 1101 dense_stream 3.6603 1.931
+result 1101 integrated_local 3.69335 1.768
+result 1101 kv_only 3.67145 1.912
+result 1101 ff_only 3.66053 1.827
+budget 1101 dense_stream 28 1.209 3.68066
+budget 1101 latent_uniform 28 1.218 3.73581
+budget 1101 integrated_stream 27 1.229 3.69222
+budget 1101 mqa_uniform 29 1.216 3.78924
+budget 1101 gqa_uniform 28 1.223 3.77737
+DONE 1101 42.055219495000074

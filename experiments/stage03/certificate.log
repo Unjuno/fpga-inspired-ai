@@ -1,0 +1,39 @@
+cert 8/24
+cert 16/24
+cert 24/24
+checks 428 wall 4.004423639000038 trials 840
+{'family': 'xor', 'n_train': 32, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.12723214285714285, 'fixed_wrong': 0, 'fixed_count': 1157, 'median_consistent_shapes': 3.0}
+{'family': 'xor', 'n_train': 48, 'compatible': 24, 'unique': 7, 'median_fixed_fraction': 0.9230769230769231, 'fixed_wrong': 0, 'fixed_count': 4631, 'median_consistent_shapes': 1.0}
+{'family': 'xor', 'n_train': 64, 'compatible': 24, 'unique': 21, 'median_fixed_fraction': 1.0, 'fixed_wrong': 0, 'fixed_count': 4560, 'median_consistent_shapes': 1.0}
+{'family': 'xor', 'n_train': 96, 'compatible': 24, 'unique': 24, 'median_fixed_fraction': 1.0, 'fixed_wrong': 0, 'fixed_count': 3840, 'median_consistent_shapes': 1.0}
+{'family': 'xor', 'n_train': 128, 'compatible': 24, 'unique': 24, 'median_fixed_fraction': 1.0, 'fixed_wrong': 0, 'fixed_count': 3072, 'median_consistent_shapes': 1.0}
+{'family': 'and', 'n_train': 32, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.04464285714285714, 'fixed_wrong': 0, 'fixed_count': 455, 'median_consistent_shapes': 8.0}
+{'family': 'and', 'n_train': 48, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.7091346153846154, 'fixed_wrong': 0, 'fixed_count': 3420, 'median_consistent_shapes': 1.0}
+{'family': 'and', 'n_train': 64, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.8723958333333333, 'fixed_wrong': 0, 'fixed_count': 3980, 'median_consistent_shapes': 1.0}
+{'family': 'and', 'n_train': 96, 'compatible': 24, 'unique': 5, 'median_fixed_fraction': 0.95, 'fixed_wrong': 0, 'fixed_count': 3641, 'median_consistent_shapes': 1.0}
+{'family': 'and', 'n_train': 128, 'compatible': 24, 'unique': 23, 'median_fixed_fraction': 1.0, 'fixed_wrong': 0, 'fixed_count': 3064, 'median_consistent_shapes': 1.0}
+{'family': 'or', 'n_train': 32, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.029017857142857144, 'fixed_wrong': 0, 'fixed_count': 459, 'median_consistent_shapes': 7.5}
+{'family': 'or', 'n_train': 48, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.6442307692307692, 'fixed_wrong': 0, 'fixed_count': 3060, 'median_consistent_shapes': 1.0}
+{'family': 'or', 'n_train': 64, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.8177083333333333, 'fixed_wrong': 0, 'fixed_count': 3808, 'median_consistent_shapes': 1.0}
+{'family': 'or', 'n_train': 96, 'compatible': 24, 'unique': 10, 'median_fixed_fraction': 0.95, 'fixed_wrong': 0, 'fixed_count': 3683, 'median_consistent_shapes': 1.0}
+{'family': 'or', 'n_train': 128, 'compatible': 24, 'unique': 22, 'median_fixed_fraction': 1.0, 'fixed_wrong': 0, 'fixed_count': 3056, 'median_consistent_shapes': 1.0}
+{'family': 'mux', 'n_train': 32, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.07589285714285715, 'fixed_wrong': 0, 'fixed_count': 694, 'median_consistent_shapes': 4.5}
+{'family': 'mux', 'n_train': 48, 'compatible': 24, 'unique': 1, 'median_fixed_fraction': 0.8653846153846154, 'fixed_wrong': 0, 'fixed_count': 4171, 'median_consistent_shapes': 1.0}
+{'family': 'mux', 'n_train': 64, 'compatible': 24, 'unique': 6, 'median_fixed_fraction': 0.9166666666666666, 'fixed_wrong': 0, 'fixed_count': 4288, 'median_consistent_shapes': 1.0}
+{'family': 'mux', 'n_train': 96, 'compatible': 24, 'unique': 15, 'median_fixed_fraction': 1.0, 'fixed_wrong': 0, 'fixed_count': 3760, 'median_consistent_shapes': 1.0}
+{'family': 'mux', 'n_train': 128, 'compatible': 24, 'unique': 23, 'median_fixed_fraction': 1.0, 'fixed_wrong': 0, 'fixed_count': 3064, 'median_consistent_shapes': 1.0}
+{'family': 'unary', 'n_train': 32, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.026785714285714288, 'fixed_wrong': 0, 'fixed_count': 511, 'median_consistent_shapes': 12.0}
+{'family': 'unary', 'n_train': 48, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.5793269230769231, 'fixed_wrong': 0, 'fixed_count': 2941, 'median_consistent_shapes': 4.0}
+{'family': 'unary', 'n_train': 64, 'compatible': 24, 'unique': 0, 'median_fixed_fraction': 0.8333333333333334, 'fixed_wrong': 0, 'fixed_count': 3660, 'median_consistent_shapes': 4.0}
+{'family': 'unary', 'n_train': 96, 'compatible': 24, 'unique': 9, 'median_fixed_fraction': 0.95, 'fixed_wrong': 0, 'fixed_count': 3602, 'median_consistent_shapes': 4.0}
+{'family': 'unary', 'n_train': 128, 'compatible': 24, 'unique': 19, 'median_fixed_fraction': 1.0, 'fixed_wrong': 0, 'fixed_count': 3008, 'median_consistent_shapes': 4.0}
+{'family': 'cross', 'n_train': 32, 'compatible': 22, 'unique': 0, 'median_fixed_fraction': 0.26785714285714285, 'fixed_wrong': 891, 'fixed_count': 1862, 'median_consistent_shapes': 2.0}
+{'family': 'cross', 'n_train': 48, 'compatible': 0, 'unique': 0, 'median_fixed_fraction': 0.0, 'fixed_wrong': 0, 'fixed_count': 0, 'median_consistent_shapes': 0.0}
+{'family': 'cross', 'n_train': 64, 'compatible': 0, 'unique': 0, 'median_fixed_fraction': 0.0, 'fixed_wrong': 0, 'fixed_count': 0, 'median_consistent_shapes': 0.0}
+{'family': 'cross', 'n_train': 96, 'compatible': 0, 'unique': 0, 'median_fixed_fraction': 0.0, 'fixed_wrong': 0, 'fixed_count': 0, 'median_consistent_shapes': 0.0}
+{'family': 'cross', 'n_train': 128, 'compatible': 0, 'unique': 0, 'median_fixed_fraction': 0.0, 'fixed_wrong': 0, 'fixed_count': 0, 'median_consistent_shapes': 0.0}
+{'family': 'random', 'n_train': 32, 'compatible': 16, 'unique': 0, 'median_fixed_fraction': 0.1763392857142857, 'fixed_wrong': 834, 'fixed_count': 1643, 'median_consistent_shapes': 1.0}
+{'family': 'random', 'n_train': 48, 'compatible': 0, 'unique': 0, 'median_fixed_fraction': 0.0, 'fixed_wrong': 0, 'fixed_count': 0, 'median_consistent_shapes': 0.0}
+{'family': 'random', 'n_train': 64, 'compatible': 0, 'unique': 0, 'median_fixed_fraction': 0.0, 'fixed_wrong': 0, 'fixed_count': 0, 'median_consistent_shapes': 0.0}
+{'family': 'random', 'n_train': 96, 'compatible': 0, 'unique': 0, 'median_fixed_fraction': 0.0, 'fixed_wrong': 0, 'fixed_count': 0, 'median_consistent_shapes': 0.0}
+{'family': 'random', 'n_train': 128, 'compatible': 0, 'unique': 0, 'median_fixed_fraction': 0.0, 'fixed_wrong': 0, 'fixed_count': 0, 'median_consistent_shapes': 0.0}

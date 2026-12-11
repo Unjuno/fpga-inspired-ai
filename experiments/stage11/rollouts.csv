@@ -1,0 +1,7 @@
+kind,seed,prompts,steps,decisions,quantized_equal,fp32_complete_sequences_equal,fp32_generated_token_agreement
+char128,801,8,16,128,1,6,0.90625
+char128,802,8,16,128,1,7,0.9609375
+char128,803,8,16,128,1,5,0.8828125
+lexical2048,1101,8,16,128,1,7,0.9453125
+lexical2048,1102,8,16,128,1,8,1.0
+lexical2048,1103,8,16,128,1,6,0.9375

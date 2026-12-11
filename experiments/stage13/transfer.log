@@ -1,0 +1,3 @@
+transfer {'seed': 1101, 'ats': 'r12/r12/r12', 'ffs': 'F/L/L', 'conversion_sec': 0.11161294800012911, 'train_sec': 1.928261374000158, 'test_nll': 3.6708277463912964, 'test_ppl': 39.28440993444102, 'max_param_difference': 0.0}
+transfer {'seed': 1102, 'ats': 'r12/r12/r12', 'ffs': 'F/L/L', 'conversion_sec': 0.11789039700033754, 'train_sec': 1.8671225070002038, 'test_nll': 3.6886868476867676, 'test_ppl': 39.99229648481033, 'max_param_difference': 0.0}
+transfer {'seed': 1103, 'ats': 'r12/r12/r12', 'ffs': 'F/L/L', 'conversion_sec': 0.10909774699985064, 'train_sec': 1.7403481920000559, 'test_nll': 3.721852421760559, 'test_ppl': 41.34090401262099, 'max_param_difference': 0.0}

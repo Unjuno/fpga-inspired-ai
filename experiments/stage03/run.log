@@ -1,0 +1,63 @@
+Independent objective checks: 26
+4/24 target seeds complete; 8.45s
+8/24 target seeds complete; 16.98s
+12/24 target seeds complete; 25.79s
+16/24 target seeds complete; 34.23s
+20/24 target seeds complete; 42.47s
+24/24 target seeds complete; 50.51s
+wall_seconds 50.67235550200007
+xor 32 majority=49.1 xor_only=76.8 erm=76.8 mdl=49.1 oracle_class=76.8 forest=46.0 flat_lut=49.1 ERM_exact=3 MDL_exact=0 bits=4.0 ms=9.24
+xor 48 majority=49.0 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=45.9 flat_lut=49.0 ERM_exact=14 MDL_exact=14 bits=40.0 ms=9.64
+xor 64 majority=48.7 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=45.1 flat_lut=48.7 ERM_exact=22 MDL_exact=22 bits=40.0 ms=9.98
+xor 96 majority=48.8 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=45.9 flat_lut=48.8 ERM_exact=24 MDL_exact=24 bits=40.0 ms=9.83
+xor 128 majority=47.7 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=45.3 flat_lut=47.7 ERM_exact=24 MDL_exact=24 bits=40.0 ms=10.61
+and 32 majority=75.2 xor_only=56.7 erm=68.3 mdl=75.2 oracle_class=79.5 forest=75.2 flat_lut=75.2 ERM_exact=0 MDL_exact=0 bits=4.0 ms=6.53
+and 48 majority=75.0 xor_only=63.5 erm=89.4 mdl=75.0 oracle_class=89.4 forest=76.9 flat_lut=75.0 ERM_exact=1 MDL_exact=1 bits=15.0 ms=8.32
+and 64 majority=75.0 xor_only=67.4 erm=95.8 mdl=95.8 oracle_class=95.8 forest=77.9 flat_lut=75.0 ERM_exact=5 MDL_exact=5 bits=41.0 ms=8.44
+and 96 majority=75.0 xor_only=72.5 erm=100.0 mdl=100.0 oracle_class=100.0 forest=78.8 flat_lut=75.0 ERM_exact=15 MDL_exact=15 bits=41.0 ms=8.56
+and 128 majority=74.6 xor_only=73.4 erm=100.0 mdl=100.0 oracle_class=100.0 forest=79.7 flat_lut=74.6 ERM_exact=24 MDL_exact=24 bits=41.0 ms=9.00
+or 32 majority=75.0 xor_only=53.6 erm=62.1 mdl=75.0 oracle_class=79.9 forest=74.6 flat_lut=75.0 ERM_exact=0 MDL_exact=0 bits=4.0 ms=6.54
+or 48 majority=74.8 xor_only=60.6 erm=86.5 mdl=74.8 oracle_class=86.5 forest=76.2 flat_lut=74.8 ERM_exact=1 MDL_exact=1 bits=4.0 ms=8.34
+or 64 majority=75.3 xor_only=64.8 erm=92.2 mdl=92.2 oracle_class=92.2 forest=77.9 flat_lut=75.3 ERM_exact=2 MDL_exact=2 bits=41.0 ms=8.49
+or 96 majority=75.3 xor_only=69.4 erm=100.0 mdl=100.0 oracle_class=100.0 forest=79.4 flat_lut=75.3 ERM_exact=17 MDL_exact=17 bits=41.0 ms=8.72
+or 128 majority=75.0 xor_only=74.2 erm=100.0 mdl=100.0 oracle_class=100.0 forest=81.2 flat_lut=75.0 ERM_exact=24 MDL_exact=24 bits=41.0 ms=9.10
+mux 32 majority=49.1 xor_only=56.7 erm=86.6 mdl=49.3 oracle_class=85.7 forest=66.3 flat_lut=49.1 ERM_exact=0 MDL_exact=0 bits=4.0 ms=8.33
+mux 48 majority=49.3 xor_only=63.0 erm=92.3 mdl=92.3 oracle_class=92.3 forest=69.5 flat_lut=49.3 ERM_exact=5 MDL_exact=5 bits=37.0 ms=11.01
+mux 64 majority=49.0 xor_only=65.4 erm=95.8 mdl=95.8 oracle_class=95.8 forest=71.4 flat_lut=49.0 ERM_exact=9 MDL_exact=9 bits=37.0 ms=11.09
+mux 96 majority=48.4 xor_only=66.9 erm=100.0 mdl=100.0 oracle_class=100.0 forest=78.1 flat_lut=48.4 ERM_exact=19 MDL_exact=19 bits=37.0 ms=11.78
+mux 128 majority=47.7 xor_only=67.2 erm=100.0 mdl=100.0 oracle_class=100.0 forest=80.5 flat_lut=47.7 ERM_exact=24 MDL_exact=24 bits=37.0 ms=11.84
+unary 32 majority=48.7 xor_only=70.1 erm=92.9 mdl=92.9 oracle_class=92.9 forest=70.3 flat_lut=48.7 ERM_exact=10 MDL_exact=10 bits=26.0 ms=4.45
+unary 48 majority=48.6 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=72.8 flat_lut=48.6 ERM_exact=19 MDL_exact=19 bits=26.0 ms=6.19
+unary 64 majority=48.4 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=81.8 flat_lut=48.4 ERM_exact=24 MDL_exact=24 bits=26.0 ms=6.38
+unary 96 majority=48.1 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=84.4 flat_lut=48.1 ERM_exact=24 MDL_exact=24 bits=26.0 ms=6.35
+unary 128 majority=48.0 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=91.0 flat_lut=48.0 ERM_exact=24 MDL_exact=24 bits=26.0 ms=6.89
+xor_noise10 32 majority=49.1 xor_only=53.1 erm=55.4 mdl=49.1 oracle_class=53.1 forest=47.5 flat_lut=49.1 ERM_exact=0 MDL_exact=0 bits=4.0 ms=9.83
+xor_noise10 48 majority=49.5 xor_only=69.0 erm=69.0 mdl=50.0 oracle_class=69.0 forest=47.1 flat_lut=49.5 ERM_exact=0 MDL_exact=0 bits=4.0 ms=10.99
+xor_noise10 64 majority=49.0 xor_only=85.9 erm=85.9 mdl=53.1 oracle_class=85.9 forest=44.5 flat_lut=49.0 ERM_exact=4 MDL_exact=2 bits=22.0 ms=11.26
+xor_noise10 96 majority=49.4 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=45.9 flat_lut=49.4 ERM_exact=16 MDL_exact=15 bits=40.0 ms=11.51
+xor_noise10 128 majority=47.7 xor_only=100.0 erm=100.0 mdl=100.0 oracle_class=100.0 forest=45.3 flat_lut=47.7 ERM_exact=23 MDL_exact=23 bits=40.0 ms=11.63
+and_noise10 32 majority=75.2 xor_only=55.4 erm=59.2 mdl=75.2 oracle_class=71.9 forest=72.3 flat_lut=75.2 ERM_exact=0 MDL_exact=0 bits=4.0 ms=7.96
+and_noise10 48 majority=75.0 xor_only=54.6 erm=68.0 mdl=75.0 oracle_class=73.8 forest=74.5 flat_lut=75.0 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.01
+and_noise10 64 majority=75.0 xor_only=57.0 erm=80.5 mdl=75.8 oracle_class=84.9 forest=74.2 flat_lut=75.0 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.24
+and_noise10 96 majority=75.0 xor_only=66.9 erm=92.2 mdl=89.7 oracle_class=92.2 forest=75.3 flat_lut=75.0 ERM_exact=4 MDL_exact=3 bits=41.0 ms=11.45
+and_noise10 128 majority=74.6 xor_only=70.3 erm=98.0 mdl=98.0 oracle_class=98.0 forest=77.3 flat_lut=74.6 ERM_exact=11 MDL_exact=11 bits=41.0 ms=11.83
+or_noise10 32 majority=75.0 xor_only=49.8 erm=50.9 mdl=75.0 oracle_class=69.2 forest=71.4 flat_lut=75.0 ERM_exact=0 MDL_exact=0 bits=4.0 ms=8.28
+or_noise10 48 majority=74.8 xor_only=51.4 erm=66.8 mdl=74.5 oracle_class=72.1 forest=71.9 flat_lut=74.8 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.44
+or_noise10 64 majority=75.3 xor_only=55.5 erm=83.6 mdl=75.0 oracle_class=84.4 forest=71.4 flat_lut=75.3 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.24
+or_noise10 96 majority=75.3 xor_only=60.3 erm=93.1 mdl=92.5 oracle_class=93.1 forest=75.0 flat_lut=75.3 ERM_exact=3 MDL_exact=2 bits=41.0 ms=11.79
+or_noise10 128 majority=75.0 xor_only=69.9 erm=96.1 mdl=96.1 oracle_class=96.1 forest=77.3 flat_lut=75.0 ERM_exact=7 MDL_exact=7 bits=41.0 ms=11.92
+mux_noise10 32 majority=49.1 xor_only=52.2 erm=53.8 mdl=49.1 oracle_class=58.5 forest=62.9 flat_lut=49.1 ERM_exact=0 MDL_exact=0 bits=4.0 ms=9.89
+mux_noise10 48 majority=49.5 xor_only=51.2 erm=62.0 mdl=50.2 oracle_class=74.8 forest=66.8 flat_lut=49.5 ERM_exact=1 MDL_exact=1 bits=4.0 ms=10.86
+mux_noise10 64 majority=49.0 xor_only=55.5 erm=84.9 mdl=81.5 oracle_class=85.4 forest=65.6 flat_lut=49.0 ERM_exact=1 MDL_exact=1 bits=37.0 ms=11.02
+mux_noise10 96 majority=48.8 xor_only=62.8 erm=95.0 mdl=95.0 oracle_class=95.0 forest=71.2 flat_lut=48.8 ERM_exact=4 MDL_exact=4 bits=37.0 ms=11.29
+mux_noise10 128 majority=47.7 xor_only=67.2 erm=100.0 mdl=100.0 oracle_class=100.0 forest=76.6 flat_lut=47.7 ERM_exact=14 MDL_exact=14 bits=37.0 ms=11.67
+cross 32 majority=49.6 xor_only=51.8 erm=51.3 mdl=49.6 forest=48.0 flat_lut=49.6 ERM_exact=0 MDL_exact=0 bits=4.0 ms=9.78
+cross 48 majority=49.0 xor_only=56.2 erm=56.2 mdl=49.3 forest=47.1 flat_lut=49.0 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.22
+cross 64 majority=49.0 xor_only=66.7 erm=66.7 mdl=50.0 forest=45.6 flat_lut=49.0 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.34
+cross 96 majority=49.4 xor_only=69.1 erm=69.1 mdl=66.6 forest=46.9 flat_lut=49.4 ERM_exact=0 MDL_exact=0 bits=40.0 ms=11.42
+cross 128 majority=47.7 xor_only=71.9 erm=71.9 mdl=71.9 forest=47.3 flat_lut=47.7 ERM_exact=0 MDL_exact=0 bits=40.0 ms=11.59
+random 32 majority=49.1 xor_only=49.3 erm=48.9 mdl=49.1 forest=49.8 flat_lut=49.1 ERM_exact=0 MDL_exact=0 bits=4.0 ms=10.35
+random 48 majority=49.0 xor_only=50.2 erm=50.2 mdl=49.0 forest=50.7 flat_lut=49.0 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.41
+random 64 majority=49.0 xor_only=51.6 erm=51.6 mdl=49.0 forest=50.5 flat_lut=49.0 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.63
+random 96 majority=48.1 xor_only=48.8 erm=48.8 mdl=48.8 forest=50.6 flat_lut=48.1 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.64
+random 128 majority=47.7 xor_only=49.2 erm=49.2 mdl=47.7 forest=50.4 flat_lut=47.7 ERM_exact=0 MDL_exact=0 bits=4.0 ms=11.35

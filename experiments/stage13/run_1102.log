@@ -1,0 +1,17 @@
+selected 1102 {'seed': 1102, 'ats': 'r12/r12/r12', 'ffs': 'F/L/L', 'block_mac': 30528, 'cache_elements': 36, 'val_nll': 3.767064889272054} search seconds 9.114302464000048 count 160
+result 1102 latent_uniform 3.74166 2.057
+result 1102 dense 3.68471 1.974
+result 1102 integrated_dense 3.68869 2.074
+result 1102 integrated_stream 3.68869 1.709
+result 1102 integrated_local 3.70035 1.711
+result 1102 dense_stream 3.68471 1.917
+result 1102 gqa_uniform 3.77046 1.895
+result 1102 kv_only 3.68854 1.944
+result 1102 mqa_uniform 3.76824 1.947
+result 1102 ff_only 3.68486 1.941
+budget 1102 dense_stream 25 1.201 3.70279
+budget 1102 mqa_uniform 26 1.22 3.79546
+budget 1102 gqa_uniform 27 1.245 3.79213
+budget 1102 integrated_stream 24 1.239 3.70749
+budget 1102 latent_uniform 26 1.212 3.76103
+DONE 1102 44.947485475999656

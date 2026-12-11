@@ -1,0 +1,5 @@
+{
+  "exact_lower_bound_checks": 2700,
+  "independent_certified_prefixes": 229,
+  "exhaustive_small_sample_checks": 204800
+}

@@ -1,0 +1,16 @@
+time 1.9325079829999936 cross_checks 16800
+xor_clean 32 consistent 32 certified 0 exact 1 true connected 0
+xor_clean 48 consistent 32 certified 6 exact 17 true connected 6
+xor_clean 64 consistent 32 certified 22 exact 27 true connected 22
+xor_clean 96 consistent 32 certified 32 exact 32 true connected 32
+xor_clean 128 consistent 32 certified 32 exact 32 true connected 32
+cross_interaction 32 consistent 22 certified 0 exact 0 true connected 0
+cross_interaction 48 consistent 0 certified 0 exact 0 true connected 0
+cross_interaction 64 consistent 0 certified 0 exact 0 true connected 0
+cross_interaction 96 consistent 0 certified 0 exact 0 true connected 0
+cross_interaction 128 consistent 0 certified 0 exact 0 true connected 0
+random_balanced 32 consistent 18 certified 0 exact 0 true connected 0
+random_balanced 48 consistent 0 certified 0 exact 0 true connected 0
+random_balanced 64 consistent 0 certified 0 exact 0 true connected 0
+random_balanced 96 consistent 0 certified 0 exact 0 true connected 0
+random_balanced 128 consistent 0 certified 0 exact 0 true connected 0

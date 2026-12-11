@@ -1,0 +1,13 @@
+corpus [('train', 1087381, 131), ('val', 167432, 15), ('test', 83664, 15)]
+trained 703 2.583445910000137
+chosen 703 FLL count 39 search sec 1.07410365800024
+result dense350 FFF 2.9088 0.298
+result uniform_map0 MMM 3.0058 0.282
+result hetero_map0 FLL 2.9103 0.252
+result dense430 FFF 2.8594 0.289
+result uniform_map_ft MMM 2.8866 0.284
+result hetero_map_ft FLL 2.8537 0.255
+result hetero_pwl_ft FLL 2.8536 0.311
+result uniform_scratch MMM 2.9227 0.285
+result hetero_scratch FLL 2.873 0.324
+DONE 14.923697407999953

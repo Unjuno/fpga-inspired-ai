@@ -1,0 +1,2501 @@
+[
+  {
+    "seed": 0,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 92,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 0,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 44,
+      "xor": 48,
+      "and": 0,
+      "or": 48
+    }
+  },
+  {
+    "seed": 0,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 56,
+      "mux": 46,
+      "xor": 54,
+      "and": 52,
+      "or": 0
+    }
+  },
+  {
+    "seed": 0,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 48,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 0,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 0,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 48,
+      "and": 80,
+      "or": 80
+    }
+  },
+  {
+    "seed": 0,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 84,
+      "mux": 84,
+      "xor": 74,
+      "and": 79,
+      "or": 77
+    }
+  },
+  {
+    "seed": 1,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 72,
+      "xor": 0,
+      "and": 60,
+      "or": 60
+    }
+  },
+  {
+    "seed": 1,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 0,
+      "or": 39
+    }
+  },
+  {
+    "seed": 1,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 28,
+      "xor": 40,
+      "and": 39,
+      "or": 0
+    }
+  },
+  {
+    "seed": 1,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 16,
+      "mux": 0,
+      "xor": 16,
+      "and": 16,
+      "or": 16
+    }
+  },
+  {
+    "seed": 1,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 1,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 48,
+      "and": 76,
+      "or": 76
+    }
+  },
+  {
+    "seed": 1,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 88,
+      "mux": 80,
+      "xor": 76,
+      "and": 81,
+      "or": 78
+    }
+  },
+  {
+    "seed": 2,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 80,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 2,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 44,
+      "and": 0,
+      "or": 42
+    }
+  },
+  {
+    "seed": 2,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 44,
+      "or": 0
+    }
+  },
+  {
+    "seed": 2,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 64,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 2,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 2,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 120,
+      "unary": 96,
+      "mux": 80,
+      "xor": 64,
+      "and": 68,
+      "or": 76
+    }
+  },
+  {
+    "seed": 2,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 92,
+      "mux": 86,
+      "xor": 76,
+      "and": 83,
+      "or": 82
+    }
+  },
+  {
+    "seed": 3,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 3,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 46,
+      "and": 0,
+      "or": 46
+    }
+  },
+  {
+    "seed": 3,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 46,
+      "or": 0
+    }
+  },
+  {
+    "seed": 3,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 48,
+      "mux": 0,
+      "xor": 40,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 3,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 3,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 120,
+      "unary": 88,
+      "mux": 76,
+      "xor": 48,
+      "and": 68,
+      "or": 76
+    }
+  },
+  {
+    "seed": 3,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 94,
+      "mux": 86,
+      "xor": 78,
+      "and": 80,
+      "or": 82
+    }
+  },
+  {
+    "seed": 4,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 80,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 4,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 0,
+      "or": 48
+    }
+  },
+  {
+    "seed": 4,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 48,
+      "or": 0
+    }
+  },
+  {
+    "seed": 4,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 32,
+      "mux": 0,
+      "xor": 32,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 4,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 4,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 96,
+      "xor": 32,
+      "and": 72,
+      "or": 72
+    }
+  },
+  {
+    "seed": 4,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 92,
+      "mux": 82,
+      "xor": 80,
+      "and": 80,
+      "or": 84
+    }
+  },
+  {
+    "seed": 5,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 92,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 5,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 0,
+      "or": 40
+    }
+  },
+  {
+    "seed": 5,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 40,
+      "or": 0
+    }
+  },
+  {
+    "seed": 5,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 48,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 5,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 5,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 84,
+      "xor": 32,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 5,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 94,
+      "mux": 88,
+      "xor": 80,
+      "and": 85,
+      "or": 83
+    }
+  },
+  {
+    "seed": 6,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 92,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 6,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 44,
+      "xor": 48,
+      "and": 0,
+      "or": 48
+    }
+  },
+  {
+    "seed": 6,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 44,
+      "xor": 48,
+      "and": 48,
+      "or": 0
+    }
+  },
+  {
+    "seed": 6,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 56,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 6,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 48,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 6,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 84,
+      "xor": 48,
+      "and": 80,
+      "or": 80
+    }
+  },
+  {
+    "seed": 6,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 86,
+      "mux": 84,
+      "xor": 74,
+      "and": 81,
+      "or": 81
+    }
+  },
+  {
+    "seed": 7,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 92,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 7,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 0,
+      "or": 46
+    }
+  },
+  {
+    "seed": 7,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 46,
+      "or": 0
+    }
+  },
+  {
+    "seed": 7,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 48,
+      "mux": 0,
+      "xor": 48,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 7,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 48,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 7,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 120,
+      "unary": 96,
+      "mux": 80,
+      "xor": 48,
+      "and": 68,
+      "or": 76
+    }
+  },
+  {
+    "seed": 7,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 94,
+      "mux": 84,
+      "xor": 78,
+      "and": 86,
+      "or": 86
+    }
+  },
+  {
+    "seed": 8,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 8,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 46,
+      "and": 0,
+      "or": 47
+    }
+  },
+  {
+    "seed": 8,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 46,
+      "and": 48,
+      "or": 0
+    }
+  },
+  {
+    "seed": 8,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 48,
+      "mux": 0,
+      "xor": 40,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 8,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 8,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 96,
+      "xor": 56,
+      "and": 76,
+      "or": 80
+    }
+  },
+  {
+    "seed": 8,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 94,
+      "mux": 86,
+      "xor": 78,
+      "and": 87,
+      "or": 84
+    }
+  },
+  {
+    "seed": 9,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 72,
+      "xor": 0,
+      "and": 60,
+      "or": 60
+    }
+  },
+  {
+    "seed": 9,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 0,
+      "or": 39
+    }
+  },
+  {
+    "seed": 9,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 39,
+      "or": 0
+    }
+  },
+  {
+    "seed": 9,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 64,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 9,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "mux",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 0,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 9,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 88,
+      "mux": 88,
+      "xor": 48,
+      "and": 68,
+      "or": 68
+    }
+  },
+  {
+    "seed": 9,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 86,
+      "mux": 78,
+      "xor": 76,
+      "and": 81,
+      "or": 78
+    }
+  },
+  {
+    "seed": 10,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 80,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 10,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 0,
+      "or": 38
+    }
+  },
+  {
+    "seed": 10,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 38,
+      "or": 0
+    }
+  },
+  {
+    "seed": 10,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 64,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 10,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 48,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 10,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 88,
+      "mux": 80,
+      "xor": 64,
+      "and": 72,
+      "or": 72
+    }
+  },
+  {
+    "seed": 10,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 90,
+      "mux": 82,
+      "xor": 82,
+      "and": 81,
+      "or": 81
+    }
+  },
+  {
+    "seed": 11,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 104,
+      "mux": 88,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 11,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 52,
+      "mux": 46,
+      "xor": 52,
+      "and": 0,
+      "or": 50
+    }
+  },
+  {
+    "seed": 11,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 52,
+      "mux": 46,
+      "xor": 52,
+      "and": 50,
+      "or": 0
+    }
+  },
+  {
+    "seed": 11,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 64,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 11,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 64,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 11,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 48,
+      "and": 72,
+      "or": 72
+    }
+  },
+  {
+    "seed": 11,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 80,
+      "and": 87,
+      "or": 84
+    }
+  },
+  {
+    "seed": 12,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 12,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 0,
+      "or": 46
+    }
+  },
+  {
+    "seed": 12,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 46,
+      "and": 46,
+      "or": 0
+    }
+  },
+  {
+    "seed": 12,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 56,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 12,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "mux",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 0,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 12,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 120,
+      "unary": 96,
+      "mux": 80,
+      "xor": 48,
+      "and": 72,
+      "or": 68
+    }
+  },
+  {
+    "seed": 12,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 98,
+      "mux": 88,
+      "xor": 76,
+      "and": 86,
+      "or": 83
+    }
+  },
+  {
+    "seed": 13,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 80,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 13,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 0,
+      "or": 40
+    }
+  },
+  {
+    "seed": 13,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 40,
+      "or": 0
+    }
+  },
+  {
+    "seed": 13,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 32,
+      "mux": 0,
+      "xor": 32,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 13,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 13,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 88,
+      "mux": 88,
+      "xor": 48,
+      "and": 68,
+      "or": 68
+    }
+  },
+  {
+    "seed": 13,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 98,
+      "mux": 90,
+      "xor": 76,
+      "and": 80,
+      "or": 87
+    }
+  },
+  {
+    "seed": 14,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 14,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 0,
+      "or": 46
+    }
+  },
+  {
+    "seed": 14,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 46,
+      "or": 0
+    }
+  },
+  {
+    "seed": 14,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 48,
+      "mux": 0,
+      "xor": 48,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 14,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 48,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 14,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 80,
+      "xor": 48,
+      "and": 68,
+      "or": 68
+    }
+  },
+  {
+    "seed": 14,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 92,
+      "mux": 84,
+      "xor": 80,
+      "and": 83,
+      "or": 81
+    }
+  },
+  {
+    "seed": 15,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 80,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 15,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 40,
+      "xor": 48,
+      "and": 0,
+      "or": 48
+    }
+  },
+  {
+    "seed": 15,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 36,
+      "xor": 42,
+      "and": 41,
+      "or": 0
+    }
+  },
+  {
+    "seed": 15,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 48,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 15,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 15,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 124,
+      "unary": 92,
+      "mux": 80,
+      "xor": 56,
+      "and": 70,
+      "or": 68
+    }
+  },
+  {
+    "seed": 15,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 90,
+      "mux": 84,
+      "xor": 78,
+      "and": 81,
+      "or": 80
+    }
+  },
+  {
+    "seed": 16,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 72,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 16,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 28,
+      "xor": 36,
+      "and": 0,
+      "or": 34
+    }
+  },
+  {
+    "seed": 16,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 28,
+      "xor": 36,
+      "and": 34,
+      "or": 0
+    }
+  },
+  {
+    "seed": 16,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 56,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 16,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 48,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 16,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 72,
+      "mux": 72,
+      "xor": 48,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 16,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 92,
+      "mux": 90,
+      "xor": 78,
+      "and": 88,
+      "or": 81
+    }
+  },
+  {
+    "seed": 17,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 72,
+      "xor": 0,
+      "and": 60,
+      "or": 60
+    }
+  },
+  {
+    "seed": 17,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 32,
+      "xor": 40,
+      "and": 0,
+      "or": 39
+    }
+  },
+  {
+    "seed": 17,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 28,
+      "xor": 40,
+      "and": 39,
+      "or": 0
+    }
+  },
+  {
+    "seed": 17,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 48,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 17,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 48,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 17,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 72,
+      "xor": 48,
+      "and": 68,
+      "or": 68
+    }
+  },
+  {
+    "seed": 17,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 92,
+      "mux": 82,
+      "xor": 78,
+      "and": 81,
+      "or": 84
+    }
+  },
+  {
+    "seed": 18,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 92,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 18,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 56,
+      "mux": 46,
+      "xor": 54,
+      "and": 0,
+      "or": 52
+    }
+  },
+  {
+    "seed": 18,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 44,
+      "xor": 48,
+      "and": 48,
+      "or": 0
+    }
+  },
+  {
+    "seed": 18,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 32,
+      "mux": 0,
+      "xor": 32,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 18,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "mux",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 0,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 18,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 100,
+      "mux": 92,
+      "xor": 64,
+      "and": 80,
+      "or": 80
+    }
+  },
+  {
+    "seed": 18,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 88,
+      "mux": 84,
+      "xor": 74,
+      "and": 82,
+      "or": 81
+    }
+  },
+  {
+    "seed": 19,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 80,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 19,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 44,
+      "and": 0,
+      "or": 42
+    }
+  },
+  {
+    "seed": 19,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 44,
+      "and": 42,
+      "or": 0
+    }
+  },
+  {
+    "seed": 19,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 48,
+      "mux": 0,
+      "xor": 40,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 19,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 19,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 80,
+      "xor": 64,
+      "and": 80,
+      "or": 80
+    }
+  },
+  {
+    "seed": 19,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 84,
+      "xor": 78,
+      "and": 85,
+      "or": 86
+    }
+  },
+  {
+    "seed": 20,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 80,
+      "mux": 76,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 20,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 16,
+      "xor": 40,
+      "and": 0,
+      "or": 40
+    }
+  },
+  {
+    "seed": 20,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 40,
+      "mux": 16,
+      "xor": 40,
+      "and": 40,
+      "or": 0
+    }
+  },
+  {
+    "seed": 20,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 64,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 20,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 20,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 124,
+      "unary": 80,
+      "mux": 76,
+      "xor": 48,
+      "and": 62,
+      "or": 66
+    }
+  },
+  {
+    "seed": 20,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 86,
+      "xor": 78,
+      "and": 87,
+      "or": 88
+    }
+  },
+  {
+    "seed": 21,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 21,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 0,
+      "or": 46
+    }
+  },
+  {
+    "seed": 21,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 46,
+      "or": 0
+    }
+  },
+  {
+    "seed": 21,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 56,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 21,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 21,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 120,
+      "unary": 88,
+      "mux": 80,
+      "xor": 48,
+      "and": 72,
+      "or": 66
+    }
+  },
+  {
+    "seed": 21,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 92,
+      "mux": 82,
+      "xor": 78,
+      "and": 79,
+      "or": 80
+    }
+  },
+  {
+    "seed": 22,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 22,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 0,
+      "or": 46
+    }
+  },
+  {
+    "seed": 22,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 46,
+      "or": 0
+    }
+  },
+  {
+    "seed": 22,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 48,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 22,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 48,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 22,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 64,
+      "and": 80,
+      "or": 80
+    }
+  },
+  {
+    "seed": 22,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 90,
+      "mux": 82,
+      "xor": 74,
+      "and": 82,
+      "or": 78
+    }
+  },
+  {
+    "seed": 23,
+    "family": "xor",
+    "representable_classes": [
+      "xor"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 0,
+      "and": 64,
+      "or": 64
+    }
+  },
+  {
+    "seed": 23,
+    "family": "and",
+    "representable_classes": [
+      "and"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 0,
+      "or": 46
+    }
+  },
+  {
+    "seed": 23,
+    "family": "or",
+    "representable_classes": [
+      "or"
+    ],
+    "min_errors": {
+      "constant": 64,
+      "unary": 48,
+      "mux": 32,
+      "xor": 48,
+      "and": 46,
+      "or": 0
+    }
+  },
+  {
+    "seed": 23,
+    "family": "mux",
+    "representable_classes": [
+      "mux"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 64,
+      "mux": 0,
+      "xor": 64,
+      "and": 32,
+      "or": 32
+    }
+  },
+  {
+    "seed": 23,
+    "family": "unary",
+    "representable_classes": [
+      "unary",
+      "xor",
+      "and",
+      "or"
+    ],
+    "min_errors": {
+      "constant": 128,
+      "unary": 0,
+      "mux": 32,
+      "xor": 0,
+      "and": 0,
+      "or": 0
+    }
+  },
+  {
+    "seed": 23,
+    "family": "cross",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 124,
+      "unary": 96,
+      "mux": 88,
+      "xor": 64,
+      "and": 78,
+      "or": 78
+    }
+  },
+  {
+    "seed": 23,
+    "family": "random",
+    "representable_classes": [],
+    "min_errors": {
+      "constant": 128,
+      "unary": 96,
+      "mux": 88,
+      "xor": 80,
+      "and": 88,
+      "or": 87
+    }
+  }
+]

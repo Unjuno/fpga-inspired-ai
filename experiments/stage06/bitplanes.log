@@ -1,0 +1,13 @@
+synthetic 0 1.134
+synthetic 1 2.279
+synthetic 2 3.41
+synthetic 3 4.654
+synthetic 4 5.891
+synthetic 5 7.049
+synthetic 6 8.219
+synthetic 7 9.334
+synthetic 8 10.491
+synthetic 9 11.607
+synthetic 10 12.748
+synthetic 11 13.893
+{'synthetic': {'rows': 720, 'conditions': 144, 'seconds': 13.90090039000006}, 'real': {'rows': 72, 'seconds': 2.1382516849998865}}

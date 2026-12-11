@@ -1,0 +1,4 @@
+{"task": "attention", "method": "dense", "rep": 3, "initial_peak_kib": 267352, "final_peak_kib": 403068, "additional_peak_kib": 135716}
+{"task": "attention", "method": "sdpa", "rep": 3, "initial_peak_kib": 267364, "final_peak_kib": 273380, "additional_peak_kib": 6016}
+{"task": "attention", "method": "row128", "rep": 3, "initial_peak_kib": 267248, "final_peak_kib": 280136, "additional_peak_kib": 12888}
+{"task": "attention", "method": "online128", "rep": 3, "initial_peak_kib": 267252, "final_peak_kib": 273396, "additional_peak_kib": 6144}

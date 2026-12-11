@@ -1,0 +1,3 @@
+{'seed': 801, 'full_logit_values': 1966080, 'decode_logit_values': 40960, 'full_max_abs_error': 7.62939453125e-06, 'decode_max_abs_error': 5.7220458984375e-06, 'argmax_disagreements': 0, 'qkv_max_abs_error': 0.0, 'fused_ms': 0.065969, 'split_ms': 0.071648}
+{'seed': 802, 'full_logit_values': 1966080, 'decode_logit_values': 40960, 'full_max_abs_error': 1.52587890625e-05, 'decode_max_abs_error': 7.62939453125e-06, 'argmax_disagreements': 0, 'qkv_max_abs_error': 0.0, 'fused_ms': 0.066139, 'split_ms': 0.072058}
+{'seed': 803, 'full_logit_values': 1966080, 'decode_logit_values': 40960, 'full_max_abs_error': 7.62939453125e-06, 'decode_max_abs_error': 6.67572021484375e-06, 'argmax_disagreements': 0, 'qkv_max_abs_error': 0.0, 'fused_ms': 0.06704, 'split_ms': 0.072519}

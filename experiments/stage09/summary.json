@@ -1,0 +1,22 @@
+{
+  "main_conditions": 72,
+  "followup_conditions": 12,
+  "dynamic": {
+    "time_reduction_median_pct": 44.882616532605745,
+    "target_nll_gap_median": 0.17900267243385315,
+    "pass_all": 0
+  },
+  "trial_fixed": {
+    "target_gap_pass": 6,
+    "speed_pass": 2,
+    "retention_pass": 6,
+    "joint_pass": 2
+  },
+  "swaps": {
+    "n": 180,
+    "logits": 26542080,
+    "restore_logits": 442368,
+    "max_error": 0.0,
+    "restored_max_error": 0.0
+  }
+}

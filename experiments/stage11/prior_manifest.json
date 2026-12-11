@@ -1,0 +1,2669 @@
+{
+  "splits": {
+    "train": {
+      "chars": 1087381,
+      "groups": [
+        "__future__",
+        "_aix_support",
+        "_distutils_system_mod",
+        "_markupbase",
+        "_osx_support",
+        "_py_abc",
+        "_pydatetime",
+        "_pyio",
+        "_pyrepl",
+        "_sitebuiltins",
+        "_strptime",
+        "_threading_local",
+        "antigravity",
+        "argparse",
+        "ast",
+        "asyncio",
+        "base64",
+        "bdb",
+        "bisect",
+        "bz2",
+        "cmd",
+        "code",
+        "codeop",
+        "collections",
+        "compileall",
+        "concurrent",
+        "contextlib",
+        "copy",
+        "copyreg",
+        "csv",
+        "ctypes",
+        "curses",
+        "dataclasses",
+        "dbm",
+        "decimal",
+        "difflib",
+        "dis",
+        "doctest",
+        "email",
+        "enum",
+        "filecmp",
+        "fileinput",
+        "fnmatch",
+        "fractions",
+        "ftplib",
+        "functools",
+        "getopt",
+        "getpass",
+        "gzip",
+        "hashlib",
+        "heapq",
+        "hmac",
+        "http",
+        "imaplib",
+        "importlib",
+        "inspect",
+        "io",
+        "ipaddress",
+        "keyword",
+        "linecache",
+        "locale",
+        "logging",
+        "lzma",
+        "mailbox",
+        "modulefinder",
+        "multiprocessing",
+        "ntpath",
+        "nturl2path",
+        "numbers",
+        "opcode",
+        "operator",
+        "optparse",
+        "os",
+        "pathlib",
+        "pdb",
+        "pickle",
+        "platform",
+        "plistlib",
+        "posixpath",
+        "pprint",
+        "profile",
+        "pstats",
+        "pty",
+        "py_compile",
+        "pyclbr",
+        "queue",
+        "quopri",
+        "random",
+        "re",
+        "reprlib",
+        "rlcompleter",
+        "runpy",
+        "sched",
+        "secrets",
+        "selectors",
+        "shelve",
+        "shlex",
+        "shutil",
+        "signal",
+        "site",
+        "smtplib",
+        "socket",
+        "socketserver",
+        "sqlite3",
+        "ssl",
+        "stat",
+        "statistics",
+        "string",
+        "stringprep",
+        "subprocess",
+        "symtable",
+        "sysconfig",
+        "tabnanny",
+        "tarfile",
+        "timeit",
+        "tomllib",
+        "trace",
+        "traceback",
+        "tracemalloc",
+        "turtle",
+        "typing",
+        "unittest",
+        "warnings",
+        "wave",
+        "weakref",
+        "xml",
+        "xmlrpc",
+        "zipapp",
+        "zipfile",
+        "zipimport",
+        "zoneinfo"
+      ],
+      "sha256": "afa913f6023a5549714ce1c4bd0ade43f9af545cedf251ec1dc2119785ae2727"
+    },
+    "val": {
+      "chars": 167432,
+      "groups": [
+        "_collections_abc",
+        "_pydecimal",
+        "_pylong",
+        "cProfile",
+        "calendar",
+        "codecs",
+        "configparser",
+        "encodings",
+        "html",
+        "pickletools",
+        "pkgutil",
+        "tempfile",
+        "threading",
+        "types",
+        "wsgiref"
+      ],
+      "sha256": "d6de1b086582346aefb06f432acf9934a9e13ed4c78576a8894e8d89d65626ea"
+    },
+    "test": {
+      "chars": 83664,
+      "groups": [
+        "abc",
+        "colorsys",
+        "genericpath",
+        "gettext",
+        "glob",
+        "graphlib",
+        "json",
+        "mimetypes",
+        "poplib",
+        "pydoc",
+        "textwrap",
+        "tokenize",
+        "urllib",
+        "uuid",
+        "webbrowser"
+      ],
+      "sha256": "ee218af6727381c5dc0d33bf6b4d59c9641bc8b6a13bc68cffa7f9485791027b"
+    }
+  },
+  "files": [
+    {
+      "file": "__future__.py",
+      "group": "__future__",
+      "chars": 2006,
+      "sha256": "8d1b5ff7aa9d2f06b49f2aad4384f70951ec81b47c1c9830c96f7d8734183ba9"
+    },
+    {
+      "file": "_aix_support.py",
+      "group": "_aix_support",
+      "chars": 1156,
+      "sha256": "8407237386871e3db099deffdba55faba2272f28e6b0c0b9ccb65e6fa794fa76"
+    },
+    {
+      "file": "_collections_abc.py",
+      "group": "_collections_abc",
+      "chars": 4943,
+      "sha256": "13c573d0a276833ce7e0143cdab5aedffb75cc55917a5e0e392d102ec8a3b237"
+    },
+    {
+      "file": "_distutils_system_mod.py",
+      "group": "_distutils_system_mod",
+      "chars": 707,
+      "sha256": "e975b3edcd8b8d8afe1f1e7a9a000d346c5a67ca5cb12102078af5a7111f1b6f"
+    },
+    {
+      "file": "_markupbase.py",
+      "group": "_markupbase",
+      "chars": 309,
+      "sha256": "ff770e86b92ead675d7299f352764ac6357feb43ac2efe904970316aaa27d1db"
+    },
+    {
+      "file": "_osx_support.py",
+      "group": "_osx_support",
+      "chars": 1960,
+      "sha256": "247d24501a092697d695b14c1c0fc2b2748bd88652beea2fa2c53cd710779d15"
+    },
+    {
+      "file": "_py_abc.py",
+      "group": "_py_abc",
+      "chars": 913,
+      "sha256": "f6e7af0f842319aa339bb0199229b940359bd639f987861c317e94c0f788f8bf"
+    },
+    {
+      "file": "_pydatetime.py",
+      "group": "_pydatetime",
+      "chars": 6503,
+      "sha256": "52acf79d394e3de258d09537a21e23434307f3736ea3e78df295a7e30951907e"
+    },
+    {
+      "file": "_pydecimal.py",
+      "group": "_pydecimal",
+      "chars": 63774,
+      "sha256": "784324d23a866fadf9cba328044016a9016254528c5c4ba461bffcf6a7a97e2b"
+    },
+    {
+      "file": "_pyio.py",
+      "group": "_pyio",
+      "chars": 19401,
+      "sha256": "83382521ac79d659260a6d2dd4595ed2413c175fa061f8dda2d5e9854786cfc5"
+    },
+    {
+      "file": "_pylong.py",
+      "group": "_pylong",
+      "chars": 2021,
+      "sha256": "8558be4a3b27446b2d7eee39354dbc05814b50ed742811b7661853c3eca13a31"
+    },
+    {
+      "file": "_pyrepl/_minimal_curses.py",
+      "group": "_pyrepl",
+      "chars": 364,
+      "sha256": "d7ab81ab46b338cda55f560c332c01141465351f790a1fb965308153e4671642"
+    },
+    {
+      "file": "_pyrepl/base_eventqueue.py",
+      "group": "_pyrepl",
+      "chars": 199,
+      "sha256": "740644bcf266dbda80fda7fff713bb039d7d8e01384c44f4dd8085f812ecf18c"
+    },
+    {
+      "file": "_pyrepl/console.py",
+      "group": "_pyrepl",
+      "chars": 696,
+      "sha256": "87bbf1cf9c0533472d844cb91bbf66527c90a8d7c1271b7cc6a82ae927767c79"
+    },
+    {
+      "file": "_pyrepl/historical_reader.py",
+      "group": "_pyrepl",
+      "chars": 245,
+      "sha256": "427cdd91a3a4e491231fec3625b7aee8c2cdfb0121fd9e1e40fa653a5d589bcb"
+    },
+    {
+      "file": "_pyrepl/keymap.py",
+      "group": "_pyrepl",
+      "chars": 1134,
+      "sha256": "a1bf8faaf405a03501ec6d06a19e883b1cb633de286452938faf8acaebef1f5c"
+    },
+    {
+      "file": "_pyrepl/pager.py",
+      "group": "_pyrepl",
+      "chars": 126,
+      "sha256": "73a3cea5be87b5e1bc4e115eb4f4b6034bd5d1b74a2abfcc330c0f03e728f3fa"
+    },
+    {
+      "file": "_pyrepl/reader.py",
+      "group": "_pyrepl",
+      "chars": 3440,
+      "sha256": "19a56148a57f5744d4cc14e684e4b5fc724a6696a53d76475a622aa36e773105"
+    },
+    {
+      "file": "_pyrepl/readline.py",
+      "group": "_pyrepl",
+      "chars": 320,
+      "sha256": "59f30938cfbc5c002810c4c8deef017108dcaa95d54ef2b0a361b6a3a224d989"
+    },
+    {
+      "file": "_pyrepl/simple_interact.py",
+      "group": "_pyrepl",
+      "chars": 258,
+      "sha256": "578e98b760e058a96a8803e863b8807785b773bf08208c105f3620db557e8e25"
+    },
+    {
+      "file": "_pyrepl/unix_console.py",
+      "group": "_pyrepl",
+      "chars": 1565,
+      "sha256": "19a57cd38667bdeeb05332fe97d33f131cd59b0d9bd7f08541e9a239f6f03ed9"
+    },
+    {
+      "file": "_pyrepl/unix_eventqueue.py",
+      "group": "_pyrepl",
+      "chars": 75,
+      "sha256": "5b7e442653572e112f13ea26a344e9d1d9d317ef9fdac63ed3b6b57d78249352"
+    },
+    {
+      "file": "_pyrepl/utils.py",
+      "group": "_pyrepl",
+      "chars": 443,
+      "sha256": "12da0b2b10a7d375faf4a2f25acdeeb6ccfd5d413c134d08cffe84c3a81de0ac"
+    },
+    {
+      "file": "_pyrepl/windows_console.py",
+      "group": "_pyrepl",
+      "chars": 737,
+      "sha256": "437ec42a63ace94aba1b7b8eec5f9c4c941db852875cb4dcb44a51f3bc780a52"
+    },
+    {
+      "file": "_sitebuiltins.py",
+      "group": "_sitebuiltins",
+      "chars": 396,
+      "sha256": "cd4158b4732b624d262dce2b02e1220a9b66ea90808ca040f95a8e67f123e0cd"
+    },
+    {
+      "file": "_strptime.py",
+      "group": "_strptime",
+      "chars": 3740,
+      "sha256": "21e336447cd942fca365494423d6babc5a2db01535a2efdf7add0a82646ac1d6"
+    },
+    {
+      "file": "_threading_local.py",
+      "group": "_threading_local",
+      "chars": 330,
+      "sha256": "58812a35fca783303b78cd9238344afb8f33ebd98ca4d13e3d99ee4cf4c60e5b"
+    },
+    {
+      "file": "abc.py",
+      "group": "abc",
+      "chars": 2614,
+      "sha256": "28a0d43461fef29b62811ef68bf16d7616f62a53434b09cda998846c3cc6e3de"
+    },
+    {
+      "file": "antigravity.py",
+      "group": "antigravity",
+      "chars": 130,
+      "sha256": "fae7c7ba5e97f5130e0474934e6ba2dad74d3ac78739d0d81fd95e019c9a4f52"
+    },
+    {
+      "file": "argparse.py",
+      "group": "argparse",
+      "chars": 8782,
+      "sha256": "8e70a74729bdca8704b0fbd3116180263cf1c904ce1ad4a343cafb474d034907"
+    },
+    {
+      "file": "ast.py",
+      "group": "ast",
+      "chars": 7377,
+      "sha256": "36b9a1a11ecba3e988ccb207e6eb8edeceab7d8143713bc84975edd9ae3b0319"
+    },
+    {
+      "file": "asyncio/base_events.py",
+      "group": "asyncio",
+      "chars": 8467,
+      "sha256": "8745d91f0fa4d81d379b2a75105a904be07e94c1c3c49f2da21df564004e8c8e"
+    },
+    {
+      "file": "asyncio/base_futures.py",
+      "group": "asyncio",
+      "chars": 196,
+      "sha256": "1cdb68fe98a3917933b7e1d074e72b48022affd1d80ee4231a9b7151605811cd"
+    },
+    {
+      "file": "asyncio/base_subprocess.py",
+      "group": "asyncio",
+      "chars": 94,
+      "sha256": "8b717a174932f4266b4317399e7382bfdacb26cfb8df47c359a9088b0c5e0193"
+    },
+    {
+      "file": "asyncio/events.py",
+      "group": "asyncio",
+      "chars": 7779,
+      "sha256": "334d046aceb49889d84ea89aea06cbeda34399bc42e30e77e300608247343111"
+    },
+    {
+      "file": "asyncio/exceptions.py",
+      "group": "asyncio",
+      "chars": 402,
+      "sha256": "cc4a1a5251c83c591e6ccff86f510fb8ba346bf2e2bd14c99024f608b0fc67f6"
+    },
+    {
+      "file": "asyncio/format_helpers.py",
+      "group": "asyncio",
+      "chars": 360,
+      "sha256": "c98bad533bb5cb3b1d423753b729fdca632dfa6d7dc5dd276aedd65b47ea12b5"
+    },
+    {
+      "file": "asyncio/futures.py",
+      "group": "asyncio",
+      "chars": 2866,
+      "sha256": "a1c05202b2ff0fdd3a2e83edca9da0adae01cba0b490d410a3572a102e352a30"
+    },
+    {
+      "file": "asyncio/locks.py",
+      "group": "asyncio",
+      "chars": 6072,
+      "sha256": "626c0378715603df99303da61207700870e797ccc0e87077d425cfb0ced8dcf7"
+    },
+    {
+      "file": "asyncio/proactor_events.py",
+      "group": "asyncio",
+      "chars": 167,
+      "sha256": "e8ea9afc6aca1cad6843b0f93158c8ad6a5c27c6111231aa04a285082be52714"
+    },
+    {
+      "file": "asyncio/protocols.py",
+      "group": "asyncio",
+      "chars": 4488,
+      "sha256": "9ca7ab0bb267980e94866645c968128db0b1fc913ed87d52bf9ca42122e470b8"
+    },
+    {
+      "file": "asyncio/queues.py",
+      "group": "asyncio",
+      "chars": 3049,
+      "sha256": "c3a88c646b656950d5af59e07cf16f138573608fc7dec2cf50068af0bd2ae997"
+    },
+    {
+      "file": "asyncio/runners.py",
+      "group": "asyncio",
+      "chars": 1647,
+      "sha256": "6ec111d1a8c11cb67baa85a8b7e586847dcb503bf1e32007738232efebd9dfaa"
+    },
+    {
+      "file": "asyncio/selector_events.py",
+      "group": "asyncio",
+      "chars": 2070,
+      "sha256": "3cda71d3d3830e832882995f271a9c35c725fae3516f12ecc7e029980b7be101"
+    },
+    {
+      "file": "asyncio/sslproto.py",
+      "group": "asyncio",
+      "chars": 3391,
+      "sha256": "e9d47500b35db9cdf9c015003104cb2c0b09c010ff46355d3e759c6466e5d03f"
+    },
+    {
+      "file": "asyncio/staggered.py",
+      "group": "asyncio",
+      "chars": 1969,
+      "sha256": "fb43a9c91390437649da8b50003894ca1c0e34b26ce7d487d1353d45f09a3c5e"
+    },
+    {
+      "file": "asyncio/streams.py",
+      "group": "asyncio",
+      "chars": 5455,
+      "sha256": "fcf8e6b86e5891e345244c651f9c1b33d9ad8585375e970143a0b7296088bfe8"
+    },
+    {
+      "file": "asyncio/subprocess.py",
+      "group": "asyncio",
+      "chars": 65,
+      "sha256": "74a60379eae8c0bb20eab91346ce8dfcd9492761ffbefaaf0d9f1585a1d6fbec"
+    },
+    {
+      "file": "asyncio/taskgroups.py",
+      "group": "asyncio",
+      "chars": 613,
+      "sha256": "b04010e1c24b99f391a7217446ac607fa1061544093e603e5c07babb4f049229"
+    },
+    {
+      "file": "asyncio/tasks.py",
+      "group": "asyncio",
+      "chars": 9356,
+      "sha256": "702dffd248f45446fd609bf6a3bfd2777f22cdc4864f183e4d1b60eb5d9f4363"
+    },
+    {
+      "file": "asyncio/threads.py",
+      "group": "asyncio",
+      "chars": 367,
+      "sha256": "23e3f3522b0ed3ba5200178d2ac56aef925505c430cad04f964e69a0fd7676b0"
+    },
+    {
+      "file": "asyncio/timeouts.py",
+      "group": "asyncio",
+      "chars": 1411,
+      "sha256": "18928a6dadae1a8d598984268a48a7c675059861e0735cc6a3de46c0660eb3c2"
+    },
+    {
+      "file": "asyncio/transports.py",
+      "group": "asyncio",
+      "chars": 4665,
+      "sha256": "eea677d95a4ed66f466c6b1c2b44e80648beb00537f627635a3dd0e3b38ef5fd"
+    },
+    {
+      "file": "asyncio/trsock.py",
+      "group": "asyncio",
+      "chars": 224,
+      "sha256": "654628cc79be9a3c6af7259da4379a8562a8b5514c4577c804091ef63adb810b"
+    },
+    {
+      "file": "asyncio/unix_events.py",
+      "group": "asyncio",
+      "chars": 4362,
+      "sha256": "96f95a2153b6acd8719e68dde63bed474073c14aa416a6d997591b9bc14cd4e0"
+    },
+    {
+      "file": "asyncio/windows_events.py",
+      "group": "asyncio",
+      "chars": 703,
+      "sha256": "bfc0a54c342120056bc43226509d72a98f3bd3224ee1aec076d891ee434ae7d4"
+    },
+    {
+      "file": "asyncio/windows_utils.py",
+      "group": "asyncio",
+      "chars": 336,
+      "sha256": "555be156b2572be25ccdc55167aede0d1dbe37d8a465228b0f9143d092e5c364"
+    },
+    {
+      "file": "base64.py",
+      "group": "base64",
+      "chars": 4448,
+      "sha256": "b6075f3d067b5852cde49fd12f082ee84677362b6087b29586ef24415227477b"
+    },
+    {
+      "file": "bdb.py",
+      "group": "bdb",
+      "chars": 8062,
+      "sha256": "e55cb5e50606b01a9e35662e04c7cd56b3e2129259419ea304617472368f6cf6"
+    },
+    {
+      "file": "bisect.py",
+      "group": "bisect",
+      "chars": 1446,
+      "sha256": "37bc2a4f2281b56b4209144703e7806091c08f665dd0510477fd5821cae28b93"
+    },
+    {
+      "file": "bz2.py",
+      "group": "bz2",
+      "chars": 4203,
+      "sha256": "26bdbe4838a053984a868cb1b0392d41f689b580f28e12ac1d46a91f7a31bc8b"
+    },
+    {
+      "file": "cProfile.py",
+      "group": "cProfile",
+      "chars": 412,
+      "sha256": "fcf35b08933f7f7114b1fbef4d52e17d2ddbd1967647847d5868645f895088ab"
+    },
+    {
+      "file": "calendar.py",
+      "group": "calendar",
+      "chars": 2938,
+      "sha256": "470fb3cf2b0f838664948f8e0e0b291a7658e563031b12e0643cd80dd90f6edd"
+    },
+    {
+      "file": "cmd.py",
+      "group": "cmd",
+      "chars": 5054,
+      "sha256": "dbc527b32400d0e02ea3fc4fcb58f3ce9d7689da7eefebdfbcf6bf64d412131c"
+    },
+    {
+      "file": "code.py",
+      "group": "code",
+      "chars": 4612,
+      "sha256": "7a37ad949fe9fae3299edd0fa3c7c912a50a4a5f4b795942bafc4e6765ed43a6"
+    },
+    {
+      "file": "codecs.py",
+      "group": "codecs",
+      "chars": 12871,
+      "sha256": "39591e92546ba4309dccc71cdad56e6e8262ad431ff1e15eb80c3a019c0febe5"
+    },
+    {
+      "file": "codeop.py",
+      "group": "codeop",
+      "chars": 2785,
+      "sha256": "f9426f4962968160cd643e1f4203cba8caa3c854b2c225ca93c0e8a567dd44e4"
+    },
+    {
+      "file": "collections/__init__.py",
+      "group": "collections",
+      "chars": 9056,
+      "sha256": "b174600f297f77d9da83912a75fc273748866126cafdbd0b9b03dbcd12150a35"
+    },
+    {
+      "file": "colorsys.py",
+      "group": "colorsys",
+      "chars": 587,
+      "sha256": "780c6dc2ad987f7402ad2610999a34100dc9dbf21efabeadc2754720820e611f"
+    },
+    {
+      "file": "compileall.py",
+      "group": "compileall",
+      "chars": 3010,
+      "sha256": "cab325ee09e5f69ded706b37ebd8a5bf3303cfb59189a4806a93e5a07b049026"
+    },
+    {
+      "file": "concurrent/futures/__init__.py",
+      "group": "concurrent",
+      "chars": 65,
+      "sha256": "190049d4a8ef250c25ba7e1371450ac1fe8829fe48db71841a71c458e6f322fc"
+    },
+    {
+      "file": "concurrent/futures/_base.py",
+      "group": "concurrent",
+      "chars": 6540,
+      "sha256": "c8c51e961d8aaa1417cbdc94664d3821586d3c9228573e27527cf94b70fd49d3"
+    },
+    {
+      "file": "concurrent/futures/process.py",
+      "group": "concurrent",
+      "chars": 5346,
+      "sha256": "c5b03636c825ea51732fe0cfb4cb94b6232259af434235ab10c8a15f002595e4"
+    },
+    {
+      "file": "concurrent/futures/thread.py",
+      "group": "concurrent",
+      "chars": 424,
+      "sha256": "ea10be0f0214e8fca89d42811fead30b326b4c98ffc6a7513da624c11e0c8225"
+    },
+    {
+      "file": "configparser.py",
+      "group": "configparser",
+      "chars": 13596,
+      "sha256": "88b23293dee9de619b7a933e3bcdf53f35a57b918eb6c3445acda10ba5f2b92b"
+    },
+    {
+      "file": "contextlib.py",
+      "group": "contextlib",
+      "chars": 4871,
+      "sha256": "bb6da8468d66eab03fe5ca0ad213a00e9eca09883e3d55d42922f4d0f5f3fee7"
+    },
+    {
+      "file": "copy.py",
+      "group": "copy",
+      "chars": 2511,
+      "sha256": "272650e87d9ebf405651ad5aa651887b120a8ede59a9b7bc7aaceed17c8facff"
+    },
+    {
+      "file": "copyreg.py",
+      "group": "copyreg",
+      "chars": 669,
+      "sha256": "2c84a03a5f45530c767be944f3975f82ec0e2db112dd9000a802fe5ec491b485"
+    },
+    {
+      "file": "csv.py",
+      "group": "csv",
+      "chars": 4353,
+      "sha256": "d419ea16791fcce6f6dd70b8bbc17024d89847799ad00103bdac04b89f7e0003"
+    },
+    {
+      "file": "ctypes/__init__.py",
+      "group": "ctypes",
+      "chars": 2013,
+      "sha256": "24016f9e97b0ff58f11f0307d0f3541b872f3f157ca8b50539ce176f65cfbaa4"
+    },
+    {
+      "file": "ctypes/_aix.py",
+      "group": "ctypes",
+      "chars": 5301,
+      "sha256": "2bc887f623864a777f6e18546be306ef22f0f664baef13dcd53bdacfdecd4b27"
+    },
+    {
+      "file": "ctypes/_endian.py",
+      "group": "ctypes",
+      "chars": 224,
+      "sha256": "748433ed37a3f64722796b52a9b561139bbb9102b7003cb4d6700a3417b47ef2"
+    },
+    {
+      "file": "ctypes/util.py",
+      "group": "ctypes",
+      "chars": 184,
+      "sha256": "ae78c4b06555d38abec591ea061df748c07dcebf822e7334e9b0ea1d7543dc42"
+    },
+    {
+      "file": "curses/__init__.py",
+      "group": "curses",
+      "chars": 481,
+      "sha256": "1903cb961a8a0e511cb132cae6ebf33689fb226e011553a26f662a22e1432474"
+    },
+    {
+      "file": "curses/textpad.py",
+      "group": "curses",
+      "chars": 1247,
+      "sha256": "c45cae62a4d23293804984bab31c22c6fef1947030820f161545936d65e62d35"
+    },
+    {
+      "file": "dataclasses.py",
+      "group": "dataclasses",
+      "chars": 3554,
+      "sha256": "bdd21f6b469ecb386ebb051a0052e523a124c0c66abc35da546b18178c976bcb"
+    },
+    {
+      "file": "dbm/__init__.py",
+      "group": "dbm",
+      "chars": 1882,
+      "sha256": "6dd8ee55bcef311c85e2c87577a0f15815654622db50915f4b1f4f850e56f90e"
+    },
+    {
+      "file": "dbm/dumb.py",
+      "group": "dbm",
+      "chars": 1230,
+      "sha256": "39b87e4fe41740bb71ce2433b904f42695b20a8b0e8980b6cd9040c99486aab7"
+    },
+    {
+      "file": "dbm/sqlite3.py",
+      "group": "dbm",
+      "chars": 571,
+      "sha256": "114afb2f1b585311b5d20449d2f253614a8ce94f8cf8f69f704dac85c9e06e3d"
+    },
+    {
+      "file": "decimal.py",
+      "group": "decimal",
+      "chars": 2547,
+      "sha256": "a4ebb9b03a98c016b3ab379ee1381536523bd0c381491b6ccb6a5160055eec89"
+    },
+    {
+      "file": "difflib.py",
+      "group": "difflib",
+      "chars": 29363,
+      "sha256": "ec4104ff37626cf46c3b5fbe8b3287800ec0280736aafe6650713fd9791f7a93"
+    },
+    {
+      "file": "dis.py",
+      "group": "dis",
+      "chars": 4508,
+      "sha256": "ee72f1a3eafdef05d61c45bac75cd269d1e03ab745e44775ef1de260fa83c794"
+    },
+    {
+      "file": "doctest.py",
+      "group": "doctest",
+      "chars": 30373,
+      "sha256": "5b7292da2bcc8b3ad9a7f29931a62114d4296174e60d398572720c4281ada456"
+    },
+    {
+      "file": "email/__init__.py",
+      "group": "email",
+      "chars": 562,
+      "sha256": "8507118cebdbc710758b328f722d46f9a300995435f6f1dfab510422a993c9e7"
+    },
+    {
+      "file": "email/_encoded_words.py",
+      "group": "email",
+      "chars": 1763,
+      "sha256": "abfa239cbf1e0ac4a143952281bebb1a69f294b8f6d177ce4d0711e1b2da7acf"
+    },
+    {
+      "file": "email/_header_value_parser.py",
+      "group": "email",
+      "chars": 15371,
+      "sha256": "4dcc08f1c1d03aef2d0e08a68144dd82fb57cd53f42247421c41ebed47e00d4e"
+    },
+    {
+      "file": "email/_parseaddr.py",
+      "group": "email",
+      "chars": 2334,
+      "sha256": "056bc5a332c5c6f219ff9acad1ebcbc560cc5ee42f0455e8517cac4f14e3f187"
+    },
+    {
+      "file": "email/_policybase.py",
+      "group": "email",
+      "chars": 8254,
+      "sha256": "a55fa79bfc88bf364a94fd42a87e6ad005cb971db7245f3b86ff66f05a68f605"
+    },
+    {
+      "file": "email/base64mime.py",
+      "group": "email",
+      "chars": 1646,
+      "sha256": "8448393ef46271a9aff8be4b943f61e623ce4586d71bc1b635e0452a22544652"
+    },
+    {
+      "file": "email/charset.py",
+      "group": "email",
+      "chars": 5755,
+      "sha256": "60b78f754d6682742737b70e9381d3b1bad8fd64dbd755f4d3542b776a8050e2"
+    },
+    {
+      "file": "email/encoders.py",
+      "group": "email",
+      "chars": 212,
+      "sha256": "7d6a5ba298965ca99165eebd3d2c815f056e314bff6b3a085537f19036a4cd82"
+    },
+    {
+      "file": "email/errors.py",
+      "group": "email",
+      "chars": 474,
+      "sha256": "784e3bdf7467e175b3a23a061cc3895a159fbbcf05ceadf87a54195fd1d01f2c"
+    },
+    {
+      "file": "email/feedparser.py",
+      "group": "email",
+      "chars": 1409,
+      "sha256": "7c03da88652046b451fafb19129d9c22e894304685cd27cbcdf3780b19e522e0"
+    },
+    {
+      "file": "email/generator.py",
+      "group": "email",
+      "chars": 3125,
+      "sha256": "6921af676d4a6f04073715d7c53444ce2c4d7eda31f96cf15c6a561f69a19124"
+    },
+    {
+      "file": "email/header.py",
+      "group": "email",
+      "chars": 4937,
+      "sha256": "fc05354224f3558875698f81895d516bcd9d4bf77a64b6f0c850f7bd4ff6fbe0"
+    },
+    {
+      "file": "email/headerregistry.py",
+      "group": "email",
+      "chars": 5033,
+      "sha256": "3ea4b32d772da356b07e74f21e5a3ce5c2c0cfcb797580596af9b7f611566189"
+    },
+    {
+      "file": "email/iterators.py",
+      "group": "email",
+      "chars": 494,
+      "sha256": "db71e227614b59e41564eff7b191e314e2ea26bab784c1470da6eef4a641e2ae"
+    },
+    {
+      "file": "email/message.py",
+      "group": "email",
+      "chars": 14305,
+      "sha256": "10dda9658bc59d2b993e2c1a5cbd5640e4ab7d4a1ec6916b8133ffa5a25ad7e3"
+    },
+    {
+      "file": "email/mime/application.py",
+      "group": "email",
+      "chars": 445,
+      "sha256": "503c14c185d2edee56997d30a5e3880eb589e477bb5ab0d00766af3edb2f67a4"
+    },
+    {
+      "file": "email/mime/audio.py",
+      "group": "email",
+      "chars": 896,
+      "sha256": "fc270582895ae28ca69a6bca2b3bc53d671ba8a1ce05dd2a054eebfa3bd34314"
+    },
+    {
+      "file": "email/mime/base.py",
+      "group": "email",
+      "chars": 222,
+      "sha256": "19019b5b70b8ca08d42f3edaede1c9e14dbd360f2d79b88c49f6a900b3f737b9"
+    },
+    {
+      "file": "email/mime/image.py",
+      "group": "email",
+      "chars": 877,
+      "sha256": "e451b2d27ddac8e78d2e9b60ba50914282d2cd8b77c40926e893b00ebf1cc9d6"
+    },
+    {
+      "file": "email/mime/message.py",
+      "group": "email",
+      "chars": 363,
+      "sha256": "d4b1c5d4a785971c03cc02ddd3e329db217a56a05006b9fb72434a64b32c4b3b"
+    },
+    {
+      "file": "email/mime/multipart.py",
+      "group": "email",
+      "chars": 617,
+      "sha256": "e2f98d33f5192c06c92e5da3583b9474a8fb3d5e68f744bf7c45992527af9a73"
+    },
+    {
+      "file": "email/mime/text.py",
+      "group": "email",
+      "chars": 335,
+      "sha256": "c8da2ee43ba3413926d214e2a240accbd46b7c90ff77bb69dc01528c2c9759f2"
+    },
+    {
+      "file": "email/parser.py",
+      "group": "email",
+      "chars": 2576,
+      "sha256": "808c7767816287a8941e3ada1dc8a831795d001f30640da95d480cd43520a98a"
+    },
+    {
+      "file": "email/policy.py",
+      "group": "email",
+      "chars": 5598,
+      "sha256": "8a2eadddf22853cae6431f9ed921e8ffcc4d29b23e0449b5f16794f8d5b5599a"
+    },
+    {
+      "file": "email/quoprimime.py",
+      "group": "email",
+      "chars": 3307,
+      "sha256": "0e2d121fd5ea51dae477ef0563e947c75f8601091d491335aaab7b47fc596d0c"
+    },
+    {
+      "file": "email/utils.py",
+      "group": "email",
+      "chars": 2870,
+      "sha256": "11948d4bbdedb4933b4b067d1bf805086359d4024dd007e8f0946f2b92c9f45e"
+    },
+    {
+      "file": "encodings/__init__.py",
+      "group": "encodings",
+      "chars": 1385,
+      "sha256": "b51a97b9c93935f5f968ddb8a8d808ad4ea122a30061582b53a5e61441e7cbd6"
+    },
+    {
+      "file": "encodings/aliases.py",
+      "group": "encodings",
+      "chars": 531,
+      "sha256": "9cf039f2f58de76cea64a4b5fd9df870476144f21256930a8e2ee05844f3b5d5"
+    },
+    {
+      "file": "encodings/ascii.py",
+      "group": "encodings",
+      "chars": 128,
+      "sha256": "3886707e8eabd17764a61febb688aca2b78fa0b570923a381178dc0cce9a7fac"
+    },
+    {
+      "file": "encodings/base64_codec.py",
+      "group": "encodings",
+      "chars": 159,
+      "sha256": "2f0eedcefd7b2b56d4ed5ce285f7bc6967350d8d55f8574b04810afa76954e95"
+    },
+    {
+      "file": "encodings/bz2_codec.py",
+      "group": "encodings",
+      "chars": 277,
+      "sha256": "544beb0a4b23992ed4fd7c5d4553bd80367bdc9c0b2943e461b5c0512526d83f"
+    },
+    {
+      "file": "encodings/charmap.py",
+      "group": "encodings",
+      "chars": 273,
+      "sha256": "51ce9c96d234aaa30491fe97f37d669f2b1d3c01a98898766fe054afe91de0da"
+    },
+    {
+      "file": "encodings/cp037.py",
+      "group": "encodings",
+      "chars": 114,
+      "sha256": "883d13c1e4fa1ebe0f9a0fc259ddad82c85df8f8dc525a66b9f9be59b5af6fab"
+    },
+    {
+      "file": "encodings/cp1006.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "d55992b51659d1249a11e5c6f9cd58c2644d6f2306fab227cc2035736c508156"
+    },
+    {
+      "file": "encodings/cp1026.py",
+      "group": "encodings",
+      "chars": 116,
+      "sha256": "5ba6c8dcb5d8d0a10faec0771994b4cfc9cbe8f8c8dafa28a462b5e0332d99d6"
+    },
+    {
+      "file": "encodings/cp1140.py",
+      "group": "encodings",
+      "chars": 101,
+      "sha256": "6346716a50e2283b3fc650bfc4e53f5a838a4a300a728db4d298187260d48756"
+    },
+    {
+      "file": "encodings/cp1250.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "825c71f3c5f1d0db6b9f73a8f92753b32d98c3dabae640bf23efb344c6e44e04"
+    },
+    {
+      "file": "encodings/cp1251.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "054440c9a4199d5efb345096e7e551a432d57d7f3d65ec0b1d4f5a576ae7ddce"
+    },
+    {
+      "file": "encodings/cp1252.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "72f6422085d68bb71f2d58c30463f9ccdf5b041b6cabdf55aac8c7277a3ac438"
+    },
+    {
+      "file": "encodings/cp1253.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "5e76d3262b39387ae18ece6c33a1f207e400982fae9d042371376e2410e8a16f"
+    },
+    {
+      "file": "encodings/cp1254.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "a56b5b46210a3259f15dd1bd1588bb4d2d30bbac9013d4183839c7280703c954"
+    },
+    {
+      "file": "encodings/cp1255.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "160e8630e2c8ccb911a77e67c039d5b8c32f65f63deab44215643aeade05858b"
+    },
+    {
+      "file": "encodings/cp1256.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "a9adb13d15ae624d4111925ab136b0b6f7dbe1c3d5103bdb42da393759c2ac87"
+    },
+    {
+      "file": "encodings/cp1257.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "807dded3c57cba1e5cc6f10e45ab34d6ee75c209df2ce840644c56520d9edc93"
+    },
+    {
+      "file": "encodings/cp1258.py",
+      "group": "encodings",
+      "chars": 117,
+      "sha256": "e4c8aee7e2687b824fb0c13c761b5d4a60b2b9383adf11414b66a590c5a39240"
+    },
+    {
+      "file": "encodings/cp273.py",
+      "group": "encodings",
+      "chars": 99,
+      "sha256": "6a52a99f59e78d63c59611d3bc74eacf85654a4bb60af045868e6c157578bece"
+    },
+    {
+      "file": "encodings/cp424.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "2c753a5cd227762bcccc6255a6e1a9eb8f5a894b9ff164f0aabeafa1e71da2ed"
+    },
+    {
+      "file": "encodings/cp437.py",
+      "group": "encodings",
+      "chars": 101,
+      "sha256": "272ba7d4a68ea0c2e8bc760f300f7830bfe44774845588dbd33c4f1a7659f067"
+    },
+    {
+      "file": "encodings/cp500.py",
+      "group": "encodings",
+      "chars": 114,
+      "sha256": "a188cf5b0cde3e0a52c5fe35d7206e95c513df16ac0dc557f75c0949446416f7"
+    },
+    {
+      "file": "encodings/cp720.py",
+      "group": "encodings",
+      "chars": 159,
+      "sha256": "b85e0343b8d614f52ab7d698e6b7dc753556ccaf3700d8e89362574ab6c7d359"
+    },
+    {
+      "file": "encodings/cp737.py",
+      "group": "encodings",
+      "chars": 101,
+      "sha256": "bf1c06b3178122321f00f8c0daa4f4c78d55400745f01ddc61924c7a21854a3c"
+    },
+    {
+      "file": "encodings/cp775.py",
+      "group": "encodings",
+      "chars": 101,
+      "sha256": "46471439bd62538cbe68d706223380ba6b156f24ce7784d72a3282911dfbacca"
+    },
+    {
+      "file": "encodings/cp850.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "b73cc4eaf95a5df62cd45944da0fb851a7677feee292f7294a3d28dd0ca4f7b8"
+    },
+    {
+      "file": "encodings/cp852.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "61628f4151482aac0b2ded7f0f7af4af1be7067e384e9812b029b86f7e6abb18"
+    },
+    {
+      "file": "encodings/cp855.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "6494d536736b2ccc8fb52f4186abb5fcbff9ba1987de434615ec75d61f9a94e3"
+    },
+    {
+      "file": "encodings/cp856.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "dd6eb1ef094ee2f19c8b8f3d47357c46ee4ad9a853742526cec17331a307d32e"
+    },
+    {
+      "file": "encodings/cp857.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "5e995187b3301922fa81f0646f8b2b7732c2aa46e77196d597ad7b9ebfe90371"
+    },
+    {
+      "file": "encodings/cp858.py",
+      "group": "encodings",
+      "chars": 64,
+      "sha256": "d9a10063b9245d5679fb131004061cb9c7fb9577ea22f1b63129ab33f98340a7"
+    },
+    {
+      "file": "encodings/cp860.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "ca802c671cf89e80e972a3994cad24b04066b375161a0f1882ceb48a8ed2212d"
+    },
+    {
+      "file": "encodings/cp861.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "ac7b68690213cd004a58a5fde8555c456f4fab31b3c00cdc5fb4038c40cb6e38"
+    },
+    {
+      "file": "encodings/cp862.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "7b6d74c7d01621098ecf78a594fd56d31072d388d98fa1e1f318a34aa6edb141"
+    },
+    {
+      "file": "encodings/cp863.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "9f5547b00dc483a79fa5bc08b737bedbab6a1e48f8fe9ffa1553546aaae21da1"
+    },
+    {
+      "file": "encodings/cp864.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "d3fdfd3cd191abc82b359a8a4804f5295eb707e495d7fe14a2df19484f602937"
+    },
+    {
+      "file": "encodings/cp865.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "8312f1d1978a88925b59c990e29a290e419633ec4d119bb13ffa1087f4fb6718"
+    },
+    {
+      "file": "encodings/cp866.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "9580a67f0c9f3a1f3973f813ca83166835f8cd9c86c3d11ed6dd390d0eb74b4b"
+    },
+    {
+      "file": "encodings/cp869.py",
+      "group": "encodings",
+      "chars": 95,
+      "sha256": "3e92aeaa2d937dd89ed1e6b180445ab1276e1e1ead263bfe608772ce3ae26032"
+    },
+    {
+      "file": "encodings/cp874.py",
+      "group": "encodings",
+      "chars": 115,
+      "sha256": "32746f6d6af62f3586e86301b8280ca1c3edd4007c941a90c7b8f296707be98b"
+    },
+    {
+      "file": "encodings/cp875.py",
+      "group": "encodings",
+      "chars": 114,
+      "sha256": "18109b532925f5d42d19fa756b6315215a360453dfae8ab9adf660ba507ca2fe"
+    },
+    {
+      "file": "encodings/hex_codec.py",
+      "group": "encodings",
+      "chars": 161,
+      "sha256": "eb7f3ebca1158fff1dfada416cd6e5f5df23f3c091513fa1e15812263a207f24"
+    },
+    {
+      "file": "encodings/hp_roman8.py",
+      "group": "encodings",
+      "chars": 284,
+      "sha256": "fab50fb8ee2058b6f4cacc4f14ebbd24d6780e2dedfd88b23fd4724e29e2b65e"
+    },
+    {
+      "file": "encodings/iso8859_1.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "aad5d9887e65e7de86eb73f215460a8598b5a20113e12be047607de15a396dfe"
+    },
+    {
+      "file": "encodings/iso8859_10.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "085b4a7171f2cce117cd15bc49feccc3cda234e85618833e0b4ec145847a2889"
+    },
+    {
+      "file": "encodings/iso8859_11.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "b08ba476343c991fb7a21c8c5a311a925ffa3dc784f4576fa537db85f3f7bab1"
+    },
+    {
+      "file": "encodings/iso8859_13.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "de0dc202f7d48dd827265ab2d14327313a3af30a89137f87b4cf79d3797b44d9"
+    },
+    {
+      "file": "encodings/iso8859_14.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "2a4259f99a8bf332c09f71c05964251124ef17754ed943f6b4e73946e5ff2932"
+    },
+    {
+      "file": "encodings/iso8859_15.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "de6edba0169cce6e751a2f9847aff526d5e803eb2f9d2c3d284c9a62a5db99ad"
+    },
+    {
+      "file": "encodings/iso8859_16.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "d1e321e8216cf375e9f18cac42367a6d5e90fec6bc54f7d705b42cfb03451772"
+    },
+    {
+      "file": "encodings/iso8859_2.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "f4c3f68511f17263224fbf00058dd34bd3341c156de5ad4d85ac98f5b8d968c1"
+    },
+    {
+      "file": "encodings/iso8859_3.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "4ae192edacbc7cabf1aad1b9b7340ec9f4dd99fe573b65e6141e2a9e51a79115"
+    },
+    {
+      "file": "encodings/iso8859_4.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "63c89096fadb734779fe078dba8cd015e4fbff99c7bae1d73d1693bda5bcf4fe"
+    },
+    {
+      "file": "encodings/iso8859_5.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "4f635af4b9738ade7a957d5f6a442c8a2c4bd868c1f3bc4e0b8e148d3d15e386"
+    },
+    {
+      "file": "encodings/iso8859_6.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "754a7056fb9bea91245bb53cbcd5aefe0daa801b751a77b510c685272d158a0b"
+    },
+    {
+      "file": "encodings/iso8859_7.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "b99d40ecd3440698ad56eecf5c0ebedf697c36c4394fd0f78e3cb740327d8a5c"
+    },
+    {
+      "file": "encodings/iso8859_8.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "149ea5d9a97125850d898c77e6af496ba22679d12cf8ef583931e3ebd8e4ddb0"
+    },
+    {
+      "file": "encodings/iso8859_9.py",
+      "group": "encodings",
+      "chars": 105,
+      "sha256": "bd0e7b226869e23b96ced4ccb2431986b9fd3dee484dda8a91118db19f49b438"
+    },
+    {
+      "file": "encodings/koi8_r.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "cc1457d1d526d9872ab9673914ae333821eadbeef50aed918254e42db9843ac9"
+    },
+    {
+      "file": "encodings/koi8_u.py",
+      "group": "encodings",
+      "chars": 101,
+      "sha256": "d3ead21ad20c369422fe1827f72bf96c9eed9a68354f6969247650cc1f6ee560"
+    },
+    {
+      "file": "encodings/kz1048.py",
+      "group": "encodings",
+      "chars": 107,
+      "sha256": "402068cc81f11dea24f9048dd5a1e69ae729a5799c7b8ece6a2fb64c2eec7bbd"
+    },
+    {
+      "file": "encodings/latin_1.py",
+      "group": "encodings",
+      "chars": 130,
+      "sha256": "7b2e91631987a0e2cb5124568cbfceefa00d3e0a3ef876be159baf3a1644bc2e"
+    },
+    {
+      "file": "encodings/mac_arabic.py",
+      "group": "encodings",
+      "chars": 92,
+      "sha256": "4369b50b4f02b094dbda825116d7c7e70eab492d41afb85e3dee47d960a86bc0"
+    },
+    {
+      "file": "encodings/mac_croatian.py",
+      "group": "encodings",
+      "chars": 116,
+      "sha256": "2505db07c833056317fd3418c490eed0db0d0d7205638b1fa5863aca5772839c"
+    },
+    {
+      "file": "encodings/mac_cyrillic.py",
+      "group": "encodings",
+      "chars": 116,
+      "sha256": "d3466e02b2c3a1ebf8bbad044a0b1c77cb7fd708610ce4f177a37b5bd0af6c99"
+    },
+    {
+      "file": "encodings/mac_farsi.py",
+      "group": "encodings",
+      "chars": 110,
+      "sha256": "c5ce47d445a03b8659afc55ffa9aa817f652a306c2be6d0491fc0627ebbbdca6"
+    },
+    {
+      "file": "encodings/mac_greek.py",
+      "group": "encodings",
+      "chars": 110,
+      "sha256": "f73d0cc77264e442dffda7e4fa2d441e3fc11e8abc6c215564cbfba8af52531e"
+    },
+    {
+      "file": "encodings/mac_iceland.py",
+      "group": "encodings",
+      "chars": 114,
+      "sha256": "f605770611fc12fccbc16643f6f2826bd3ab4f6c29461c686d6a6347ead567a3"
+    },
+    {
+      "file": "encodings/mac_latin2.py",
+      "group": "encodings",
+      "chars": 259,
+      "sha256": "07d16e748733abea1cddb979c815b39603a2dcdd23c649f3762b1eeb188634ca"
+    },
+    {
+      "file": "encodings/mac_roman.py",
+      "group": "encodings",
+      "chars": 110,
+      "sha256": "b912dee49f61b0399585950924a932e0186aeb9d6e69b7526c207306a9d24d92"
+    },
+    {
+      "file": "encodings/mac_romanian.py",
+      "group": "encodings",
+      "chars": 116,
+      "sha256": "9900bce2a7336fd07be28a1a3a6a7682f02f246a0579790c18160ce29bd905be"
+    },
+    {
+      "file": "encodings/mac_turkish.py",
+      "group": "encodings",
+      "chars": 114,
+      "sha256": "945e4b0d0a40abe2e88c0734f0f982d966d7cf06ffb28aabe0581c43cf78d361"
+    },
+    {
+      "file": "encodings/mbcs.py",
+      "group": "encodings",
+      "chars": 215,
+      "sha256": "6c8aba0f47367d35d39d8b526d797161a3ff90b88f31687ea29809833e867973"
+    },
+    {
+      "file": "encodings/palmos.py",
+      "group": "encodings",
+      "chars": 119,
+      "sha256": "bf2cb13394c97b52207ce04eac6033dd98e5f6f41e9f8bdc92d66630c4d95c35"
+    },
+    {
+      "file": "encodings/ptcp154.py",
+      "group": "encodings",
+      "chars": 221,
+      "sha256": "c03304de14710fd65bb92dd47ebe5b69d662837b1888a5acd50ea786c974ea76"
+    },
+    {
+      "file": "encodings/punycode.py",
+      "group": "encodings",
+      "chars": 420,
+      "sha256": "1a3196dfb79a9e587a5c837c3feadb3598be95bb935eebcd447962cb661b5408"
+    },
+    {
+      "file": "encodings/quopri_codec.py",
+      "group": "encodings",
+      "chars": 82,
+      "sha256": "c6919e8cf43ab862fe008507284dc2bd395c93f0918c559f7ae8b4ad0d9d062c"
+    },
+    {
+      "file": "encodings/raw_unicode_escape.py",
+      "group": "encodings",
+      "chars": 141,
+      "sha256": "fb451f482c223e0b6d1d1cceeb50e1d9c8d9f4b825bb5d97bec43b48c9248488"
+    },
+    {
+      "file": "encodings/rot_13.py",
+      "group": "encodings",
+      "chars": 133,
+      "sha256": "f9b7b46331ba9d42f574c5166ca7fa0aab3caaa1b048a4f498ddda144c3efdb4"
+    },
+    {
+      "file": "encodings/tis_620.py",
+      "group": "encodings",
+      "chars": 103,
+      "sha256": "a4ff77ba22ae20aec2838f0698825ecb27e93e4467bb23a509aabb097424695f"
+    },
+    {
+      "file": "encodings/undefined.py",
+      "group": "encodings",
+      "chars": 310,
+      "sha256": "e8e16758e359f4ad5a80732e0206f1a5b1af93957291b54894cb7b8384a50921"
+    },
+    {
+      "file": "encodings/unicode_escape.py",
+      "group": "encodings",
+      "chars": 137,
+      "sha256": "70ad949a39bbd020ffd5088f98c5a81e8e6497e7f9239f41b3db2364ba4c26ef"
+    },
+    {
+      "file": "encodings/utf_16.py",
+      "group": "encodings",
+      "chars": 129,
+      "sha256": "a2281c4f7f326ca159d83d0bc50346a61478e2add3c69ba8b95897e8e9d5aa62"
+    },
+    {
+      "file": "encodings/utf_16_be.py",
+      "group": "encodings",
+      "chars": 132,
+      "sha256": "7757abb51d9fe734a549d930d21a3d9b592980ea130fc63da395ae82a79f61a7"
+    },
+    {
+      "file": "encodings/utf_16_le.py",
+      "group": "encodings",
+      "chars": 132,
+      "sha256": "56c404187a160fa2acbdede231ae231cfca86b94b896dec4974d5091c2031e9b"
+    },
+    {
+      "file": "encodings/utf_7.py",
+      "group": "encodings",
+      "chars": 70,
+      "sha256": "0c485aaddb75c0d9ac13489b8efccac994ef1c7a3ac785713b296aec1e61bfa8"
+    },
+    {
+      "file": "encodings/utf_8.py",
+      "group": "encodings",
+      "chars": 128,
+      "sha256": "23081799abdccdd69140fe62e47a53da1efa80841509f959f019da617463d3af"
+    },
+    {
+      "file": "encodings/utf_8_sig.py",
+      "group": "encodings",
+      "chars": 282,
+      "sha256": "3cd06a42c5a805d1ca7805b98efb088e44c7a191e64bbdd2fec629bc10fe0a43"
+    },
+    {
+      "file": "encodings/uu_codec.py",
+      "group": "encodings",
+      "chars": 274,
+      "sha256": "3915ec8712bcd35624efd134281951b91df78d141eea32f15bb38db22a178dae"
+    },
+    {
+      "file": "encodings/zlib_codec.py",
+      "group": "encodings",
+      "chars": 150,
+      "sha256": "979e7292f48bd4971ac5d021ff32586429294564cbe4acca30abec12b536ed4c"
+    },
+    {
+      "file": "enum.py",
+      "group": "enum",
+      "chars": 6868,
+      "sha256": "4dd1c9688e0da08a976b756726e578e642eda0d41112eb910ad7ee357fcd0662"
+    },
+    {
+      "file": "filecmp.py",
+      "group": "filecmp",
+      "chars": 2502,
+      "sha256": "68b03de119a58e2fcb5659aeae99b689d2a5d261816e6d3c60155de68c89b24a"
+    },
+    {
+      "file": "fileinput.py",
+      "group": "fileinput",
+      "chars": 5264,
+      "sha256": "778898da0c13797d5cd84c04e95638afd2a7a61a9bef5e01321f9e624b9b690a"
+    },
+    {
+      "file": "fnmatch.py",
+      "group": "fnmatch",
+      "chars": 1129,
+      "sha256": "e7c339df6d42208abbaf5bff99e4e462f094818a6a91a04152a2603d5156eae8"
+    },
+    {
+      "file": "fractions.py",
+      "group": "fractions",
+      "chars": 7466,
+      "sha256": "9a125da9f9a97dde2492b2062df37d4f3d7c7624102027074c0b90df86f54b39"
+    },
+    {
+      "file": "ftplib.py",
+      "group": "ftplib",
+      "chars": 8484,
+      "sha256": "4a5e6a67cd2acbb1f83c719cf41546746fcebed35eba830a1c12695eeb9da5f9"
+    },
+    {
+      "file": "functools.py",
+      "group": "functools",
+      "chars": 6191,
+      "sha256": "9506f8eb674f42dbf6137303abf0fc4e3cb94bfbd7b28d33fa955e74137a1fd4"
+    },
+    {
+      "file": "genericpath.py",
+      "group": "genericpath",
+      "chars": 1191,
+      "sha256": "6f36174fb2d506d7e7dfd3056dd0bb89d0f302f2052cca25b702934011946d57"
+    },
+    {
+      "file": "getopt.py",
+      "group": "getopt",
+      "chars": 2405,
+      "sha256": "580274bcd8e791b8f811b27939f01fe1e5dbfbebb2cb4990034cad67133f684d"
+    },
+    {
+      "file": "getpass.py",
+      "group": "getpass",
+      "chars": 1196,
+      "sha256": "b0d5650245f8a98bb88927a5ad12a6abdb88cee0dc830ed466c0051c3678fe69"
+    },
+    {
+      "file": "gettext.py",
+      "group": "gettext",
+      "chars": 556,
+      "sha256": "4b1ba5646b5606bc5fa6282d340e8eb60c5b2ccea02db3e5a530e2913e36d2c1"
+    },
+    {
+      "file": "glob.py",
+      "group": "glob",
+      "chars": 2086,
+      "sha256": "e1a7d66b7a043da0f549801b9a2438d3d3c7ddea39ff746daaaec946f20c4610"
+    },
+    {
+      "file": "graphlib.py",
+      "group": "graphlib",
+      "chars": 3037,
+      "sha256": "fcd6f2fbf497881771ba458546256ea099d0445bedd287ef731f1d0ad3ee4c5d"
+    },
+    {
+      "file": "gzip.py",
+      "group": "gzip",
+      "chars": 3687,
+      "sha256": "b311de9cb4242c0268afa8a65a7bfc1304845bee8e8d636251e8d58950eb3014"
+    },
+    {
+      "file": "hashlib.py",
+      "group": "hashlib",
+      "chars": 724,
+      "sha256": "15dca6d00e0f31e31fc9c273751e6a16262cdd6ad210f62b371be232962fcf9d"
+    },
+    {
+      "file": "heapq.py",
+      "group": "heapq",
+      "chars": 2661,
+      "sha256": "5b07bacb261b471af5fcd4e16c3e79453242aa8b9ded0d74c8486a002e35fcaf"
+    },
+    {
+      "file": "hmac.py",
+      "group": "hmac",
+      "chars": 2229,
+      "sha256": "ee25ee90f78082a7c101830145a87874d5ff61da74659bb27ceb9afb6affeb30"
+    },
+    {
+      "file": "html/__init__.py",
+      "group": "html",
+      "chars": 551,
+      "sha256": "744b53e6f826eb8c891881a109bbeefb42994deceadeb1961b191ebf89dd5323"
+    },
+    {
+      "file": "html/parser.py",
+      "group": "html",
+      "chars": 1067,
+      "sha256": "0f20327dafcd3739a40ba6b3f96fe53dd8536b43be9e96c87c09ad2602116baf"
+    },
+    {
+      "file": "http/__init__.py",
+      "group": "http",
+      "chars": 968,
+      "sha256": "cb4659edaf97bb222b759eef39a9634d87530ff0d66838a2ee10ec6c75387968"
+    },
+    {
+      "file": "http/client.py",
+      "group": "http",
+      "chars": 8528,
+      "sha256": "cd9c2b920f7b292c52e66d403499e50e3f5e4551856bec17ddbffb358c44c069"
+    },
+    {
+      "file": "http/cookiejar.py",
+      "group": "http",
+      "chars": 13790,
+      "sha256": "33474fc662a0dd320070741ca5dc77cb0cb220a4aab9692f1b30629e8e743bf2"
+    },
+    {
+      "file": "http/cookies.py",
+      "group": "http",
+      "chars": 3995,
+      "sha256": "2c3c3b183d6eaabdae2d071879da00985e9f1e9440d93860960cf0205b347b6b"
+    },
+    {
+      "file": "http/server.py",
+      "group": "http",
+      "chars": 10306,
+      "sha256": "aefe51576c84963381fe93dcf45cc01b9e27fcbe05b68a7ae58083a0d5a54cba"
+    },
+    {
+      "file": "imaplib.py",
+      "group": "imaplib",
+      "chars": 10501,
+      "sha256": "1dd62f6b52cd27c4bd3e7692e8458d3157abb64e54f2801597ab0f7db0ab9a57"
+    },
+    {
+      "file": "importlib/__init__.py",
+      "group": "importlib",
+      "chars": 404,
+      "sha256": "a958581c424cf73ff9f95edc529f0e9e69e1afbe3cb025267ea37dcdf063cdb6"
+    },
+    {
+      "file": "importlib/_abc.py",
+      "group": "importlib",
+      "chars": 627,
+      "sha256": "9ec26a14e2435df2bb2e8e66df7f473e32a31fab41610c5b13007fcc04b5e1ed"
+    },
+    {
+      "file": "importlib/_bootstrap.py",
+      "group": "importlib",
+      "chars": 5671,
+      "sha256": "b834122fe7d59c35a0d3b19eaa9fecaac4ad7e62fe827a66d04adb654353af25"
+    },
+    {
+      "file": "importlib/_bootstrap_external.py",
+      "group": "importlib",
+      "chars": 8101,
+      "sha256": "29baf74d830646f7761bc64b77c9706c88b63ae7fa832fb971a3c3d0e81a89a0"
+    },
+    {
+      "file": "importlib/abc.py",
+      "group": "importlib",
+      "chars": 3043,
+      "sha256": "35b5e2dae78ae2aebd81239e812b42763aa8d210cb34f2e4f95521282041207a"
+    },
+    {
+      "file": "importlib/machinery.py",
+      "group": "importlib",
+      "chars": 67,
+      "sha256": "9d0e7c0214554ffad9c9f996c41dec27e31cba3178aa6eebdb051fe095dc7131"
+    },
+    {
+      "file": "importlib/metadata/__init__.py",
+      "group": "importlib",
+      "chars": 10899,
+      "sha256": "327da8039ff471f0dc379278250def440277f91df39604d2df97ba3b2aa5dd0a"
+    },
+    {
+      "file": "importlib/metadata/_adapters.py",
+      "group": "importlib",
+      "chars": 182,
+      "sha256": "450c78a544819e664c9fccfebc614eb8557004f5dfabdccba8626f8728823148"
+    },
+    {
+      "file": "importlib/metadata/_collections.py",
+      "group": "importlib",
+      "chars": 245,
+      "sha256": "1ab9d066fd470b310223787f5d4974f99eb86776fdd18c35c4aac49bcab50f32"
+    },
+    {
+      "file": "importlib/metadata/_functools.py",
+      "group": "importlib",
+      "chars": 1815,
+      "sha256": "f62b87da937a91012b0d5eef4cce88d0ea0a173196b8d42286e880ca1247bb9c"
+    },
+    {
+      "file": "importlib/metadata/_itertools.py",
+      "group": "importlib",
+      "chars": 1107,
+      "sha256": "fb6b93ef3a5747aef70caf29afb92ee75857fe3a0850abd8ff5cba9b84817e08"
+    },
+    {
+      "file": "importlib/metadata/_meta.py",
+      "group": "importlib",
+      "chars": 64,
+      "sha256": "7746a673c3604277cd6992ec4eb5be706b4daa577421df2e5346c27232b1c164"
+    },
+    {
+      "file": "importlib/metadata/_text.py",
+      "group": "importlib",
+      "chars": 991,
+      "sha256": "ccdf3719d14ecb0b04f1460ae412715dbcd90155b1fd87cc91adb81c074b1d9c"
+    },
+    {
+      "file": "importlib/readers.py",
+      "group": "importlib",
+      "chars": 146,
+      "sha256": "7638746e4c3a318177fadfe91c6bae0dde29b2a58dc95c0c3596376b6fd8f643"
+    },
+    {
+      "file": "importlib/resources/__init__.py",
+      "group": "importlib",
+      "chars": 239,
+      "sha256": "8cbef2bd46270b02d0b7b9c3c6592e7c72730260e1d61997db687946b553e538"
+    },
+    {
+      "file": "importlib/resources/_adapters.py",
+      "group": "importlib",
+      "chars": 474,
+      "sha256": "bbe183e15701cbc622873beb346606cd3208d96e02d9991b5972c9d43a152afd"
+    },
+    {
+      "file": "importlib/resources/_common.py",
+      "group": "importlib",
+      "chars": 798,
+      "sha256": "047d9490500a01e6d22e3b2f826666db0485cb142266dde90504bfe30b47c160"
+    },
+    {
+      "file": "importlib/resources/_functional.py",
+      "group": "importlib",
+      "chars": 472,
+      "sha256": "8d7edc1b0eb3e2bfecd3dbded853f98946c6f7b6e97997b9ed855bdc97753b12"
+    },
+    {
+      "file": "importlib/resources/_itertools.py",
+      "group": "importlib",
+      "chars": 729,
+      "sha256": "f6814e23d749430403a1d8ad0f55dd3eba8f955894faaf3143b337f1561482ae"
+    },
+    {
+      "file": "importlib/resources/abc.py",
+      "group": "importlib",
+      "chars": 1147,
+      "sha256": "c8942957c264ca2af95c922ff27bba7def42eee43dd66d0f0a6623e27b5962db"
+    },
+    {
+      "file": "importlib/resources/readers.py",
+      "group": "importlib",
+      "chars": 1145,
+      "sha256": "fc8ba4ef63b3aea0c52b3c870d462ea4a296481b5e0b24affd33c049c7f31579"
+    },
+    {
+      "file": "importlib/resources/simple.py",
+      "group": "importlib",
+      "chars": 465,
+      "sha256": "da366d14f83481378cb4fee04e56c1206876f7093fe61c34f80246563c9df3e0"
+    },
+    {
+      "file": "importlib/simple.py",
+      "group": "importlib",
+      "chars": 145,
+      "sha256": "f51bfd2aa76d0312df6de154f82e8ec6c5239887b7508fcfc093103cb8598690"
+    },
+    {
+      "file": "importlib/util.py",
+      "group": "importlib",
+      "chars": 2833,
+      "sha256": "7409acf2ac7d3d979070c7a7e5fc2a8f7f1e41f6c7a6f2b501c96053777f3d45"
+    },
+    {
+      "file": "inspect.py",
+      "group": "inspect",
+      "chars": 23900,
+      "sha256": "c00ed27d571af4f3c165de6c9dbdedc4d45b09a5338d07c29a1cd0494125e0ef"
+    },
+    {
+      "file": "io.py",
+      "group": "io",
+      "chars": 1474,
+      "sha256": "137786d0c3b2a8f7ba86715233a082920ba0b2cf1b3b82e2b3363d9e459a3e6e"
+    },
+    {
+      "file": "ipaddress.py",
+      "group": "ipaddress",
+      "chars": 24010,
+      "sha256": "b9b96f5a60f5c3061314c3b33c09a0b43c6976c67b460fcc93e853c2bc6f6b71"
+    },
+    {
+      "file": "json/__init__.py",
+      "group": "json",
+      "chars": 8878,
+      "sha256": "bf5487b1d6b400f5b6699a4c858c58cff9587794ca292c7b90ab227bd062b7c9"
+    },
+    {
+      "file": "json/decoder.py",
+      "group": "json",
+      "chars": 3496,
+      "sha256": "c7a94c0a2f5fce19c5c9d751a11d17b9fce789735079b5f89f48d89b10afeb4a"
+    },
+    {
+      "file": "json/encoder.py",
+      "group": "json",
+      "chars": 3711,
+      "sha256": "87c0062537722c6f80dc5c5c48f80e1da66618d3503705de1c9d663fa3418757"
+    },
+    {
+      "file": "json/tool.py",
+      "group": "json",
+      "chars": 273,
+      "sha256": "751922ef587c77358c33cf685d7a8ceec20598f96f4aba0a1cb908eb200c32bb"
+    },
+    {
+      "file": "keyword.py",
+      "group": "keyword",
+      "chars": 389,
+      "sha256": "b87e1e02c75004ee589841596ccc8e35e55202e4221be3a881738159194a900c"
+    },
+    {
+      "file": "linecache.py",
+      "group": "linecache",
+      "chars": 1135,
+      "sha256": "e97843229c94b2808cf17c69d732a5660498a6df62757b885ff14f91b6b2ecca"
+    },
+    {
+      "file": "locale.py",
+      "group": "locale",
+      "chars": 3730,
+      "sha256": "8c6b337facf8d4a508bcc3302abf684bbb9c0fb4f2876752985c8b8c116e5bf5"
+    },
+    {
+      "file": "logging/__init__.py",
+      "group": "logging",
+      "chars": 25089,
+      "sha256": "b72c767c02476baddfe1f25bdd3646b7dd5a2fed320809fc2ebd7565ad2578d2"
+    },
+    {
+      "file": "logging/config.py",
+      "group": "logging",
+      "chars": 2792,
+      "sha256": "8249d224ce594550aef9ff794c2c929b158068d3ecc56e1176b0e2a2a42101d4"
+    },
+    {
+      "file": "logging/handlers.py",
+      "group": "logging",
+      "chars": 16053,
+      "sha256": "4b358db5c5a659a2a492e7518a72a1071ef1e5834f47f42f85c4e1506aac2f03"
+    },
+    {
+      "file": "lzma.py",
+      "group": "lzma",
+      "chars": 5286,
+      "sha256": "6a2930255ed8a03a5151fe92e17c9082ace3455debb9f38b89c4247cfa7fd7b4"
+    },
+    {
+      "file": "mailbox.py",
+      "group": "mailbox",
+      "chars": 1974,
+      "sha256": "c3bb5b07c5cb6bb0b63fbb36588494a2f617a17b02913ec09db4f7b7b345f4ca"
+    },
+    {
+      "file": "mimetypes.py",
+      "group": "mimetypes",
+      "chars": 5577,
+      "sha256": "46a28df1927bf311d4e9d306ad286d30fc9f1b75c0976f06714ae180276e4c28"
+    },
+    {
+      "file": "modulefinder.py",
+      "group": "modulefinder",
+      "chars": 750,
+      "sha256": "fb98cab10e5c481e5ec6927085a6e5ea8b8f013c720ab8218d8c1cc03ff3fc5c"
+    },
+    {
+      "file": "multiprocessing/connection.py",
+      "group": "multiprocessing",
+      "chars": 2044,
+      "sha256": "1850e6da71639269617cd761c46b4378e49beb1e6dfac11108fba3ed7089262b"
+    },
+    {
+      "file": "multiprocessing/context.py",
+      "group": "multiprocessing",
+      "chars": 861,
+      "sha256": "7616cb3d2b37fe67fc2871e968d447f05cee2e9a6d5b0c26cf970a048fcf0942"
+    },
+    {
+      "file": "multiprocessing/forkserver.py",
+      "group": "multiprocessing",
+      "chars": 671,
+      "sha256": "f85ff3c2f2009611be689ab0be24f0f13851bebc797bd928252edd1c1a26f434"
+    },
+    {
+      "file": "multiprocessing/managers.py",
+      "group": "multiprocessing",
+      "chars": 2327,
+      "sha256": "a29ef91b68f2e816b8136b88dbe398b03c4a016a32e9762486e1df6891cf0f15"
+    },
+    {
+      "file": "multiprocessing/pool.py",
+      "group": "multiprocessing",
+      "chars": 1318,
+      "sha256": "6989594d7a0b93235b9b077cec924e6dc5266cd8d5c3c0692ad21cbe1e797be8"
+    },
+    {
+      "file": "multiprocessing/process.py",
+      "group": "multiprocessing",
+      "chars": 717,
+      "sha256": "dea46dd484b6a32cee0c86a98fb605aa77ec5152990c655864f78450302dd766"
+    },
+    {
+      "file": "multiprocessing/queues.py",
+      "group": "multiprocessing",
+      "chars": 128,
+      "sha256": "1befc95b5d4d573b4bab4111856f3531a3c0d0fc6c23974d46753dcdbde8d12b"
+    },
+    {
+      "file": "multiprocessing/reduction.py",
+      "group": "multiprocessing",
+      "chars": 213,
+      "sha256": "a1d0cec32a65679061e62cadf2effa98fea71129a4839ce3b118f9312515ea01"
+    },
+    {
+      "file": "multiprocessing/resource_sharer.py",
+      "group": "multiprocessing",
+      "chars": 62,
+      "sha256": "5ee52b218fbd1f77deb1ac849a6ed65af1c1b60746be5a744d931bda1a61e19a"
+    },
+    {
+      "file": "multiprocessing/resource_tracker.py",
+      "group": "multiprocessing",
+      "chars": 158,
+      "sha256": "ea3ae137a9d8d1e48725a1893520fce87e8c67f61dea8e6eb4757b10e2ab5749"
+    },
+    {
+      "file": "multiprocessing/shared_memory.py",
+      "group": "multiprocessing",
+      "chars": 2619,
+      "sha256": "635763638ca9f492bc249131711213e37085b23686511f2b8cca90ef43920f87"
+    },
+    {
+      "file": "multiprocessing/spawn.py",
+      "group": "multiprocessing",
+      "chars": 135,
+      "sha256": "1179feaf39f30fe026a4a0c5e1c21f185b63429a69bce40c23f4b427e27d33b2"
+    },
+    {
+      "file": "multiprocessing/util.py",
+      "group": "multiprocessing",
+      "chars": 413,
+      "sha256": "92f7a0a26cf62d7a7008de649a6d842b6ca29df1698bf68918995e0d0f569438"
+    },
+    {
+      "file": "ntpath.py",
+      "group": "ntpath",
+      "chars": 1632,
+      "sha256": "1eec4fb9ca31259883cbcc372c5f692f82a693f49c8e60302b5da7034d40f112"
+    },
+    {
+      "file": "nturl2path.py",
+      "group": "nturl2path",
+      "chars": 395,
+      "sha256": "e8fe45fe7df1d4f14527267622383774d7e2ae6491735a0bf812ec7334725742"
+    },
+    {
+      "file": "numbers.py",
+      "group": "numbers",
+      "chars": 2597,
+      "sha256": "f1ad05569667c89c8b64c477aba6b9765518a311f8b48f37ce609aaf3a06c096"
+    },
+    {
+      "file": "opcode.py",
+      "group": "opcode",
+      "chars": 121,
+      "sha256": "dda60e52fb184a9c01b641589f242d115b308ad4032329c27f1e93f64e2e1d53"
+    },
+    {
+      "file": "operator.py",
+      "group": "operator",
+      "chars": 1460,
+      "sha256": "79196bafcbc9778fda88c26b14fb9c7e8e946da2a403ef02fd15d33bbc5187e5"
+    },
+    {
+      "file": "optparse.py",
+      "group": "optparse",
+      "chars": 10534,
+      "sha256": "c2e6983221e9678bb9732995dec6c66a87da4e08c4d4856db0ef7bf1fcb3257e"
+    },
+    {
+      "file": "os.py",
+      "group": "os",
+      "chars": 11616,
+      "sha256": "db999af80b2cc206ce0d624b963e192115d1ec739255af4c53db310490bceac0"
+    },
+    {
+      "file": "pathlib/__init__.py",
+      "group": "pathlib",
+      "chars": 193,
+      "sha256": "2adda287e4ab6efab3979cc33934cdd4f7a8ab0cb3b74cd7093184911e349ffb"
+    },
+    {
+      "file": "pathlib/_abc.py",
+      "group": "pathlib",
+      "chars": 6938,
+      "sha256": "b78a5cbb2ee5e4ee87132e1bcb54e5a94e555357ffc0c54efea18a09a1bd1ef4"
+    },
+    {
+      "file": "pathlib/_local.py",
+      "group": "pathlib",
+      "chars": 4697,
+      "sha256": "c0560b8869beb575b2324faf2402fade16feeb5b84f661fbf2336358f6d7f434"
+    },
+    {
+      "file": "pdb.py",
+      "group": "pdb",
+      "chars": 15249,
+      "sha256": "97d46fb1fa1ee0a494302e4a4d1eb97f788a787722d8417a0c46acb249cfc5e6"
+    },
+    {
+      "file": "pickle.py",
+      "group": "pickle",
+      "chars": 4964,
+      "sha256": "099012204a9b81b29fc9bc2dedd3532db3b05a4de198b44e738333f64501c5b1"
+    },
+    {
+      "file": "pickletools.py",
+      "group": "pickletools",
+      "chars": 7920,
+      "sha256": "5f065f5e8e7eab094b9a84c974e8ca89c8125bf9f82f64d5ad86baa94c688c35"
+    },
+    {
+      "file": "pkgutil.py",
+      "group": "pkgutil",
+      "chars": 5714,
+      "sha256": "fc6b6e28329492b0139bac16501cc2e6d7c58c620612c637030ea1e2d47dd964"
+    },
+    {
+      "file": "platform.py",
+      "group": "platform",
+      "chars": 7191,
+      "sha256": "c2c08f8b91c8b508b1fe8b649655aa0d6ca5f066251f79559fb67b9ce5dba070"
+    },
+    {
+      "file": "plistlib.py",
+      "group": "plistlib",
+      "chars": 2321,
+      "sha256": "7ddc7e3148e33167ff51291c699d269fa169a139b4fca98eca540769711f9387"
+    },
+    {
+      "file": "poplib.py",
+      "group": "poplib",
+      "chars": 3984,
+      "sha256": "4ed64bf1b5710180e0913a2e167f30ec39ff745261dc02031c2e64a365342945"
+    },
+    {
+      "file": "posixpath.py",
+      "group": "posixpath",
+      "chars": 1326,
+      "sha256": "074d68a81a55aecd2f78d1cbd21e91d81a6d5185274b07ebafff872566fb41be"
+    },
+    {
+      "file": "pprint.py",
+      "group": "pprint",
+      "chars": 1850,
+      "sha256": "6f615e3865f4055fe1e1d410328689319fc7b5552620a1fdab47f896e442295c"
+    },
+    {
+      "file": "profile.py",
+      "group": "profile",
+      "chars": 2719,
+      "sha256": "d7705d9b47984d2f6a8f9cfeb74c703b3c6a9f40d36fdaab9d82387865f8e5fc"
+    },
+    {
+      "file": "pstats.py",
+      "group": "pstats",
+      "chars": 2398,
+      "sha256": "42bc004018a3e2216ab1b48a4e26d6986674a957fd9a1e4843174a5211938f50"
+    },
+    {
+      "file": "pty.py",
+      "group": "pty",
+      "chars": 637,
+      "sha256": "02a61741b4daaf30ec554bd7ca2747bf79ec65091f273e8b40bfca009e347b83"
+    },
+    {
+      "file": "py_compile.py",
+      "group": "py_compile",
+      "chars": 3069,
+      "sha256": "4775ba541b6561b8c45ae1cc97e0fdb6de7d698e1b04c7839a53a0792e33b097"
+    },
+    {
+      "file": "pyclbr.py",
+      "group": "pyclbr",
+      "chars": 2755,
+      "sha256": "40395a44ac4be1a01ad554646b26b480627daea0ceee85c214f3819636a89a6d"
+    },
+    {
+      "file": "pydoc.py",
+      "group": "pydoc",
+      "chars": 7311,
+      "sha256": "73f608713a4bbeb635ae2815bec962194c571fe507a7a895a44728697ea74b1f"
+    },
+    {
+      "file": "queue.py",
+      "group": "queue",
+      "chars": 4785,
+      "sha256": "cc606629da24578b19740a14445d1da67dd7d653cde6a9877f4eff3cd78461cd"
+    },
+    {
+      "file": "quopri.py",
+      "group": "quopri",
+      "chars": 902,
+      "sha256": "1b42bf88b6d5e7bffddc014cdb5108a308f37da47429f88cef03c1b89d3bba57"
+    },
+    {
+      "file": "random.py",
+      "group": "random",
+      "chars": 7203,
+      "sha256": "5901f90a47818e2da6d4295053cf5d263355baac4491f52072dc1cb0c43b2881"
+    },
+    {
+      "file": "re/__init__.py",
+      "group": "re",
+      "chars": 8138,
+      "sha256": "76564b12473ee7de861b0124fc46345596ba41798286287c5521086ea0a02b98"
+    },
+    {
+      "file": "re/_compiler.py",
+      "group": "re",
+      "chars": 334,
+      "sha256": "1e86777e47c871e6b96173c89d68962d08699d3a34c45ca5b2829db326a0557e"
+    },
+    {
+      "file": "re/_constants.py",
+      "group": "re",
+      "chars": 334,
+      "sha256": "4fd287d2b3dd9e8ded90167ed3d1e911d7a47f055446c3a4002365a2d21b97d2"
+    },
+    {
+      "file": "reprlib.py",
+      "group": "reprlib",
+      "chars": 146,
+      "sha256": "f2495884759de327c72f28317fac95f3abea695a002cb6e8db31b3cf2a7bdbeb"
+    },
+    {
+      "file": "rlcompleter.py",
+      "group": "rlcompleter",
+      "chars": 2462,
+      "sha256": "ffa3a4a336a40d5f25571300815a518a456dc607efc0eef005fa0640f607b544"
+    },
+    {
+      "file": "runpy.py",
+      "group": "runpy",
+      "chars": 2055,
+      "sha256": "b8bc1a5186a202f7e4ebcefa9547afd48b63599029b9956171cc3c4e799d76f7"
+    },
+    {
+      "file": "sched.py",
+      "group": "sched",
+      "chars": 2743,
+      "sha256": "78bffd40143238f3cfbe78469968f76318f19665760162a8d0697ecdf53c994a"
+    },
+    {
+      "file": "secrets.py",
+      "group": "secrets",
+      "chars": 921,
+      "sha256": "c36acc64a108eed49576dca3830acd9bfa3ecb865432081c8e0702547599c3a9"
+    },
+    {
+      "file": "selectors.py",
+      "group": "selectors",
+      "chars": 3048,
+      "sha256": "a67c202fa60ea24fe1aec91dc637952da8a15f50d5d1a0f0abb9dbadf6ad623e"
+    },
+    {
+      "file": "shelve.py",
+      "group": "shelve",
+      "chars": 3997,
+      "sha256": "e5f8f576fcfee5a1a139fc722f24f8a960d612becfb70b7f68cc405c208ce65a"
+    },
+    {
+      "file": "shlex.py",
+      "group": "shlex",
+      "chars": 130,
+      "sha256": "388c38c888f5630a2b00d20fb0dd9d263af558f618ecb5ab18f2f67f81f5fc60"
+    },
+    {
+      "file": "shutil.py",
+      "group": "shutil",
+      "chars": 11719,
+      "sha256": "1560e88f37f934ea01447dedeea06f56838ad1dd35401bedb5c305369d0b75ae"
+    },
+    {
+      "file": "signal.py",
+      "group": "signal",
+      "chars": 211,
+      "sha256": "08d520198133b66586f163ce0c183d710a9630747ff73b9ae5e36b6794b44b8c"
+    },
+    {
+      "file": "site.py",
+      "group": "site",
+      "chars": 5715,
+      "sha256": "2b38a784a1d137c2aa7c131647415471ea4470f72814d62bde59995399df5708"
+    },
+    {
+      "file": "smtplib.py",
+      "group": "smtplib",
+      "chars": 13548,
+      "sha256": "bc624c5a3f653cc5189521d1ca81b63d0feca01650e4bbe1220f2719255956b1"
+    },
+    {
+      "file": "socket.py",
+      "group": "socket",
+      "chars": 7866,
+      "sha256": "49efdad253e1faf10195753436baf91e384e75377144ed785c22b2a24087ad9a"
+    },
+    {
+      "file": "socketserver.py",
+      "group": "socketserver",
+      "chars": 9237,
+      "sha256": "acb653ba778472362a35cc5bc3482634476201369b2f4874c2ecb43cb00c5494"
+    },
+    {
+      "file": "sqlite3/__init__.py",
+      "group": "sqlite3",
+      "chars": 987,
+      "sha256": "5df9ef64f374137dfd96f487e3fbc6c88815fa6f9256b431a21b1ce34ccb83e8"
+    },
+    {
+      "file": "sqlite3/__main__.py",
+      "group": "sqlite3",
+      "chars": 608,
+      "sha256": "eda7463e328b73cbf2328e5d9812766fb396e7bf4a33a266de3ec02418cb7d9f"
+    },
+    {
+      "file": "sqlite3/dump.py",
+      "group": "sqlite3",
+      "chars": 283,
+      "sha256": "9e737d2be57f7980a15b7c8b6ae0a1d2a98bcd1ca15135e1df90ccfa66327e9a"
+    },
+    {
+      "file": "ssl.py",
+      "group": "ssl",
+      "chars": 9694,
+      "sha256": "b219bf8628070e94931bf1aff1c9995be0c653e2e793a5ccc8f4f0ac3e47c01a"
+    },
+    {
+      "file": "stat.py",
+      "group": "stat",
+      "chars": 313,
+      "sha256": "7339e909ae9c1604818430c2a0954e0bc1c74441efd3c5ba56c78019063773d9"
+    },
+    {
+      "file": "statistics.py",
+      "group": "statistics",
+      "chars": 22704,
+      "sha256": "6a408ddb4de6686a280c5a8c617924b0c6df9b8363c6880c56169565f099b83c"
+    },
+    {
+      "file": "string.py",
+      "group": "string",
+      "chars": 995,
+      "sha256": "3e13087ff67d508b6830dc6c973f7c2b5d0dd924fbd1379b454ec31904ec35bc"
+    },
+    {
+      "file": "stringprep.py",
+      "group": "stringprep",
+      "chars": 202,
+      "sha256": "6770f4bb5441037cdb8aa63770f37b1d047eb8c48a503a4de8e1b6c323407ec5"
+    },
+    {
+      "file": "subprocess.py",
+      "group": "subprocess",
+      "chars": 10641,
+      "sha256": "dce7c16c3d865c8c229e8443aa05f06df13d9d2ee85afe8041c48d3fcb565bbc"
+    },
+    {
+      "file": "symtable.py",
+      "group": "symtable",
+      "chars": 1178,
+      "sha256": "efeed5e0ffe91b907426b7a1f3a19dbd1e6b403f3413310075fb2f147789379e"
+    },
+    {
+      "file": "sysconfig/__init__.py",
+      "group": "sysconfig",
+      "chars": 2073,
+      "sha256": "c886d6aeacb80a181b1e6fa8e60495c47933b2b951cbaa6606443b41ef3c4738"
+    },
+    {
+      "file": "sysconfig/__main__.py",
+      "group": "sysconfig",
+      "chars": 189,
+      "sha256": "a3221281c1fc25270687eebbe1b3b30822f6047ce62b9d5533e29b2721a8e566"
+    },
+    {
+      "file": "tabnanny.py",
+      "group": "tabnanny",
+      "chars": 861,
+      "sha256": "7976d652ca8a063d87f3cb2d7906899d296bff0c180d5a1558f34de19e5eb1bd"
+    },
+    {
+      "file": "tarfile.py",
+      "group": "tarfile",
+      "chars": 11225,
+      "sha256": "30965a142b761f00f05c1b33f0228a47786e696c72aded731530d531d5f613ff"
+    },
+    {
+      "file": "tempfile.py",
+      "group": "tempfile",
+      "chars": 7468,
+      "sha256": "56ba88293ebc9dbef67a7ab818f18ca08cec6dfa09cd70dfcda4cf3c83658ce4"
+    },
+    {
+      "file": "textwrap.py",
+      "group": "textwrap",
+      "chars": 6423,
+      "sha256": "c6bd5fe4ab17fa0c641d80e2f6f2ccaaa21844ff19ce0c327dd7632d0766c7fc"
+    },
+    {
+      "file": "threading.py",
+      "group": "threading",
+      "chars": 15891,
+      "sha256": "5d3fe6fef8fd61a92df716a9bddb3cacd0411a961398ea4720e0c1c5f0818b5f"
+    },
+    {
+      "file": "timeit.py",
+      "group": "timeit",
+      "chars": 5334,
+      "sha256": "23713f94a450274a96b83c168588f63ad6cf3079214a9249127bcf7faa57a85f"
+    },
+    {
+      "file": "tokenize.py",
+      "group": "tokenize",
+      "chars": 3840,
+      "sha256": "2a6a470d45ee2153059ff5ac0b1156cdb00dba9917b09fa28e21695d54de4756"
+    },
+    {
+      "file": "tomllib/_parser.py",
+      "group": "tomllib",
+      "chars": 362,
+      "sha256": "725cc57468d283567920cd6f30235487d1e0d95ccb0bf5fd077e214034435d99"
+    },
+    {
+      "file": "tomllib/_re.py",
+      "group": "tomllib",
+      "chars": 155,
+      "sha256": "e21e2847830b64f4ea44cd98b858af7bf3c4833aa084a6f4cd67ea79649ed72f"
+    },
+    {
+      "file": "trace.py",
+      "group": "trace",
+      "chars": 2649,
+      "sha256": "94d37560de90eb87b6f0cb77c51ae70b68ac3c68ff94f0aea40084fe4e725cdc"
+    },
+    {
+      "file": "traceback.py",
+      "group": "traceback",
+      "chars": 9993,
+      "sha256": "47d8d5f602f2f33c5f5ea879fbe1f379eda415666a705b75f216d65f8a5d0b06"
+    },
+    {
+      "file": "tracemalloc.py",
+      "group": "tracemalloc",
+      "chars": 950,
+      "sha256": "648b48ec30ed022cf2ca64ede74839b456583182cd9aabddeabcf2a126486724"
+    },
+    {
+      "file": "turtle.py",
+      "group": "turtle",
+      "chars": 51709,
+      "sha256": "35b6880a3afb5cd7be55a925733f1e63540a51e0a9e4c069ed88cb6e46ab61f1"
+    },
+    {
+      "file": "types.py",
+      "group": "types",
+      "chars": 1826,
+      "sha256": "e358015f3e032e5a0836c1e1c378ac54b1660b21660734d117bc690dee284b81"
+    },
+    {
+      "file": "typing.py",
+      "group": "typing",
+      "chars": 34875,
+      "sha256": "5ece59de399a22d1e55f0e97f2cb4d3f09c6b409baa706fe8ee45f4c6535eb41"
+    },
+    {
+      "file": "unittest/__init__.py",
+      "group": "unittest",
+      "chars": 1741,
+      "sha256": "9407f4a4759a17d132ed22b1294ea7838a777759b97071f5eee42e91cb7a8a16"
+    },
+    {
+      "file": "unittest/_log.py",
+      "group": "unittest",
+      "chars": 69,
+      "sha256": "ad7fdb156b4d3c347e2c306b0e1ed3c5a3c9c3c78183c6fd4682fa5196170196"
+    },
+    {
+      "file": "unittest/async_case.py",
+      "group": "unittest",
+      "chars": 169,
+      "sha256": "eef7ccbed6f22c7f73b2c5aa51ce41e00de72d3c409ef3fcb87452889cd84702"
+    },
+    {
+      "file": "unittest/case.py",
+      "group": "unittest",
+      "chars": 12651,
+      "sha256": "d0158a082498186e97b4bf699b5c569b2b633b6bc63082e3235ed8f2f25fc2ba"
+    },
+    {
+      "file": "unittest/loader.py",
+      "group": "unittest",
+      "chars": 2249,
+      "sha256": "29cda687c0c1c215e8c14558dd00a6c707c3bb04b8cea8c8e79bc0fb97e452d6"
+    },
+    {
+      "file": "unittest/main.py",
+      "group": "unittest",
+      "chars": 117,
+      "sha256": "4e188ba95618954b630e4d7eb414e227ac98dc72510829b010483b2cbdc0a1ae"
+    },
+    {
+      "file": "unittest/mock.py",
+      "group": "unittest",
+      "chars": 18706,
+      "sha256": "b82fab10777e9d061e8d92964ebb3edce96eaa52ea8e10680095b14b6cb00346"
+    },
+    {
+      "file": "unittest/result.py",
+      "group": "unittest",
+      "chars": 1501,
+      "sha256": "0ca186b33feba391ada1f51f2ecc52fbff37e36c5e827152aa27324cee0fa4e6"
+    },
+    {
+      "file": "unittest/runner.py",
+      "group": "unittest",
+      "chars": 580,
+      "sha256": "3c6da215df168021447ced2332a7a25cf02545101f61d6e3144e677488883d7a"
+    },
+    {
+      "file": "unittest/suite.py",
+      "group": "unittest",
+      "chars": 800,
+      "sha256": "64fa2944d2e03f912e7dc65a1b1758a9769a8f379ed36aa99251318ac4fe75ff"
+    },
+    {
+      "file": "unittest/util.py",
+      "group": "unittest",
+      "chars": 662,
+      "sha256": "e67a93252cfb7913fe79e9981e87357b6ad8dc02b044a44fc90286ef38cbfdf7"
+    },
+    {
+      "file": "urllib/error.py",
+      "group": "urllib",
+      "chars": 634,
+      "sha256": "ca9338a06c7bf7096882c72ba14522cea05b18b9e59756a31495e1a0053c90b1"
+    },
+    {
+      "file": "urllib/parse.py",
+      "group": "urllib",
+      "chars": 9536,
+      "sha256": "798a1ff92bf53acdf59e47b1ca559af01dca3a9e433ba16e329c85c588dcbc56"
+    },
+    {
+      "file": "urllib/request.py",
+      "group": "urllib",
+      "chars": 10177,
+      "sha256": "b528d6e788ee643fab2ab3af006fa9a10aaeeba9c647d44e51bdf390d60929f5"
+    },
+    {
+      "file": "urllib/response.py",
+      "group": "urllib",
+      "chars": 365,
+      "sha256": "ed1fb2f9436fdb791612673de9dbdb74256c7ba5d75be1203e5e2dc16cd746fc"
+    },
+    {
+      "file": "urllib/robotparser.py",
+      "group": "urllib",
+      "chars": 1042,
+      "sha256": "3a10fd424924add2357b3c0ef1f1a83c82d5cf01704477128f30de7daffdae66"
+    },
+    {
+      "file": "uuid.py",
+      "group": "uuid",
+      "chars": 6833,
+      "sha256": "f7517af2c0a779d2299b50f2fc11baddea365c80c5958c2938f02742f3346f5c"
+    },
+    {
+      "file": "warnings.py",
+      "group": "warnings",
+      "chars": 3624,
+      "sha256": "cda12f624268757e9f722bfb745cec587d2fa3fc2bc27c966377d3f796e3c9fa"
+    },
+    {
+      "file": "wave.py",
+      "group": "wave",
+      "chars": 6182,
+      "sha256": "16bd90fcf88556b473d1ebd73a1b02dc8d42d0cf015341c1f93a40e62d6de9ce"
+    },
+    {
+      "file": "weakref.py",
+      "group": "weakref",
+      "chars": 2846,
+      "sha256": "7e8e18a743b7b03615fced3f77e9d6a7880d341a49fdb43c662b4bb3e319adc5"
+    },
+    {
+      "file": "webbrowser.py",
+      "group": "webbrowser",
+      "chars": 1513,
+      "sha256": "db50098aa8d1fe73d55c7e8a27e9b6a888731c085e19173973beb3c8e4797eed"
+    },
+    {
+      "file": "wsgiref/__init__.py",
+      "group": "wsgiref",
+      "chars": 651,
+      "sha256": "03886447601a033c339374431db11f57e830a30b20f6a97b272e38e681863147"
+    },
+    {
+      "file": "wsgiref/handlers.py",
+      "group": "wsgiref",
+      "chars": 4212,
+      "sha256": "c9fe4f2f07055c58d00c26d127f222e7215e7a3a522b6ae760baebb2acaea556"
+    },
+    {
+      "file": "wsgiref/headers.py",
+      "group": "wsgiref",
+      "chars": 2598,
+      "sha256": "96adb2bd8e60a8e80ccd6fc6059e765d4faef99dbf54e9818ce8a88cf2b4bc91"
+    },
+    {
+      "file": "wsgiref/simple_server.py",
+      "group": "wsgiref",
+      "chars": 613,
+      "sha256": "aa527609c8fc527971a5a2e8459da72f942a7e9d46c65a85b7d90dd9868a2dc5"
+    },
+    {
+      "file": "wsgiref/util.py",
+      "group": "wsgiref",
+      "chars": 1384,
+      "sha256": "6852d84accb43a222699683ca0f8b155419b10894bdc9e4159307f61a826a241"
+    },
+    {
+      "file": "wsgiref/validate.py",
+      "group": "wsgiref",
+      "chars": 3508,
+      "sha256": "0277776b9717971fcbfe10a89b6223031330eb9a82572a87f8fc3031023eb47a"
+    },
+    {
+      "file": "xml/__init__.py",
+      "group": "xml",
+      "chars": 503,
+      "sha256": "5705dac72f87faff081fe0bbdd32482b44b47e73552fb32f1c769d5715df60a9"
+    },
+    {
+      "file": "xml/dom/NodeFilter.py",
+      "group": "xml",
+      "chars": 68,
+      "sha256": "844faefb3b5eebda566ec62a9e3377a875d13679a4a98c8155c9505ac09c522c"
+    },
+    {
+      "file": "xml/dom/__init__.py",
+      "group": "xml",
+      "chars": 700,
+      "sha256": "5e1b47072f71d3241b7e3efc8be72c84957dbf7292478e7c8db380af8a4abdf7"
+    },
+    {
+      "file": "xml/dom/domreg.py",
+      "group": "xml",
+      "chars": 1130,
+      "sha256": "7d98ddfa86bcb9a1898b6f76e5026248a25ff17e93ce0276ed4b819462473ac0"
+    },
+    {
+      "file": "xml/dom/expatbuilder.py",
+      "group": "xml",
+      "chars": 1837,
+      "sha256": "f91683b49f68a9ad9b88ebd8d6d4d443bfed568146e7a53fd5ae533de3947cf8"
+    },
+    {
+      "file": "xml/dom/minicompat.py",
+      "group": "xml",
+      "chars": 162,
+      "sha256": "9e0cad5b2778ee131b67eebc03b7c562bfe804a7ab2ce17acd9d01b3a6be923b"
+    },
+    {
+      "file": "xml/dom/minidom.py",
+      "group": "xml",
+      "chars": 2083,
+      "sha256": "fa34b5ad2d58cf56377103dd6f12b757bd33cd0582f7506c717bb75cc6911556"
+    },
+    {
+      "file": "xml/dom/pulldom.py",
+      "group": "xml",
+      "chars": 275,
+      "sha256": "e89eeb31136d0a4f0940a406c97c1f8f7261fcb7b80b67b5f3a1a65dfad0afc6"
+    },
+    {
+      "file": "xml/dom/xmlbuilder.py",
+      "group": "xml",
+      "chars": 305,
+      "sha256": "9634770c2470248e152e1b70dac4c8f1940a1cfeadd47f938ff0c05080a3ca67"
+    },
+    {
+      "file": "xml/etree/ElementTree.py",
+      "group": "xml",
+      "chars": 16403,
+      "sha256": "af02c4574c14415fb61d28142315cf36aa6c3d6635bba376885d11491e33c2f7"
+    },
+    {
+      "file": "xml/parsers/__init__.py",
+      "group": "xml",
+      "chars": 160,
+      "sha256": "a14ec4462054202708a3cf4ea086291ae004c17ffe3c6ee9b0ff26ade15ab5b1"
+    },
+    {
+      "file": "xml/sax/__init__.py",
+      "group": "xml",
+      "chars": 1025,
+      "sha256": "4b9c088cd3097807626c9d7c206c59196316c3a625c89ac70346bbfd4db7e486"
+    },
+    {
+      "file": "xml/sax/_exceptions.py",
+      "group": "xml",
+      "chars": 2245,
+      "sha256": "d3d7c87a40573c80a361275840d29373e92a8d2ad699703141477d1733c4f9cc"
+    },
+    {
+      "file": "xml/sax/expatreader.py",
+      "group": "xml",
+      "chars": 270,
+      "sha256": "efa9f803c1b4eee8c1a05795b47dd51e7c5d0f5223c2b790916c57321994f20f"
+    },
+    {
+      "file": "xml/sax/handler.py",
+      "group": "xml",
+      "chars": 7994,
+      "sha256": "778cde2fdd581d809dfe30fdd8396f9b30018c6dac2b7deeffa6b53fefc94902"
+    },
+    {
+      "file": "xml/sax/saxutils.py",
+      "group": "xml",
+      "chars": 1430,
+      "sha256": "52dfdc32b3bf45336f2a8edd159d46716ba7857cd9ba6c5c072b30ed26a76c71"
+    },
+    {
+      "file": "xml/sax/xmlreader.py",
+      "group": "xml",
+      "chars": 4875,
+      "sha256": "7bdbea33f45109563134a3a25064ae02cb7ea3e430cef2669df9ac5768110731"
+    },
+    {
+      "file": "xmlrpc/client.py",
+      "group": "xmlrpc",
+      "chars": 4695,
+      "sha256": "97f087444c034369a62dd99a26ee583900f6c2ac153b207b3e5ddb5dad1dd401"
+    },
+    {
+      "file": "xmlrpc/server.py",
+      "group": "xmlrpc",
+      "chars": 9662,
+      "sha256": "3ff39280f63e39a941e7ac2fa1d126b507f55dd9e1bc5d78f82696a95e62c44c"
+    },
+    {
+      "file": "zipapp.py",
+      "group": "zipapp",
+      "chars": 1018,
+      "sha256": "666728a86d0210007e241829269d5088850de794e8b3463f174d5e8de8ffb239"
+    },
+    {
+      "file": "zipfile/__init__.py",
+      "group": "zipfile",
+      "chars": 5497,
+      "sha256": "fb883e912e9bacbd36b96e3ceec38eedfbd5beb2137c736bd1640e1800d130e7"
+    },
+    {
+      "file": "zipfile/_path/__init__.py",
+      "group": "zipfile",
+      "chars": 3774,
+      "sha256": "52b1acf4785e27200c7fb4b89b8e4bfb7b2f967b20cbb41541a1e4f182dc4ec9"
+    },
+    {
+      "file": "zipfile/_path/glob.py",
+      "group": "zipfile",
+      "chars": 1112,
+      "sha256": "b97d71c7919d3ccf98cfad46de0b737c6b8cb17c4e7c0060117e1631dc203225"
+    },
+    {
+      "file": "zipimport.py",
+      "group": "zipimport",
+      "chars": 2110,
+      "sha256": "cab385760d3ad9953bd7afae2bd0acb370be62588c07e1d1b77fc772f005d0a5"
+    },
+    {
+      "file": "zoneinfo/_tzpath.py",
+      "group": "zoneinfo",
+      "chars": 336,
+      "sha256": "b35c6ec8a123f24280e5d7dde045507d1559f224bdf9611229f25f0ab051a9c5"
+    },
+    {
+      "file": "zoneinfo/_zoneinfo.py",
+      "group": "zoneinfo",
+      "chars": 129,
+      "sha256": "eb99eefe617c6d4932e0e000f0782337bdd6e3f50b1e94321126c0132522fc60"
+    }
+  ]
+}

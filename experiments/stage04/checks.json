@@ -1,0 +1,7 @@
+{
+  "reachable_functions": 152,
+  "wide_beam_matches": 256,
+  "normal_beam_matches": 244,
+  "maximum_excess_train_errors": 2,
+  "heldout_label_invariance_checks": 32
+}

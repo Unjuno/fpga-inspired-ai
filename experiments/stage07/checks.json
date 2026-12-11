@@ -1,0 +1,15 @@
+{
+  "causal_future_perturbation_trials": 32,
+  "causal_max_abs_logit_error": 0,
+  "pwl_max_abs_error_on_grid": 0.006121225655078888,
+  "pwl_grid_points": 24001,
+  "pwl_range": [
+    -12,
+    12
+  ],
+  "cache_max_abs_logit_error": 4.76837158203125e-06,
+  "disjoint_top_level_module_groups": true,
+  "raw_rows": 27,
+  "search_rows": 117,
+  "note": "Causality check used randomly initialized model. Cache check used trained/mapped models. No checkpoint saved."
+}

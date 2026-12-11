@@ -1,0 +1,9 @@
+shallow: 240 rows, elapsed 1.64s
+mux: 480 rows, elapsed 3.43s
+overlap: 720 rows, elapsed 5.49s
+shared: 960 rows, elapsed 7.59s
+parity6: 1200 rows, elapsed 9.75s
+random: 1440 rows, elapsed 11.81s
+shallow_noise10: 1680 rows, elapsed 13.93s
+overlap_noise10: 1920 rows, elapsed 16.05s
+DONE 1920 rows wall=16.060s

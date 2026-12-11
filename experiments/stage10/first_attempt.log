@@ -1,0 +1,14 @@
+801 skip_learned NLL 2.9705 MAC 14090 train 1.093
+801 shared_learned NLL 2.8418 MAC 14256 train 1.139
+801 flat_frozen NLL 2.8614 MAC 14112 train 1.141
+801 dense NLL 2.814 MAC 27648 train 0.942
+801 static48 NLL 2.8406 MAC 13824 train 0.868
+801 flat_learned NLL 2.852 MAC 14112 train 1.216
+Traceback (most recent call last):
+  File "/mnt/data/fpga_ml_stage10/run.py", line 154, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/fpga_ml_stage10/run.py", line 149, in main
+    r.update(times[mode]);ref=records['dense'];r['gap']=r['test_nll']-ref['test_nll'];r['mac_ratio']=r['ff_mac']/(2*D*H*N);r['pass_quality_cost']=int(r['gap']<=.05 and r['mac_ratio']<=.55);r['pass_all']=int(r['pass_quality_cost'] and r['prefill_ms']<=.95*ref['prefill_ms'] and r['decode_ms']<=.95*ref['decode_ms']);raw.append(r)
+                                                                                                                                                                                                                                                               ~~~^^^^^^^^^^^^^^
+KeyError: 'prefill_ms'
