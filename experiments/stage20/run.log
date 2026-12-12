@@ -1,0 +1,13 @@
+/mnt/data/stage20/experiment.py:58: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return [float((a-b).abs().max()),float((a-b).norm()/b.norm().clamp_min(1e-12))]
+micro 2001
+micro 2002
+micro 2003
+micro 2004
+micro 2005
+model 2001 [('full', 3.953316, 1.478), ('checkpoint', 3.953316, 1.685), ('selective', 3.953316, 1.45), ('packed', 3.953316, 1.452)]
+model 2002 [('checkpoint', 4.059368, 1.676), ('full', 4.059368, 1.553), ('selective', 4.059368, 1.504), ('packed', 4.059368, 1.551)]
+model 2003 [('checkpoint', 3.813846, 1.728), ('full', 3.813846, 1.66), ('selective', 3.813846, 1.487), ('packed', 3.813846, 1.369)]
+model 2004 [('checkpoint', 3.879657, 1.692), ('selective', 3.879657, 1.513), ('packed', 3.879657, 1.364), ('full', 3.879657, 1.561)]
+model 2005 [('checkpoint', 3.797681, 1.612), ('selective', 3.797681, 1.455), ('packed', 3.797681, 1.443), ('full', 3.797681, 1.564)]
