@@ -1,0 +1,11 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0
+  ],
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++17 -O3 -mavx2 -mfma",
+  "clock": "uncontrolled",
+  "kernel": "6.18.64",
+  "benchmark_source_git_blob": "f9767b58eb94780df7bebb43a6d04bf0fdc4708b"
+}
