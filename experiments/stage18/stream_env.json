@@ -1,0 +1,12 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++17 -O3 -mavx2 -mfma -shared -fPIC",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0
+  ],
+  "torch": "2.10.0+cpu",
+  "threads": 1,
+  "clock": "uncontrolled",
+  "checkpoint": "dense_1801.pt"
+}

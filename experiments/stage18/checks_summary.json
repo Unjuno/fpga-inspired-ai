@@ -1,0 +1,13 @@
+{
+  "quality_rows": 75,
+  "timing_repetitions": 8850,
+  "candidate_rows": 120,
+  "local_proxy_rows": 105,
+  "audits": 145,
+  "max_exact_rewrite_logit": 0.0000069141387939453125,
+  "max_cache_error": 0.00000476837158203125,
+  "max_causal_error": 0.0,
+  "argmax_disagreements": 0,
+  "baseline_replay_max_nll_delta": 4.967053746085526e-8,
+  "manifest_agreement": true
+}
