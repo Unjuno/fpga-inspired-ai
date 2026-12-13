@@ -1,0 +1,1 @@
+{"cpu": "AMD EPYC 9V74 80-Core Processor", "python": "3.13.5", "torch": "2.10.0+cpu", "affinity": [0], "threads": 1, "clock": "uncontrolled"}
