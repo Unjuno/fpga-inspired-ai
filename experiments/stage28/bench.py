@@ -1,8 +1,8 @@
 """Stage 28: held-out width scaling of the Stage 27 historical policy."""
 import pathlib,sys,importlib.util,copy,random,json,os,ctypes,platform,hashlib
 R=pathlib.Path(__file__).resolve().parent
-sys.path.insert(0,str(R.parent/'stage26'))
-import bench as base
+spec=importlib.util.spec_from_file_location('stage26_bench',R.parent/'stage26'/'bench.py')
+base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 import run as arch
 T=base.torch
 PRE=140; STEPS=90; SEEDS=range(2801,2805); WIDTHS=(192,288)
