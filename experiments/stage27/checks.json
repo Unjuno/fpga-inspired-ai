@@ -1,0 +1,30 @@
+{
+  "seeds": 6,
+  "full_runs": 54,
+  "pilot_runs": 54,
+  "pre_steps": 1680,
+  "pilot_steps": 642,
+  "train_steps": 9630,
+  "total_steps": 11952,
+  "all_audits_pass": true,
+  "max_grad_rel": 0.0,
+  "max_optimizer_rel": 1.1298273561249218e-06,
+  "static": {
+    "tight": "001",
+    "speed": "short",
+    "balanced": "101",
+    "memory": "110"
+  },
+  "criteria": {
+    "feasibility": true,
+    "net_median": false,
+    "net_all_faster": false,
+    "steady_median": true,
+    "static_overhead": true
+  },
+  "primary_pass": false,
+  "median_search_seconds": 3.1549980885,
+  "median_search_over_dense_pct": 84.48095157943033,
+  "median_time_rank_spearman": 0.275,
+  "median_val_nll_rank_spearman": -0.7068965517241379
+}
