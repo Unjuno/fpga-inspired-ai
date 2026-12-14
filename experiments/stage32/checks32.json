@@ -1,0 +1,29 @@
+{
+  "runs": 110,
+  "dev_runs": 44,
+  "heldout_runs": 66,
+  "updates": 660,
+  "train_targets": 1843200,
+  "max_grad_rel": 2.528093504856657e-07,
+  "max_grad_abs": 3.5762786865234375e-07,
+  "max_loss_abs": 9.5367431640625e-07,
+  "max_abs_test_nll_delta": 2.384185791015625e-07,
+  "dev_training_s": 94.711826943,
+  "heldout_training_s": 144.337684781,
+  "dev_wall_parts_s": 333.821953981,
+  "heldout_wall_parts_s": 504.567636223,
+  "selection_ms": 4.50203,
+  "manifest_equal_stage31": true,
+  "profile_pass": 6,
+  "primary_pass": true,
+  "environment": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "torch": "2.10.0+cpu",
+    "python": "3.13.5",
+    "affinity": [
+      0
+    ],
+    "threads": 1,
+    "clock": "uncontrolled"
+  }
+}
