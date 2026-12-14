@@ -48,7 +48,7 @@ def main():
   old,m=pack_checkpoint(seed);x,y=test[0]
   with T.no_grad():err=float((old(x)-m(x)).abs().max())
   assert err<1e-4;init_nll=b.evaluate(m,test);scratch=b.make(seed);scratch_nll=b.evaluate(scratch,test);bs=b.batches(data['train'],seed+20000,STEPS)
-  audit=b.audit(seed,m,bs[0],lib);audits.append(dict(seed=seed,pack_max_abs=err,checkpoint_initial_nll=init_nll,scratch_initial_nll=scratch_nll,**audit));b.dump(R/'audit.json',audits)
+  audit=b.audit(seed,m,bs[0],lib);audits.append(dict(pack_max_abs=err,checkpoint_initial_nll=init_nll,scratch_initial_nll=scratch_nll,**audit));b.dump(R/'audit.json',audits)
   models={k:copy.deepcopy(scratch if k=='scratch' else m) for k in MODES};ops={};gg={};results={};rng=random.Random(seed+41)
   for k,z in models.items():
    z.train();gate=int(k[0]) if k not in ('short','scratch') else 0;ops[k]=b.adam.opt(z.parameters(),'stream_batch' if k.endswith('1') else 'fused',lib);gg[k]=b.groups(z);mem=[]
