@@ -1,0 +1,15 @@
+{
+  "median_peak_reduction_ge_10": true,
+  "all_five_rss_lower": true,
+  "all_abs_nll_delta_le_0005": true,
+  "median_overhead_le_25": true,
+  "all_audits_pass": true,
+  "primary_pass": true,
+  "runs": 25,
+  "updates": 600,
+  "training_targets": 1228800,
+  "max_grad_rel": 1.4943176869958017e-07,
+  "max_grad_abs": 5.21540641784668e-08,
+  "max_loss_abs": 2.384185791015625e-07,
+  "all_exit_zero": true
+}

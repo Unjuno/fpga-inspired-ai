@@ -1,0 +1,20 @@
+{
+  "manifest_matches": true,
+  "train_batches_exact": true,
+  "test_batches_exact": true,
+  "train_targets_per_run": 49152,
+  "test_targets": 6144,
+  "sha256": {
+    "batches_3101.pt": "b8eccd57d4d1b711d2faf8374aa5f443e3e75e8ec4255d73391c00c3d39486bf",
+    "batches_3102.pt": "f82df8814763ec8693ab885dcce00bf5dbbf52eab0e5e814c3066810ea68f769",
+    "batches_3103.pt": "52dd2dc6217bd756278fa53d716b1fd0bf796b448bfe38793c614343ef6c54fc",
+    "batches_3104.pt": "abe2cdb0c88f43073a2ed3d064f96724994ef80a8d27fd96ffafe3d1582ce07b",
+    "batches_3105.pt": "b03fe93640f526627f46943c66d0566cfd3d83bcefd58a387d6b54975d6cdf07",
+    "test.pt": "96b5f6d5dfab544f452f2d46e421a7bdfe896e2bddb54a0bb1bdbd7519384eee",
+    "manifest.json": "c87e778d0288d74ea59d9b67cbb67298eeec7660f0fec0c529a57ba8c97fbeeb",
+    "reproduction/work/stage18/dense_1801.pt": "34ccfaa09da1361ec10a0530c6f09d33d0da59cc3cbf0f30fc0566338347f423",
+    "reproduction/work/stage18/vocab.json": "d59c743c4b73be9a9fdfd355f5df71734553eeaebefa96d52a98a4633ed3a47b",
+    "reproduction/bench.py": "8138787eff8b733dd6c7f81b9902d0cd14189b388c7edd60f70a474030873336",
+    "reproduction/work/stage26/bench.py": "6696a0809fb4193e83d7b130b8621fb202e4a54e894a9a674ba09b8680850a66"
+  }
+}
