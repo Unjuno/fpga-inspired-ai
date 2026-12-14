@@ -41,14 +41,16 @@ def pack_checkpoint(seed):
  return m,z
 
 def main():
+ seeds=SEEDS if len(sys.argv)==1 else (int(sys.argv[1]),);assert all(seed in SEEDS for seed in seeds)
+ suffix="" if len(sys.argv)==1 else f"_{seeds[0]}"
  assert len(os.sched_getaffinity(0))==T.get_num_threads()==1
  b.STEPS=STEPS;lib=b.adam.build();data,manifest=corpus();b.dump(R/'manifest.json',manifest)
  test=b.batches(data['test'],29400,48);val=b.batches(data['val'],29401,24);rows=[];audits=[]
- for seed in SEEDS:
+ for seed in seeds:
   old,m=pack_checkpoint(seed);x,y=test[0]
   with T.no_grad():err=float((old(x)-m(x)).abs().max())
   assert err<1e-4;init_nll=b.evaluate(m,test);scratch=b.make(seed);scratch_nll=b.evaluate(scratch,test);bs=b.batches(data['train'],seed+20000,STEPS)
-  audit=b.audit(seed,m,bs[0],lib);audits.append(dict(pack_max_abs=err,checkpoint_initial_nll=init_nll,scratch_initial_nll=scratch_nll,**audit));b.dump(R/'audit.json',audits)
+  audit=b.audit(seed,m,bs[0],lib);audits.append(dict(pack_max_abs=err,checkpoint_initial_nll=init_nll,scratch_initial_nll=scratch_nll,**audit));b.dump(R/f'audit{suffix}.json',audits)
   models={k:copy.deepcopy(scratch if k=='scratch' else m) for k in MODES};ops={};gg={};results={};rng=random.Random(seed+41)
   for k,z in models.items():
    z.train();gate=int(k[0]) if k not in ('short','scratch') else 0;ops[k]=b.adam.opt(z.parameters(),'stream_batch' if k.endswith('1') else 'fused',lib);gg[k]=b.groups(z);mem=[]
@@ -66,7 +68,7 @@ def main():
    assert all(int(ops[k].state[p]['step'])==e for g,e in zip(gg[k],expected) for p in g);gp={id(p) for g in gg[k] for p in g};assert all(int(ops[k].state[p]['step'])==n for p in z.parameters() if id(p) not in gp)
    for p in z.parameters():p.requires_grad_(True)
    r.update(nll=b.evaluate(z,test),val=b.evaluate(z,val),ff_updates=expected,steps=n,parameters=sum(p.numel() for p in z.parameters()));rows.append(r);print(seed,k,round(r['nll'],6),round(sum(r['ns'])/1e9,3),flush=True)
-  b.dump(R/'results.json',rows)
- b.dump(R/'environment.json',dict(cpu=next(s.split(':',1)[1].strip() for s in open('/proc/cpuinfo') if s.startswith('model name')),python=platform.python_version(),torch=T.__version__,affinity=sorted(os.sched_getaffinity(0)),threads=T.get_num_threads(),clock='uncontrolled',compiler=b.adam.subprocess.check_output(['g++','--version'],text=True).splitlines()[0],flags=b.adam.FLAGS))
- assert len(rows)==30
+  b.dump(R/f'results{suffix}.json',rows)
+ b.dump(R/f'environment{suffix}.json',dict(cpu=next(s.split(':',1)[1].strip() for s in open('/proc/cpuinfo') if s.startswith('model name')),python=platform.python_version(),torch=T.__version__,affinity=sorted(os.sched_getaffinity(0)),threads=T.get_num_threads(),clock='uncontrolled',compiler=b.adam.subprocess.check_output(['g++','--version'],text=True).splitlines()[0],flags=b.adam.FLAGS))
+ assert len(rows)==6*len(seeds)
 if __name__=='__main__':main()
