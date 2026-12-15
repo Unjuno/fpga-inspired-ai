@@ -1,0 +1,12 @@
+{
+  "stage31_bench.py": "1f6d7e5a5c9c940c584d3b8739ad3b80d7f98fd7",
+  "reproduction/bench.py": "6056168313904c977ab24c494823b3e7f2375a0a",
+  "reproduction/work/stage18/dense_1801.pt": "67fab20926f83d3b4a6782f19ad6f435b5d38584",
+  "reproduction/work/stage18/manifest_1801.json": "49147eae128da66385048ac9b0d916bd5014c293",
+  "reproduction/work/stage18/run.py": "779d39314c033f8f30f65230dcf3da60598bf5ab",
+  "reproduction/work/stage18/vocab.json": "d13ad9a6b1fc0072968072953b23e1e3f70e3466",
+  "reproduction/work/stage20/experiment.py": "0e32fddd34069c22ed2b472eb4c3e2696c218781",
+  "reproduction/work/stage22/bench.py": "c626fc1191865bb2b3d9d6d867241657ef4fe18a",
+  "reproduction/work/stage25/bench.py": "b52a5b96caa6cb90850e9e8f3ad77ee0af2fa890",
+  "reproduction/work/stage26/bench.py": "cf0b556c694bdaa13aeda9934b70e3faa3bd1402"
+}
