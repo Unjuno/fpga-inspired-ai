@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -251,6 +251,19 @@ def main():
             if r['layout']=='stripe':
                 ref = striped[r['stage'],r['kind'],'6','16',r['depth']]
                 assert r['errors']==ref['errors'] and r['missing']==ref['local_miss']
+    baseline = lookup(112,'input layout depth')
+    for stage in (112,113,114,115):
+        for r in data[stage]:
+            if r['input'] in ('uniform','text'):
+                assert int(r['tokens'])==(30720 if r['input']=='uniform' else 87840)
+                continue
+            assert r['tokens']==baseline[r['input'],'global','0']['tokens']
+            if stage==113:
+                assert int(r['retries'])<=int(r['extra'])<=int(r['peak'])*int(r['retries'])
+                if r['rank']=='8':
+                    assert r['errors']==baseline[r['input'],r['layout'],'3']['errors']
+            if stage==115:
+                assert int(r['missing'])<=int(r['changed5'])<=int(r['tokens'])
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

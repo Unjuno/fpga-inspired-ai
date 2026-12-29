@@ -161,6 +161,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 109 — bank-local shortlists](experiments/stage109/)
 - [Stage 110 — conflict-aware vocabulary placement](experiments/stage110/)
 - [Stage 111 — placement from coarse scores](experiments/stage111/)
+- [Stage 112 — fixed placement transfer](experiments/stage112/)
+- [Stage 113 — threshold feedback](experiments/stage113/)
+- [Stage 114 — output diversity](experiments/stage114/)
+- [Stage 115 — static vocabulary pruning](experiments/stage115/)
 
 ## Findings and limitations
 
