@@ -66,6 +66,8 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 - [Stage 50 — local repair after channel removal](experiments/stage50/)
 
+- [Stage 51 — width and calibration sweep](experiments/stage51/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
