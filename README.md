@@ -119,6 +119,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 80 — bus inversion and coding](experiments/stage80/)
 - [Stage 81 — KV quantization fidelity](experiments/stage81/)
+- [Stage 82 — byte lane assignment](experiments/stage82/)
+- [Stage 83 — fixed wire budgets](experiments/stage83/)
 
 ## Findings and limitations
 
