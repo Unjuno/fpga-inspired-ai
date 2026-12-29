@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -264,6 +264,21 @@ def main():
                     assert r['errors']==baseline[r['input'],r['layout'],'3']['errors']
             if stage==115:
                 assert int(r['missing'])<=int(r['changed5'])<=int(r['tokens'])
+    heads = lookup(116,'seed input layout depth')
+    for r in data[116]:
+        assert int(r['correct'])<=int(r['targets'])<int(r['tokens'])
+        if r['seed']=='0':
+            layout = 'graph' if r['layout']=='fixed' or r['layout']=='refit' else r['layout']
+            assert r['errors']==baseline[r['input'],layout,r['depth']]['errors']
+    for stage in (117,118):
+        for r in data[stage]:
+            ref = heads[r['seed'],r['input'],'global' if r['depth']=='0' else 'refit',r['depth']]
+            assert r['tokens']==ref['tokens']
+            assert int(r['missing'])<=int(r['errors'])<=int(r['tokens'])
+            if stage==117:
+                assert int(r['conflicts'])<=int(r['missing'])
+                if r['bits']=='6':
+                    assert r['errors']==ref['errors'] and r['missing']==ref['missing']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

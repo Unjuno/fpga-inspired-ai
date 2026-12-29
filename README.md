@@ -165,6 +165,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 113 — threshold feedback](experiments/stage113/)
 - [Stage 114 — output diversity](experiments/stage114/)
 - [Stage 115 — static vocabulary pruning](experiments/stage115/)
+- [Stage 116 — retrained next-token heads](experiments/stage116/)
+- [Stage 117 — precision versus bank capacity](experiments/stage117/)
+- [Stage 118 — shared placement across heads](experiments/stage118/)
 
 ## Findings and limitations
 
