@@ -168,6 +168,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 116 — retrained next-token heads](experiments/stage116/)
 - [Stage 117 — precision versus bank capacity](experiments/stage117/)
 - [Stage 118 — shared placement across heads](experiments/stage118/)
+- [Stage 119 — FP32 tie traces](experiments/stage119/)
+- [Stage 120 — routed streaming bank selectors](experiments/stage120/)
+- [Stage 121 — integer score keys](experiments/stage121/)
+- [Stage 122 — model-driven RTL replay](experiments/stage122/)
+- [Stage 123 — score shift and saturation](experiments/stage123/)
 
 ## Findings and limitations
 

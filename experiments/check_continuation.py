@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -279,6 +279,25 @@ def main():
                 assert int(r['conflicts'])<=int(r['missing'])
                 if r['bits']=='6':
                     assert r['errors']==ref['errors'] and r['missing']==ref['missing']
+    for r in data[119]:
+        assert r['dense']==r['gathered']
+        if r['dense5']!=r['gathered5']:
+            assert sum(x['input']==r['input'] and x['dense']==r['dense'] for x in data[119])==2
+    routes = lookup(120,'bits depth pipeline seed')
+    for (bits,d,pipe,seed),r in routes.items():
+        assert float(r['MHz'])>0 and r['cells']==routes[bits,d,pipe,'1']['cells']
+    keys = lookup(121,'seed input bits depth')
+    for r in data[121]:
+        assert int(r['missing'])<=int(r['errors'])<=int(r['tokens'])
+    for r in data[122]:
+        assert r['streams']=='2048' and r['errors']=='0'
+    for r in data[123]:
+        ref = keys[r['seed'],r['input'],'12','2']
+        assert r['tokens']==ref['tokens']
+        if r['shift']=='22':
+            assert r['errors']==ref['errors'] and r['tied']==ref['tied']
+        if r['shift'] in ('0','22'):
+            assert r['clipped']=='0'
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
