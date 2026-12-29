@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -209,6 +209,17 @@ def main():
     routes = lookup(96,'bits mode pipeline seed')
     for (bits,mode,pipe,seed),r in routes.items():
         assert float(r['MHz'])>0 and r['cells']==routes[bits,mode,pipe,'1']['cells']
+    controls = lookup(97,'bits mode steps domain')
+    for r in data[98]:
+        if r['size']=='128':
+            ref = controls[r['bits'],'nearest','-1',r['domain']]
+            assert abs(float(r['kl'])-float(ref['kl']))<1e-8
+    for stage in (98,99,100):
+        for r in data[stage]:
+            assert 0<=int(r['flips'])<=int(r['tokens']) and float(r['kl'])>=0
+    for r in data[101]:
+        assert 0<=int(r['zeros'])<=int(r['valid'])
+        assert 0<=float(r['lost_mass'])<=float(r['tv'])+1e-6<=1.000001
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

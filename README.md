@@ -146,6 +146,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 98 — block order and exponential updates](experiments/stage98/)
 - [Stage 99 — shift-only reference updates](experiments/stage99/)
+- [Stage 100 — integer streaming state](experiments/stage100/)
+- [Stage 101 — effective attention after rescaling](experiments/stage101/)
 
 ## Findings and limitations
 
