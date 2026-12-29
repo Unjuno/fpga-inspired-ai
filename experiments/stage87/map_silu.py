@@ -60,7 +60,7 @@ wire [10:0] interp = points_out + delta;"""]
     return '\n'.join(lines+['always @(posedge clk) result <= base - corr;','endmodule'])
 
 
-def run(configs,folder,builder):
+def run(configs,folder,builder,latency=2):
     with tempfile.TemporaryDirectory() as tmp,(folder/'raw.csv').open('w') as f:
         path = Path(tmp)
         out = csv.writer(f,lineterminator='\n')
@@ -70,7 +70,7 @@ def run(configs,folder,builder):
             script = 'read_verilog design.v; synth_ice40 -nobram -top top -json net.json'
             subprocess.run(['yowasp-yosys','-q','-p',script],cwd=path,check=True)
             net = json.loads((path/'net.json').read_text())['modules']['top']
-            check_cells(net,CODES%4096,ref%131072)
+            check_cells(net,CODES%4096,ref%131072,latency)
             types = [c['type'] for c in net['cells'].values()]
             counts = [types.count('SB_LUT4'),types.count('SB_CARRY'),
                       sum(c.startswith('SB_DFF') for c in types)]

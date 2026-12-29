@@ -131,6 +131,7 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 88 — binary interval optimization](experiments/stage88/)
 - [Stage 89 — decoder placement and timing misses](experiments/stage89/)
 - [Stage 90 — precision and error controls](experiments/stage90/)
+- [Stage 91 — SiLU pipeline timing recovery](experiments/stage91/)
 
 ## Findings and limitations
 

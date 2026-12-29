@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -172,6 +172,24 @@ def main():
         assert int(kb)+int(r['vb'])==12
         assert r['tokens']==paired[stage,kind,seed,'6']['tokens']
         assert 0<=int(r['flips'])<=int(r['tokens']) and float(r['kl'])>=0
+    silu = lookup(86,'domain mode intervals')
+    for (domain,mode,n),r in silu.items():
+        if mode=='fold':
+            assert all(r[k]==silu[domain,'full','0'][k] for k in ('kl','flips','delta_nll'))
+    for stage in (87,89,91):
+        runs = lookup(stage,'mode intervals seed')
+        for (mode,n,seed),r in runs.items():
+            assert float(r['MHz'])>0 and int(r['cells'])>0
+            for other in ('1','2','3'):
+                assert runs[mode,n,other]['cells']==r['cells']
+    assert set(lookup(89,'mode intervals seed'))==set(lookup(91,'mode intervals seed'))
+    tree = lookup(88,'domain mode intervals')
+    for key,r in lookup(90,'domain mode intervals teacher').items():
+        domain,mode,n,teacher = key
+        if mode in ('equal','uniform','train'):
+            assert tree[domain,mode,n]['tokens']==r['tokens']
+        if mode=='full' and teacher=='fixed':
+            assert all(float(r[k])==0 for k in ('kl','flips','peak_logit'))
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

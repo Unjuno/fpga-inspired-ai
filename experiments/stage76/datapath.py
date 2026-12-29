@@ -53,8 +53,7 @@ def verify(net,width,policy):
     check_cells(net,data,result)
 
 
-def check_cells(net,data,result):
-    latency = 2
+def check_cells(net,data,result,latency=2):
     bits = ((data[:,None]>>np.arange(len(net['ports']['data']['bits'])))&1).T
     vals = dict(zip(net['ports']['data']['bits'],np.pad(bits.astype(int),((0,0),(0,latency)))))
     vals.update({'0':np.zeros(len(data)+latency,dtype=int),'1':np.ones(len(data)+latency,dtype=int)})
