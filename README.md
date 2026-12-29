@@ -92,6 +92,7 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 61 — shared exponents and payload](experiments/stage61/)
 - [Stage 62 — offline lane assignment](experiments/stage62/)
 - [Stage 63 — folding binary shifts into weights](experiments/stage63/)
+- [Stage 64 — equal-payload FP16 control](experiments/stage64/)
 
 ## Findings and limitations
 
