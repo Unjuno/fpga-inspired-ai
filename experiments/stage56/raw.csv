@@ -1,0 +1,25 @@
+matrix,row,order,weights,luts,levels
+blocks.0.ff.pack.weight,0,original,"[-1, 3, 4, -3, 3, 2, 1, 1, 3, -2, -1, -6, 4, 0, -6, 3]",476,14
+blocks.0.ff.pack.weight,0,magnitude,"[-1, 3, 4, -3, 3, 2, 1, 1, 3, -2, -1, -6, 4, 0, -6, 3]",470,14
+blocks.0.ff.pack.weight,1,original,"[0, 0, 1, 3, 3, 3, -1, 1, -1, 0, 4, -2, -1, -2, -2, 1]",336,13
+blocks.0.ff.pack.weight,1,magnitude,"[0, 0, 1, 3, 3, 3, -1, 1, -1, 0, 4, -2, -1, -2, -2, 1]",329,13
+blocks.0.ff.down.weight,0,original,"[0, 7, -3, -5, 0, 1, 0, 1, -1, 3, 3, 1, 0, -1, 0, 2]",346,13
+blocks.0.ff.down.weight,0,magnitude,"[0, 7, -3, -5, 0, 1, 0, 1, -1, 3, 3, 1, 0, -1, 0, 2]",352,14
+blocks.0.ff.down.weight,1,original,"[0, 2, -2, -2, 1, 1, 0, 0, 0, 0, 2, -1, 0, 0, 0, 1]",146,10
+blocks.0.ff.down.weight,1,magnitude,"[0, 2, -2, -2, 1, 1, 0, 0, 0, 0, 2, -1, 0, 0, 0, 1]",146,10
+blocks.1.ff.pack.weight,0,original,"[4, 2, -2, -1, -1, 0, 0, 1, -3, 0, -3, 0, 2, -1, 0, 2]",252,12
+blocks.1.ff.pack.weight,0,magnitude,"[4, 2, -2, -1, -1, 0, 0, 1, -3, 0, -3, 0, 2, -1, 0, 2]",250,12
+blocks.1.ff.pack.weight,1,original,"[1, 2, 0, -2, 6, 2, -1, 7, 5, 2, 6, -4, -2, -2, -4, -4]",424,14
+blocks.1.ff.pack.weight,1,magnitude,"[1, 2, 0, -2, 6, 2, -1, 7, 5, 2, 6, -4, -2, -2, -4, -4]",422,14
+blocks.1.ff.down.weight,0,original,"[-1, -2, -4, -1, 3, -1, 0, 0, 2, -3, 7, 4, -2, -1, -2, -5]",424,14
+blocks.1.ff.down.weight,0,magnitude,"[-1, -2, -4, -1, 3, -1, 0, 0, 2, -3, 7, 4, -2, -1, -2, -5]",429,14
+blocks.1.ff.down.weight,1,original,"[-1, -1, -2, 2, -5, -1, -1, 0, 5, -3, -1, 3, 0, -1, -3, 4]",433,13
+blocks.1.ff.down.weight,1,magnitude,"[-1, -1, -2, 2, -5, -1, -1, 0, 5, -3, -1, 3, 0, -1, -3, 4]",416,13
+blocks.2.ff.pack.weight,0,original,"[2, 3, 2, 3, 1, 1, 1, 5, 5, -2, 0, -4, -3, 0, -3, 1]",431,14
+blocks.2.ff.pack.weight,0,magnitude,"[2, 3, 2, 3, 1, 1, 1, 5, 5, -2, 0, -4, -3, 0, -3, 1]",456,14
+blocks.2.ff.pack.weight,1,original,"[4, 1, 1, 2, 2, 4, -5, 3, -1, 3, 2, -6, -4, 1, 1, -2]",443,14
+blocks.2.ff.pack.weight,1,magnitude,"[4, 1, 1, 2, 2, 4, -5, 3, -1, 3, 2, -6, -4, 1, 1, -2]",429,14
+blocks.2.ff.down.weight,0,original,"[-2, -1, 2, -3, 0, 2, -7, -6, 2, 0, 1, -1, -5, 1, -2, -7]",440,14
+blocks.2.ff.down.weight,0,magnitude,"[-2, -1, 2, -3, 0, 2, -7, -6, 2, 0, 1, -1, -5, 1, -2, -7]",450,14
+blocks.2.ff.down.weight,1,original,"[-2, 0, 2, -2, 2, 0, -3, -5, 2, 0, 1, 1, -7, 2, 0, -7]",358,13
+blocks.2.ff.down.weight,1,magnitude,"[-2, 0, 2, -2, 2, 0, -3, -5, 2, 0, 1, 1, -7, 2, 0, -7]",358,13
