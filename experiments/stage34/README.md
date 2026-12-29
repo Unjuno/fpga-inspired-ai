@@ -25,3 +25,7 @@ Freeze fine-grained RSS prediction as a supporting component. Return to FPGA/EDA
 
 ## Archive status
 The original ZIP is available in the user's Library as stage34_verified.zip. This report is a transcription of the previous research audit, not a fresh rerun. Full source, inputs and raw measurements still require transfer. Stage 33 original (distinct from 33R) and Stage 17 original remain unresolved; do not treat missing artifacts as reproduced.
+
+## Restoration update (2026-12-29)
+
+The exact original ZIP and all 1,246 original entries are now mirrored in this directory. The archive SHA-256 and all 1,245 payload checksums match. See [restoration audit](../../RESTORATION_STATUS_20261229.md) for the status of earlier stages. The previous paragraph records the earlier transfer status.

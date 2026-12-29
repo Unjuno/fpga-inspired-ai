@@ -11,3 +11,7 @@ The full measurement and reproduction packages were generated and verified local
 - measurements.tar.gz 5017a95810aa409b984187857697d85977da15feef1039d093adfb3a140c48d4 (114552 bytes, Git blob 763c32cb4afd412f2e51c27f534f8d35474004ce)
 - full_reproduction.tar.gz db123b7f1c50b158461a9092243104343a74d19f3fb8b92ef3d04536af471505 (1871738 bytes).
 GitHub includes preregistration, frozen decisions and verified exact summary/check records. For exact reproduction use the full package. Next: residual model and uncertainty-aware fallback for shape/route-specific underprediction; extend beyond fixed small models.
+
+## Restoration update (2026-12-29)
+
+Both original archives are now mirrored with the exact SHA-256 hashes above. All original payloads are available, including archived README.md and driver.py under original_archive_files/ where they differ from prior published versions. Verify each archive in its own clean extraction directory. See [restoration audit](../../RESTORATION_STATUS_20261229.md).
