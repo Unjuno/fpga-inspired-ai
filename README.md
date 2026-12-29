@@ -124,6 +124,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 84 — asymmetric KV precision](experiments/stage84/)
 - [Stage 85 — transfer across repository text](experiments/stage85/)
 
+### SiLU approximation and synthesis
+
+- [Stage 86 — folded SiLU correction tables](experiments/stage86/)
+- [Stage 87 — logic-only mapping](experiments/stage87/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.

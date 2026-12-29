@@ -58,16 +58,21 @@ def check_cells(net,data,result):
     bits = ((data[:,None]>>np.arange(len(net['ports']['data']['bits'])))&1).T
     vals = dict(zip(net['ports']['data']['bits'],np.pad(bits.astype(int),((0,0),(0,latency)))))
     vals.update({'0':np.zeros(len(data)+latency,dtype=int),'1':np.ones(len(data)+latency,dtype=int)})
-    pins = {'SB_DFF':'Q','SB_CARRY':'CO','SB_LUT4':'O'}
+    pins = {'SB_DFFSR':'Q','SB_DFFSS':'Q','SB_DFF':'Q','SB_CARRY':'CO','SB_LUT4':'O'}
     drivers = {c['connections'][pins[c['type']]][0]:c for c in net['cells'].values() if c['type']!='$scopeinfo'}
     def bit(w):
         if w not in vals:
             c = drivers[w]
             def get(pin):
                 return bit(c['connections'][pin][0])
-            if c['type']=='SB_DFF':
+            if c['type'] in ('SB_DFF','SB_DFFSR','SB_DFFSS'):
                 assert c['connections']['C']==net['ports']['clk']['bits']
-                vals[w] = np.roll(get('D'),1)
+                d = get('D')
+                if c['type']=='SB_DFFSR':
+                    d = np.where(get('R'),0,d)
+                if c['type']=='SB_DFFSS':
+                    d = np.where(get('S'),1,d)
+                vals[w] = np.roll(d,1)
                 vals[w][0] = 0
             elif c['type']=='SB_CARRY':
                 vals[w] = ((get('I0')+get('I1')+get('CI'))>=2).astype(int)
