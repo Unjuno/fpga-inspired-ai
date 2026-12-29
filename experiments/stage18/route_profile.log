@@ -1,0 +1,29 @@
+/opt/pyvenv/lib/python3.13/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+{'model': 'dense', 'route': 'native', 'op': 'aten::clone', 'count': 1, 'self_cpu_time_us': 45.60800000000006, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 32}
+{'model': 'dense', 'route': 'native', 'op': 'aten::copy_', 'count': 21, 'self_cpu_time_us': 43.87500000000091, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 0}
+{'model': 'dense', 'route': 'native', 'op': 'aten::matmul', 'count': 13, 'self_cpu_time_us': 26.80099999999902, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 69632}
+{'model': 'dense', 'route': 'native', 'op': 'aten::scaled_dot_product_attention', 'count': 3, 'self_cpu_time_us': 12.567000000000235, 'self_cpu_memory_bytes': -64, 'cpu_memory_bytes': 4672}
+{'model': 'dense', 'route': 'native', 'op': 'aten::_scaled_dot_product_flash_attention_for_cpu', 'count': 3, 'self_cpu_time_us': 592.5359999999996, 'self_cpu_memory_bytes': -6456, 'cpu_memory_bytes': 4800}
+{'model': 'dense', 'route': 'group', 'op': 'aten::clone', 'count': 1, 'self_cpu_time_us': 2.6640000000000015, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 32}
+{'model': 'dense', 'route': 'group', 'op': 'aten::copy_', 'count': 24, 'self_cpu_time_us': 28.77599999999981, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 0}
+{'model': 'dense', 'route': 'group', 'op': 'aten::matmul', 'count': 19, 'self_cpu_time_us': 106.36299999999926, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 271040}
+{'model': 'dense', 'route': 'group', 'op': 'aten::bmm', 'count': 6, 'self_cpu_time_us': 285.2740000000001, 'self_cpu_memory_bytes': 201408, 'cpu_memory_bytes': 201408}
+{'model': 'dense', 'route': 'group', 'op': 'aten::softmax', 'count': 3, 'self_cpu_time_us': 14.22199999999998, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 196800}
+{'model': 'dense', 'route': 'group', 'op': 'aten::_softmax', 'count': 3, 'self_cpu_time_us': 37.25500000000011, 'self_cpu_memory_bytes': 196800, 'cpu_memory_bytes': 196800}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::clone', 'count': 7, 'self_cpu_time_us': 9.875000000000114, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 7084832}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::copy_', 'count': 33, 'self_cpu_time_us': 280.416, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 0}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::matmul', 'count': 19, 'self_cpu_time_us': 64.88000000000136, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 267584}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::scaled_dot_product_attention', 'count': 3, 'self_cpu_time_us': 47.90100000000041, 'self_cpu_memory_bytes': -196800, 'cpu_memory_bytes': 2304}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::_scaled_dot_product_attention_math', 'count': 3, 'self_cpu_time_us': 111.43699999999905, 'self_cpu_memory_bytes': -12009408, 'cpu_memory_bytes': 199104}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::repeat_interleave', 'count': 6, 'self_cpu_time_us': 12.677000000000078, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 7084800}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::bmm', 'count': 6, 'self_cpu_time_us': 231.99600000000032, 'self_cpu_memory_bytes': 199104, 'cpu_memory_bytes': 199104}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::_safe_softmax', 'count': 3, 'self_cpu_time_us': 32.097999999999274, 'self_cpu_memory_bytes': -49260, 'cpu_memory_bytes': 196800}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::softmax', 'count': 3, 'self_cpu_time_us': 3.0249999999998636, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 196800}
+{'model': 'pca12', 'route': 'native', 'op': 'aten::_softmax', 'count': 3, 'self_cpu_time_us': 36.21400000000017, 'self_cpu_memory_bytes': 196800, 'cpu_memory_bytes': 196800}
+{'model': 'pca12', 'route': 'group', 'op': 'aten::clone', 'count': 1, 'self_cpu_time_us': 3.123999999999967, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 32}
+{'model': 'pca12', 'route': 'group', 'op': 'aten::copy_', 'count': 24, 'self_cpu_time_us': 30.785999999999888, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 0}
+{'model': 'pca12', 'route': 'group', 'op': 'aten::matmul', 'count': 19, 'self_cpu_time_us': 42.23899999999952, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 267584}
+{'model': 'pca12', 'route': 'group', 'op': 'aten::bmm', 'count': 6, 'self_cpu_time_us': 240.55899999999968, 'self_cpu_memory_bytes': 199104, 'cpu_memory_bytes': 199104}
+{'model': 'pca12', 'route': 'group', 'op': 'aten::softmax', 'count': 3, 'self_cpu_time_us': 3.6850000000000023, 'self_cpu_memory_bytes': 0, 'cpu_memory_bytes': 196800}
+{'model': 'pca12', 'route': 'group', 'op': 'aten::_softmax', 'count': 3, 'self_cpu_time_us': 36.43400000000008, 'self_cpu_memory_bytes': 196800, 'cpu_memory_bytes': 196800}
