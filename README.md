@@ -122,6 +122,7 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 82 — byte lane assignment](experiments/stage82/)
 - [Stage 83 — fixed wire budgets](experiments/stage83/)
 - [Stage 84 — asymmetric KV precision](experiments/stage84/)
+- [Stage 85 — transfer across repository text](experiments/stage85/)
 
 ## Findings and limitations
 

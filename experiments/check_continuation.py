@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -149,6 +149,29 @@ def main():
             if stage==79:
                 direct = lookup(78,'width policy seed')[width,'shared',seed]
                 assert int(row['dffs'])==int(direct['dffs'])+5
+    parallel = lookup(80,'domain layer kind mode width')
+    serial = lookup(82,'domain layer kind mode lanes order')
+    for (d,i,k,m,w),r in parallel.items():
+        assert int(r['inverted'])<=int(r['plain'])
+        if w=='8' and m!='sign':
+            ref = serial[d,i,k,m,'48','native']
+            assert all(ref[c]==r[c] for c in ('plain','inverted','flags'))
+    for r in data[83]:
+        lanes = r['lanes']
+        if lanes in ('4','8','16'):
+            ref = serial[r['domain'],r['layer'],r['kind'],r['mode'],lanes,'native']
+            assert r['changes']==ref['inverted' if r['invert']=='1' else 'plain']
+    quality = lookup(81,'bits kind domain')
+    for r in data[84]:
+        assert int(r['bytes_per_token'])==18*(int(r['kb'])+int(r['vb']))
+        if r['kb']==r['vb'] and r['kb'] in ('4','6','8'):
+            ref = quality[r['kb'],'KV',r['domain']]
+            assert all(abs(float(ref[c])-float(r[c]))<1e-9 for c in ('kl','flips','delta_nll'))
+    paired = lookup(85,'stage kind seed kb')
+    for (stage,kind,seed,kb),r in paired.items():
+        assert int(kb)+int(r['vb'])==12
+        assert r['tokens']==paired[stage,kind,seed,'6']['tokens']
+        assert 0<=int(r['flips'])<=int(r['tokens']) and float(r['kl'])>=0
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
