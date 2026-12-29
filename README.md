@@ -149,6 +149,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 100 — integer streaming state](experiments/stage100/)
 - [Stage 101 — effective attention after rescaling](experiments/stage101/)
 
+### RMS normalization
+
+- [Stage 102 — reciprocal square root arithmetic](experiments/stage102/)
+- [Stage 103 — sensitivity by normalization site](experiments/stage103/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
