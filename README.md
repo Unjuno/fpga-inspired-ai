@@ -58,6 +58,8 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 - [Stage 46 — FFN operand isolation](experiments/stage46/)
 
+- [Stage 47 — fixed-cardinality gating](experiments/stage47/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
