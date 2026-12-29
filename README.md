@@ -73,6 +73,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 54 — quantization and repair order](experiments/stage54/)
 
+### Adder trees and bit widths
+
+- [Stage 55 — exact interval sizing](experiments/stage55/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
