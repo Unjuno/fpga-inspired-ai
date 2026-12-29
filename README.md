@@ -233,6 +233,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 175 — exact duplicate elimination](experiments/stage175/)
 - [Stage 176 — on-chip assignments and winner selection](experiments/stage176/)
 - [Stage 177 — reserved identity groups](experiments/stage177/)
+- [Stage 178 — shared prefix sums](experiments/stage178/)
+- [Stage 179 — exact suffix screening](experiments/stage179/)
+- [Stage 180 — prefix stream RTL](experiments/stage180/)
+- [Stage 181 — screening stress tests](experiments/stage181/)
+- [Stage 182 — partial ROM spill](experiments/stage182/)
 
 ## Findings and limitations
 
