@@ -110,6 +110,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 73 — grouping correlated replay events](experiments/stage73/)
 - [Stage 74 — replay queue backpressure](experiments/stage74/)
 - [Stage 75 — staggered token scheduling](experiments/stage75/)
+- [Stage 76 — overflow detection on iCE40](experiments/stage76/)
+- [Stage 77 — accumulator feedback](experiments/stage77/)
 
 ## Findings and limitations
 
