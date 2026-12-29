@@ -37,7 +37,7 @@ def depth(net):
     return max(map(levels,net['ports']['y']['bits']))
 
 
-def main():
+def main(inspect=None):
     jobs = []
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
@@ -57,6 +57,11 @@ def main():
                                    'synth -top top -noabc',f'abc -lut {k}','clean',f'write_json {i}.json']
         (path/'map.ys').write_text('\n'.join(script)+'\n')
         subprocess.run(['yowasp-yosys','-q','-s','map.ys'],cwd=path,check=True)
+        if inspect is not None:
+            for i,job in enumerate(jobs):
+                net = json.loads((path/f'{i}.json').read_text())['modules']['top']
+                inspect(job, net)
+            return
         with (ROOT/'raw.csv').open('w') as f:
             writer = csv.writer(f,lineterminator='\n')
             writer.writerow('matrix column k mode luts levels'.split())

@@ -54,6 +54,8 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 - [Stage 44 — shared factors and LUT depth](experiments/stage44/)
 
+- [Stage 45 — pipeline placement and delay lines](experiments/stage45/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
