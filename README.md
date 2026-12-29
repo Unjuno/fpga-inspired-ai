@@ -52,6 +52,8 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 - [Stage 43 — synthesized constant multiplier banks](experiments/stage43/)
 
+- [Stage 44 — shared factors and LUT depth](experiments/stage44/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
