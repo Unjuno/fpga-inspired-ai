@@ -214,6 +214,17 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 156 — CPU lookup cost](experiments/stage156/)
 - [Stage 157 — shuffled assignments and transfer](experiments/stage157/)
 - [Stage 158 — fused CPU lookup](experiments/stage158/)
+- [Stage 159 — packed low-bit shared centers](experiments/stage159/)
+- [Stage 160 — replicated table ports](experiments/stage160/)
+- [Stage 161 — integer table products](experiments/stage161/)
+- [Stage 162 — multicast scheduling](experiments/stage162/)
+- [Stage 163 — overlapping output waves](experiments/stage163/)
+- [Stage 164 — integer scale alignment](experiments/stage164/)
+- [Stage 165 — serial lookup and accumulation](experiments/stage165/)
+- [Stage 166 — prescale on fill](experiments/stage166/)
+- [Stage 167 — narrow prescaled products](experiments/stage167/)
+- [Stage 168 — rounded table engine](experiments/stage168/)
+- [Stage 169 — coefficient-aware range bounds](experiments/stage169/)
 
 ## Findings and limitations
 

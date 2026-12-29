@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -399,6 +399,38 @@ def main():
         for r in data[stage]:
             samples = json.loads(r['samples_ns'])
             assert len(samples)==31 and min(samples)>0 and sorted(samples)[15]==int(r['median_ns'])
+    tuned = lookup(154,'seed k epoch input')
+    for r in data[159]:
+        ref = tuned[r['seed'],r['k'],'4',r['input']]
+        assert r['tokens']==ref['tokens']
+        if r['format']=='fp32':
+            assert all(r[k]==ref[k] for k in ('correct','flips','nll','kl'))
+    assert (root/'stage159/head116.bin').stat().st_size==25824
+    with (root/'stage160/overflow.csv').open() as f:
+        over = list(csv.DictReader(f))
+    assert len(over)==1 and int(over[0]['cells'])>int(over[0]['available'])
+    for stage in (160,165,166,168):
+        for r in data[stage]:
+            expected = (int(r['ports']) if r['mode']=='ram' else 0) if stage==160 else (4 if stage==166 else 2)
+            assert int(r['ram'])==expected and float(r['MHz'])>0
+    for r in data[161]:
+        assert int(r['peak'])<=15748
+    waves = lookup(162,'width order ports')
+    for r in data[163]:
+        ref = waves[r['width'],r['order'],r['ports']]
+        assert int(ref['independent'])<=int(r['cycles'])<=int(ref['lockstep'])
+        if r['depth']=='1':
+            assert r['cycles']==ref['lockstep']
+        if r['depth']==ref['waves']:
+            assert r['cycles']==ref['independent']
+    narrowed = lookup(167,'bits width input')
+    for r in data[164]:
+        assert int(r['max_sum'])<=24*15748*((1<<int(r['bits']))-1)
+    for r in data[169]:
+        assert int(r['observed'])<=int(r['bound'])<32768
+        if r['mode']=='baseline':
+            ref = narrowed[r['bits'],'16',r['input']]
+            assert r['changed']==ref['changed_float'] and r['observed']==ref['peak']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

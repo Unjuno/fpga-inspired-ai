@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT.parent/'stage153'))
 from codebook import T,features,fit,cluster,restore,report
 
 
-def tune(h,w,c,ids):
+def tune(h,w,c,ids,*,return_centers=False):
     centers = T.nn.Parameter(c.clone())
     opt = T.optim.Adam([centers],lr=0.002)
     rng = T.Generator().manual_seed(154)
@@ -21,7 +21,7 @@ def tune(h,w,c,ids):
             loss.backward()
             opt.step()
         if epoch in (1,4):
-            yield epoch,restore(centers.detach(),ids)
+            yield epoch,centers.detach().clone() if return_centers else restore(centers.detach(),ids)
 
 
 def main():
