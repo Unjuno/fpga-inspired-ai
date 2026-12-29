@@ -238,6 +238,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 180 — prefix stream RTL](experiments/stage180/)
 - [Stage 181 — screening stress tests](experiments/stage181/)
 - [Stage 182 — partial ROM spill](experiments/stage182/)
+- [Stage 183 — product generator folding](experiments/stage183/)
+- [Stage 184 — integrated integer head](experiments/stage184/)
 
 ## Findings and limitations
 
