@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -100,6 +100,20 @@ def main():
         for r in ranges:
             assert int(r['total'])==40192*3*192//int(r['group'])
             assert 0<=int(r['below'])+int(r['above'])<=int(r['total'])
+    for r in data[68]:
+        if r['guard']=='8':
+            assert float(r['exact'])==1 and float(r['rmse'])==0
+    for r in data[70]:
+        if int(r['bits'])>=17:
+            ref = next(a for a in data[67] if a['domain']==r['domain'] and
+                       a['guard']=='0' and a['mode']=='even')
+            for k in ('kl','flips','delta_nll'):
+                assert abs(float(ref[k])-float(r[k]))<1e-9
+    for r in data[71]:
+        ref = next(a for a in data[69] if a['mode']=='sat' and
+                   all(a[k]==r[k] for k in ('domain','layer','bits')))
+        assert ref['overflow']==r['final'] and ref['values']==r['values']
+        assert int(r['final'])<=int(r['prefix'])<=int(r['possible'])<=int(r['values'])
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

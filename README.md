@@ -102,6 +102,7 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 68 — local rounding errors](experiments/stage68/)
 - [Stage 69 — final sum overflow](experiments/stage69/)
 - [Stage 70 — saturation versus wrap in the network](experiments/stage70/)
+- [Stage 71 — overflow before cancellation](experiments/stage71/)
 
 ## Findings and limitations
 
