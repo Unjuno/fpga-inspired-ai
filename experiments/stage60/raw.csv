@@ -1,0 +1,49 @@
+matrix,cuts,latency,seed,cells,MHz
+blocks.0.ff.pack.weight,(),1,1,546,76.14986419677734
+blocks.0.ff.pack.weight,(),1,2,546,80.07687377929688
+blocks.0.ff.pack.weight,(),1,3,546,81.30742645263672
+blocks.0.ff.pack.weight,"(0,)",2,1,633,97.11566162109375
+blocks.0.ff.pack.weight,"(0,)",2,2,633,98.31875610351562
+blocks.0.ff.pack.weight,"(0,)",2,3,633,94.6611099243164
+blocks.0.ff.pack.weight,"(1,)",2,1,500,107.411376953125
+blocks.0.ff.pack.weight,"(1,)",2,2,500,120.35142517089844
+blocks.0.ff.pack.weight,"(1,)",2,3,500,113.46874237060547
+blocks.0.ff.pack.weight,"(2,)",2,1,501,131.42330932617188
+blocks.0.ff.pack.weight,"(2,)",2,2,501,125.31328582763672
+blocks.0.ff.pack.weight,"(2,)",2,3,501,122.62416076660156
+blocks.0.ff.pack.weight,"(3,)",2,1,510,94.78672790527344
+blocks.0.ff.pack.weight,"(3,)",2,2,510,90.53050994873047
+blocks.0.ff.pack.weight,"(3,)",2,3,510,86.79048919677734
+blocks.0.ff.pack.weight,"(0, 2)",3,1,596,151.65301513671875
+blocks.0.ff.pack.weight,"(0, 2)",3,2,596,145.18002319335938
+blocks.0.ff.pack.weight,"(0, 2)",3,3,596,160.69419860839844
+blocks.0.ff.pack.weight,"(1, 3)",3,1,475,150.53439331054688
+blocks.0.ff.pack.weight,"(1, 3)",3,2,475,158.02781677246094
+blocks.0.ff.pack.weight,"(1, 3)",3,3,475,155.78750610351562
+blocks.0.ff.pack.weight,"(0, 1, 2, 3)",5,1,542,230.043701171875
+blocks.0.ff.pack.weight,"(0, 1, 2, 3)",5,2,542,233.80874633789062
+blocks.0.ff.pack.weight,"(0, 1, 2, 3)",5,3,542,218.4359893798828
+blocks.0.ff.down.weight,(),1,1,370,78.83948516845703
+blocks.0.ff.down.weight,(),1,2,370,73.98091125488281
+blocks.0.ff.down.weight,(),1,3,370,71.39287567138672
+blocks.0.ff.down.weight,"(0,)",2,1,443,111.08642578125
+blocks.0.ff.down.weight,"(0,)",2,2,443,106.450927734375
+blocks.0.ff.down.weight,"(0,)",2,3,443,96.20008850097656
+blocks.0.ff.down.weight,"(1,)",2,1,400,119.54573059082031
+blocks.0.ff.down.weight,"(1,)",2,2,400,119.4457778930664
+blocks.0.ff.down.weight,"(1,)",2,3,400,115.20736694335938
+blocks.0.ff.down.weight,"(2,)",2,1,348,125.20345306396484
+blocks.0.ff.down.weight,"(2,)",2,2,348,128.70013427734375
+blocks.0.ff.down.weight,"(2,)",2,3,348,122.83503723144531
+blocks.0.ff.down.weight,"(3,)",2,1,349,95.428955078125
+blocks.0.ff.down.weight,"(3,)",2,2,349,95.5566177368164
+blocks.0.ff.down.weight,"(3,)",2,3,349,94.48223876953125
+blocks.0.ff.down.weight,"(0, 2)",3,1,420,166.30633544921875
+blocks.0.ff.down.weight,"(0, 2)",3,2,420,169.06170654296875
+blocks.0.ff.down.weight,"(0, 2)",3,3,420,164.0150909423828
+blocks.0.ff.down.weight,"(1, 3)",3,1,385,150.85231018066406
+blocks.0.ff.down.weight,"(1, 3)",3,2,385,158.02781677246094
+blocks.0.ff.down.weight,"(1, 3)",3,3,385,155.11090087890625
+blocks.0.ff.down.weight,"(0, 1, 2, 3)",5,1,434,222.86605834960938
+blocks.0.ff.down.weight,"(0, 1, 2, 3)",5,2,434,222.86605834960938
+blocks.0.ff.down.weight,"(0, 1, 2, 3)",5,3,434,222.86605834960938
