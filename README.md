@@ -108,6 +108,7 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 72 — speculative narrow accumulation](experiments/stage72/)
 - [Stage 73 — grouping correlated replay events](experiments/stage73/)
+- [Stage 74 — replay queue backpressure](experiments/stage74/)
 
 ## Findings and limitations
 
