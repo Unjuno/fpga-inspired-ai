@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -67,6 +67,15 @@ def main():
             match = next(a for a in data[52] if a['domain']==r['split']
                          and a['width']==r['width'] and a['repair']=='1')
             assert abs(float(r['nll'])-float(r['ref'])-float(match['delta_nll']))<1e-6
+    for r in data[54]:
+        if r['policy']=='standard' and int(r['bits'])>=4:
+            ref = next(a for a in data[53] if a['domain']==r['domain'] and
+                       a['width']==r['width'] and a['bits']==r['bits'] and a['limit']=='0')
+            assert ref['adds']==r['adds'] and abs(float(ref['kl'])-float(r['kl']))<1e-7
+    assert all(int(r['local'])<=int(r['level'])<=int(r['fixed']) for r in data[55])
+    for a,b in zip(data[56],data[57]):
+        assert all(a[k]==b[k] for k in ('matrix','row','order'))
+        assert a['luts']==b['fixed_luts'] and a['levels']==b['fixed_levels']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

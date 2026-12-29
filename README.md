@@ -79,6 +79,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 56 — synthesized dot product ordering](experiments/stage56/)
 
+- [Stage 57 — explicitly narrowed dot products](experiments/stage57/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
