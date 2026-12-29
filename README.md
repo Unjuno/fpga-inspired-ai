@@ -96,6 +96,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 65 — trading scale range for resolution](experiments/stage65/)
 - [Stage 66 — calibrated exponent windows](experiments/stage66/)
 
+### Integer accumulation in Transformer FFNs
+
+- [Stage 67 — integer alignment](experiments/stage67/)
+- [Stage 68 — local rounding errors](experiments/stage68/)
+- [Stage 69 — final sum overflow](experiments/stage69/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
