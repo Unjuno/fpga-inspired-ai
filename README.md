@@ -142,6 +142,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 96 — exponential weight hardware](experiments/stage96/)
 - [Stage 97 — combined Softmax arithmetic](experiments/stage97/)
 
+### Streaming Softmax
+
+- [Stage 98 — block order and exponential updates](experiments/stage98/)
+- [Stage 99 — shift-only reference updates](experiments/stage99/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
