@@ -137,6 +137,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 92 — base-two exponent approximation](experiments/stage92/)
 - [Stage 93 — integer exponent weights](experiments/stage93/)
+- [Stage 94 — fixed-point reciprocal refinement](experiments/stage94/)
+- [Stage 95 — skippable value groups](experiments/stage95/)
 
 ## Findings and limitations
 
