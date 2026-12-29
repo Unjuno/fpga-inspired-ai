@@ -37,6 +37,8 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 [Stage 35 — layer-specific checkpoint placement and activation buffer reuse](experiments/stage35/README.md) follows the [Stage 34 research reset](experiments/stage34/README.md).
 
+- [Stage 36 — phase-aware periodic checkpointing](experiments/stage36/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
