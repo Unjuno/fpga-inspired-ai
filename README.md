@@ -50,6 +50,8 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 - [Stage 42 — bounded sparse issue](experiments/stage42/)
 
+- [Stage 43 — synthesized constant multiplier banks](experiments/stage43/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
