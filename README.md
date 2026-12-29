@@ -158,6 +158,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 106 — rank margins on frozen inputs](experiments/stage106/)
 - [Stage 107 — selective top-five replay](experiments/stage107/)
 - [Stage 108 — coarse projection and shortlist refinement](experiments/stage108/)
+- [Stage 109 — bank-local shortlists](experiments/stage109/)
+- [Stage 110 — conflict-aware vocabulary placement](experiments/stage110/)
+- [Stage 111 — placement from coarse scores](experiments/stage111/)
 
 ## Findings and limitations
 
