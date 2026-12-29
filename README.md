@@ -39,6 +39,8 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 - [Stage 36 — phase-aware periodic checkpointing](experiments/stage36/)
 
+- [Stage 38 — signed-digit constant multipliers](experiments/stage38/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
