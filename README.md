@@ -67,6 +67,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 51 — width and calibration sweep](experiments/stage51/)
 - [Stage 52 — prediction fidelity after repair](experiments/stage52/)
 
+### Joint compression and quantization
+
+- [Stage 53 — width and signed digits](experiments/stage53/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
