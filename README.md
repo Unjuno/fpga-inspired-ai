@@ -94,6 +94,7 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 63 — folding binary shifts into weights](experiments/stage63/)
 - [Stage 64 — equal-payload FP16 control](experiments/stage64/)
 - [Stage 65 — trading scale range for resolution](experiments/stage65/)
+- [Stage 66 — calibrated exponent windows](experiments/stage66/)
 
 ## Findings and limitations
 

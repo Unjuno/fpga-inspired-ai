@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -88,6 +88,18 @@ def main():
             ref = next(a for a in data[62] if a['bits']=='4' and a['group']=='32'
                        and a['domain']==r['domain'] and a['order']==r['order'])
             assert abs(float(ref['kl'])-float(r['kl']))<1e-7
+    for r in data[66]:
+        if r['fraction']=='4' and r['policy']=='zero':
+            ref = next(a for a in data[65] if all(a[k]==r[k] for k in
+                       ('fraction','domain','bits','group')))
+            assert abs(float(r['kl'])-float(ref['kl']))<1e-9
+    for stage,count in [(65,30),(66,24)]:
+        with (root/f'stage{stage}'/'ranges.csv').open() as f:
+            ranges = list(csv.DictReader(f))
+        assert len(ranges)==count
+        for r in ranges:
+            assert int(r['total'])==40192*3*192//int(r['group'])
+            assert 0<=int(r['below'])+int(r['above'])<=int(r['total'])
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
