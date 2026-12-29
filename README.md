@@ -177,6 +177,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 125 — integrated signed selector](experiments/stage125/)
 - [Stage 126 — positive-only score keys](experiments/stage126/)
 - [Stage 127 — routed unsigned selectors](experiments/stage127/)
+- [Stage 128 — common score offset stress](experiments/stage128/)
+- [Stage 129 — first-cycle centering](experiments/stage129/)
+- [Stage 130 — routed anchor subtraction](experiments/stage130/)
+- [Stage 131 — time-multiplexed prefix mean](experiments/stage131/)
 
 ## Findings and limitations
 

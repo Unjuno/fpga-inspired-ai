@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -310,6 +310,21 @@ def main():
         routes = lookup(stage,fields)
         for key,r in routes.items():
             assert float(r['MHz'])>0 and r['cells']==routes[key[:-1]+('1',)]['cells']
+    positive = lookup(126,'seed input bits shift')
+    for stage in (128,129):
+        for r in data[stage]:
+            ref = positive[r['seed'],r['input'],'11','16']
+            assert r['tokens']==ref['tokens']
+            assert int(r['floor'])+int(r['ceiling'])<=int(r['tokens'])
+            assert int(r['missing'])<=int(r['errors'])<=int(r['tokens'])
+            if stage==128 and r['offset']=='0':
+                assert r['errors']==ref['errors'] and r['missing']==ref['missing']
+    for stage,fields in ((130,'bits pipe seed'),(131,'lanes seed')):
+        routes = lookup(stage,fields)
+        for key,r in routes.items():
+            assert float(r['MHz'])>0 and r['cells']==routes[key[:-1]+('1',)]['cells']
+            if stage==131:
+                assert int(r['cycles'])==16//int(r['lanes'])+1
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
