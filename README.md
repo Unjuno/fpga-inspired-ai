@@ -153,6 +153,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 102 — reciprocal square root arithmetic](experiments/stage102/)
 - [Stage 103 — sensitivity by normalization site](experiments/stage103/)
+- [Stage 104 — integer sum and width-specific gain](experiments/stage104/)
+- [Stage 105 — final projection ranking](experiments/stage105/)
 
 ## Findings and limitations
 
