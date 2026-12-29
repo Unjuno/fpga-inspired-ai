@@ -202,6 +202,18 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 147 — exhaustive joint mapping checks](experiments/stage147/)
 - [Stage 148 — mapped primitive counts](experiments/stage148/)
 - [Stage 149 — inline output rows](experiments/stage149/)
+- [Stage 150 — synthesis pass trace](experiments/stage150/)
+- [Stage 151 — width reduction and arithmetic extraction](experiments/stage151/)
+- [Stage 152 — repeated width pass after routing](experiments/stage152/)
+
+### Shared output projection codebooks
+
+- [Stage 153 — four-feature weight sharing](experiments/stage153/)
+- [Stage 154 — distillation with fixed assignments](experiments/stage154/)
+- [Stage 155 — feature placement](experiments/stage155/)
+- [Stage 156 — CPU lookup cost](experiments/stage156/)
+- [Stage 157 — shuffled assignments and transfer](experiments/stage157/)
+- [Stage 158 — fused CPU lookup](experiments/stage158/)
 
 ## Findings and limitations
 

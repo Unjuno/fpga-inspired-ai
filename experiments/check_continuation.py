@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -377,6 +377,28 @@ def main():
     for mode in ('compact','lut'):
         for k in ('luts','carries','dffs'):
             assert mapped['139',mode][k]==mapped['146',mode][k]
+    traces = lookup(150,'mode source step')
+    passes = lookup(151,'start source width extract')
+    for source in ('modules','inline'):
+        for k in ('luts','carries','dffs'):
+            assert traces['lut',source,'final'][k]==passes['0',source,'1','1'][k]
+    routes = lookup(152,'start width seed')
+    for (start,width,seed),r in routes.items():
+        assert float(r['MHz'])>0 and r['cells']==routes[start,width,'1']['cells']
+    for stage in (153,154,155,157):
+        for r in data[stage]:
+            n = int(r['tokens'])
+            assert 0<=int(r['correct'])<=n and 0<=int(r['flips'])<=n
+            assert float(r['kl'])>=0 and float(r['nll'])>=0
+            if stage==157:
+                size = int(baseline[r['input'],'global','0']['tokens'])
+            else:
+                size = int(shifts[r['seed'],r['input'],'fix16']['tokens'])
+            assert n*96==size*95
+    for stage in (156,158):
+        for r in data[stage]:
+            samples = json.loads(r['samples_ns'])
+            assert len(samples)==31 and min(samples)>0 and sorted(samples)[15]==int(r['median_ns'])
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
