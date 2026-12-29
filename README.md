@@ -81,6 +81,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 57 — explicitly narrowed dot products](experiments/stage57/)
 
+### iCE40 mapping and routing
+
+- [Stage 59 — packed cells and register timing](experiments/stage59/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
