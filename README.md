@@ -194,6 +194,14 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 139 — input partition search](experiments/stage139/)
 - [Stage 140 — exhaustive mapped plane checks](experiments/stage140/)
 - [Stage 141 — per-row mapping feedback](experiments/stage141/)
+- [Stage 142 — cross-output subset reuse](experiments/stage142/)
+- [Stage 143 — shared table emitter](experiments/stage143/)
+- [Stage 144 — joint partition optimization](experiments/stage144/)
+- [Stage 145 — route joint plans](experiments/stage145/)
+- [Stage 146 — input register control](experiments/stage146/)
+- [Stage 147 — exhaustive joint mapping checks](experiments/stage147/)
+- [Stage 148 — mapped primitive counts](experiments/stage148/)
+- [Stage 149 — inline output rows](experiments/stage149/)
 
 ## Findings and limitations
 

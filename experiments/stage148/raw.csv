@@ -1,0 +1,7 @@
+stage,mode,luts,carries,dffs
+139,compact,943,333,627
+139,lut,906,325,606
+143,compact,872,203,560
+143,lut,835,200,542
+146,compact,943,333,627
+146,lut,906,325,606
