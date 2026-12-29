@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -114,6 +114,31 @@ def main():
                    all(a[k]==r[k] for k in ('domain','layer','bits')))
         assert ref['overflow']==r['final'] and ref['values']==r['values']
         assert int(r['final'])<=int(r['prefix'])<=int(r['possible'])<=int(r['values'])
+    def lookup(stage,fields):
+        result = {tuple(r[k] for k in fields.split()):r for r in data[stage]}
+        assert len(result)==len(data[stage])
+        return result
+    prefix = lookup(71,'domain layer bits order')
+    replay = lookup(72,'domain layer bits width')
+    layout = lookup(73,'domain layer bits width policy')
+    queues = lookup(74,'domain layer bits policy trace service capacity')
+    for (d,i,b,w),r in replay.items():
+        assert int(r['replayed'])==int(w)*int(r['retries'])
+        if d!='cal' and b!='14':
+            ref = prefix[d,i,b,'native']
+            assert (r['flags'],r['changed'])==(ref['prefix'],ref['final'])
+    for (d,i,b,w,policy),r in layout.items():
+        if policy=='native':
+            assert r['replayed']==replay[d,i,b,w]['replayed']
+    for (d,i,b,policy,trace,service,cap),r in queues.items():
+        assert r['events']==layout[d,i,b,'8',policy]['retries']
+        assert int(r['cycles'])>=int(r['tiles'])+int(r['stall'])
+    for r in data[75]:
+        ref = queues[r['domain'],r['layer'],r['bits'],r['policy'],'observed',
+                     r['service'],r['capacity']]
+        assert (r['tiles'],r['events'])==(ref['tiles'],ref['events'])
+        if r['kind']=='serial':
+            assert r['cycles']==ref['cycles']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
