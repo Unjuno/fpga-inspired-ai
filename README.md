@@ -128,6 +128,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 - [Stage 86 — folded SiLU correction tables](experiments/stage86/)
 - [Stage 87 — logic-only mapping](experiments/stage87/)
+- [Stage 88 — binary interval optimization](experiments/stage88/)
+- [Stage 89 — decoder placement and timing misses](experiments/stage89/)
+- [Stage 90 — precision and error controls](experiments/stage90/)
 
 ## Findings and limitations
 
