@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -76,6 +76,18 @@ def main():
     for a,b in zip(data[56],data[57]):
         assert all(a[k]==b[k] for k in ('matrix','row','order'))
         assert a['luts']==b['fixed_luts'] and a['levels']==b['fixed_levels']
+    baseline = {(r['bits'],r['group'],r['domain']):r for r in data[61] if r['mode']=='pow2'}
+    for stage,field,value in [(62,'order','native'),(64,'mode','pow2'),(65,'fraction','0')]:
+        for r in data[stage]:
+            if r[field]==value:
+                ref = baseline[r['bits'],r['group'],r['domain']]
+                for k in ('kl','flips','delta_nll'):
+                    assert abs(float(ref[k])-float(r[k]))<1e-7,(stage,k,r)
+    for r in data[63]:
+        if r['alpha']=='0.0' and r['weight_bits']=='32':
+            ref = next(a for a in data[62] if a['bits']=='4' and a['group']=='32'
+                       and a['domain']==r['domain'] and a['order']==r['order'])
+            assert abs(float(ref['kl'])-float(r['kl']))<1e-7
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
