@@ -173,6 +173,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 121 — integer score keys](experiments/stage121/)
 - [Stage 122 — model-driven RTL replay](experiments/stage122/)
 - [Stage 123 — score shift and saturation](experiments/stage123/)
+- [Stage 124 — fixed shift transfer and prediction](experiments/stage124/)
+- [Stage 125 — integrated signed selector](experiments/stage125/)
+- [Stage 126 — positive-only score keys](experiments/stage126/)
+- [Stage 127 — routed unsigned selectors](experiments/stage127/)
 
 ## Findings and limitations
 
