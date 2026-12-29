@@ -133,6 +133,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 90 — precision and error controls](experiments/stage90/)
 - [Stage 91 — SiLU pipeline timing recovery](experiments/stage91/)
 
+### Softmax arithmetic and scheduling
+
+- [Stage 92 — base-two exponent approximation](experiments/stage92/)
+- [Stage 93 — integer exponent weights](experiments/stage93/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
