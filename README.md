@@ -83,6 +83,7 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 
 ### iCE40 mapping and routing
 
+- [Stage 58 — iCE40 carry mapping](experiments/stage58/)
 - [Stage 59 — packed cells and register timing](experiments/stage59/)
 - [Stage 60 — pipeline placement after routing](experiments/stage60/)
 
