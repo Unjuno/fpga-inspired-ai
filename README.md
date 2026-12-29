@@ -104,6 +104,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 70 — saturation versus wrap in the network](experiments/stage70/)
 - [Stage 71 — overflow before cancellation](experiments/stage71/)
 
+### Overflow recovery
+
+- [Stage 72 — speculative narrow accumulation](experiments/stage72/)
+- [Stage 73 — grouping correlated replay events](experiments/stage73/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
