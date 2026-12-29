@@ -87,6 +87,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 59 — packed cells and register timing](experiments/stage59/)
 - [Stage 60 — pipeline placement after routing](experiments/stage60/)
 
+### Block floating point in Transformer FFNs
+
+- [Stage 61 — shared exponents and payload](experiments/stage61/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
