@@ -139,6 +139,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 93 — integer exponent weights](experiments/stage93/)
 - [Stage 94 — fixed-point reciprocal refinement](experiments/stage94/)
 - [Stage 95 — skippable value groups](experiments/stage95/)
+- [Stage 96 — exponential weight hardware](experiments/stage96/)
+- [Stage 97 — combined Softmax arithmetic](experiments/stage97/)
 
 ## Findings and limitations
 

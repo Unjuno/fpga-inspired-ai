@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -190,6 +190,25 @@ def main():
             assert tree[domain,mode,n]['tokens']==r['tokens']
         if mode=='full' and teacher=='fixed':
             assert all(float(r[k])==0 for k in ('kl','flips','peak_logit'))
+    for stage in (92,93,94,97):
+        for r in data[stage]:
+            assert 0<=int(r['flips'])<=int(r['tokens']) and float(r['kl'])>=0
+            if stage==92 and r['coefficient']=='explicit':
+                assert int(r['flips'])==0 and float(r['peak'])<1e-4
+    with (root/'stage93'/'counts.csv').open() as f:
+        weights = {r['fraction']:r for r in csv.DictReader(f) if r['mode']=='nearest'}
+    for bits in ('6','8','10','12'):
+        for lanes in ('4','8','16','32'):
+            group = [r for r in data[95] if r['bits']==bits and r['lanes']==lanes]
+            assert len(group)==9
+            for field in ('zeros','valid'):
+                assert sum(int(r[field]) for r in group)==int(weights[bits][field])
+            for r in group:
+                assert int(r['compact'])<=int(r['grouped'])<=int(r['dense'])
+                assert int(r['shared_grouped'])<=int(r['shared_dense'])
+    routes = lookup(96,'bits mode pipeline seed')
+    for (bits,mode,pipe,seed),r in routes.items():
+        assert float(r['MHz'])>0 and r['cells']==routes[bits,mode,pipe,'1']['cells']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
