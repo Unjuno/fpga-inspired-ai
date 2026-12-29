@@ -181,6 +181,14 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 129 — first-cycle centering](experiments/stage129/)
 - [Stage 130 — routed anchor subtraction](experiments/stage130/)
 - [Stage 131 — time-multiplexed prefix mean](experiments/stage131/)
+- [Stage 132 — prefix subsampling](experiments/stage132/)
+- [Stage 133 — parallel mean trees](experiments/stage133/)
+
+### Distributed arithmetic
+
+- [Stage 134 — bit-plane subset sums](experiments/stage134/)
+- [Stage 135 — input serialization cost](experiments/stage135/)
+- [Stage 136 — serializer sharing](experiments/stage136/)
 
 ## Findings and limitations
 
