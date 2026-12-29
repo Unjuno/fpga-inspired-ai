@@ -1,8 +1,6 @@
 """Check the 7/5 versus 6/6 split on later repository text."""
 from pathlib import Path
 import csv
-import re
-import json
 import sys
 import numpy as np
 ROOT = Path(__file__).resolve().parent
@@ -11,16 +9,10 @@ from mixed import T,trial,capture,model
 
 
 def documents():
-    vocab = json.loads((trial.R/'reproduction/work/stage18/vocab.json').read_text())
-    for stage in range(46,80):
-        for kind in ('README.md','*.py'):
-            text = '\n'.join(p.read_text() for p in sorted((ROOT.parent/f'stage{stage}').glob(kind)))
-            text = text.encode('ascii','replace').decode()
-            ids = [a for x in re.findall(r'[A-Za-z_]+|[0-9]+|[^A-Za-z_0-9]',text)
-                   for a in ([vocab[x]] if x in vocab else [ord(c) for c in x])]
-            n = (len(ids)-1)//96*96
-            assert n>0
-            yield stage,kind,T.tensor(ids[:n]).view(-1,96)
+    with np.load(ROOT/'tokens.npz',allow_pickle=False) as archive:
+        for stage in range(46,80):
+            for kind in ('README.md','*.py'):
+                yield stage,kind,T.tensor(archive[f'{stage}_{kind}'],dtype=T.long)
 
 
 @T.no_grad()

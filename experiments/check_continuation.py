@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -220,6 +220,26 @@ def main():
     for r in data[101]:
         assert 0<=int(r['zeros'])<=int(r['valid'])
         assert 0<=float(r['lost_mass'])<=float(r['tv'])+1e-6<=1.000001
+    tables = lookup(102,'entries layout steps domain')
+    for r in data[103]:
+        if r['location']=='all':
+            ref = tables[r['entries'],'split',r['steps'],r['domain']]
+            assert r['kl']==ref['kl'] and r['flips']==ref['flips']
+    corpus = {(r['stage'],r['kind']):r['tokens'] for r in data[85]}
+    assert sum(map(int,corpus.values()))==109056
+    for r in data[106]:
+        assert r['tokens']==corpus[r['stage'],r['kind']]
+        assert int(r['missed'])<=int(r['changed'])
+    for r in data[105]:
+        if r['mode']=='omit':
+            for t in {x['threshold'] for x in data[107]}:
+                batch = [x for x in data[107] if x['domain']==r['domain'] and x['threshold']==t]
+                assert sum(int(x['changed']) for x in batch)==int(r['top5_changed'])
+                assert sum(int(x['tokens']) for x in batch)==int(r['tokens'])
+    for r in data[108]:
+        assert int(r['missing'])<=int(r['rerank_errors'])<=int(r['tokens'])
+        if r['size']=='5':
+            assert r['coarse_errors']==r['missing']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

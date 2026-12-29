@@ -26,3 +26,8 @@ in all eight comparisons. No universal preference for 7/5 follows from the
 earlier worst-domain KL advantage. Flips measure disagreement with the
 teacher, not correctness. Repeated project vocabulary and code patterns
 limit transfer conclusions.
+
+Stage 106 found that later edits to Stage 76 added 192 input positions.
+`documents()` now reads frozen tokens. Run `python freeze.py` here with
+commit b41cbaac1807aa96ee906f4824f7b04079b8a6ac available locally to rebuild
+them. Replaying all 544 rows reproduced the original CSV byte for byte.

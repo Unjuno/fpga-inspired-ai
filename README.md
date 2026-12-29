@@ -155,6 +155,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 103 — sensitivity by normalization site](experiments/stage103/)
 - [Stage 104 — integer sum and width-specific gain](experiments/stage104/)
 - [Stage 105 — final projection ranking](experiments/stage105/)
+- [Stage 106 — rank margins on frozen inputs](experiments/stage106/)
+- [Stage 107 — selective top-five replay](experiments/stage107/)
+- [Stage 108 — coarse projection and shortlist refinement](experiments/stage108/)
 
 ## Findings and limitations
 
