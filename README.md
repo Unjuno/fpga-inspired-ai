@@ -33,6 +33,10 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 | 14 | Cross-scale transfer, scratch training versus conversion |
 | 15 | [Progressive reconfiguration during training — exploratory FAIL](experiments/stage15/README.md) |
 
+## Continued experiments
+
+[Stage 35 — layer-specific checkpoint placement and activation buffer reuse](experiments/stage35/README.md) follows the [Stage 34 research reset](experiments/stage34/README.md).
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
