@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -139,6 +139,16 @@ def main():
         assert (r['tiles'],r['events'])==(ref['tiles'],ref['events'])
         if r['kind']=='serial':
             assert r['cycles']==ref['cycles']
+    for stage in range(76,80):
+        runs = lookup(stage,'width policy seed')
+        for (width,policy,seed),row in runs.items():
+            assert float(row['MHz'])>0 and int(row['cells'])>0
+            for other in ('1','2','3'):
+                assert all(row[k]==runs[width,policy,other][k]
+                           for k in ('luts','carries','dffs','cells'))
+            if stage==79:
+                direct = lookup(78,'width policy seed')[width,'shared',seed]
+                assert int(row['dffs'])==int(direct['dffs'])+5
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

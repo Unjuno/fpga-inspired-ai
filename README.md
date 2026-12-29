@@ -113,6 +113,7 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 76 — overflow detection on iCE40](experiments/stage76/)
 - [Stage 77 — accumulator feedback](experiments/stage77/)
 - [Stage 78 — four-lane flag sharing](experiments/stage78/)
+- [Stage 79 — pipeline the shared flag](experiments/stage79/)
 
 ## Findings and limitations
 
