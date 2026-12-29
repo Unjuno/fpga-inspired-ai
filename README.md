@@ -62,6 +62,8 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 - [Stage 48 — compact FFN timing](experiments/stage48/)
 
+- [Stage 49 — transfer reversal on repository text](experiments/stage49/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
