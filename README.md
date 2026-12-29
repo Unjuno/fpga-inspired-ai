@@ -225,6 +225,14 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 167 — narrow prescaled products](experiments/stage167/)
 - [Stage 168 — rounded table engine](experiments/stage168/)
 - [Stage 169 — coefficient-aware range bounds](experiments/stage169/)
+- [Stage 170 — direct training with fixed sharing](experiments/stage170/)
+- [Stage 171 — learned assignments](experiments/stage171/)
+- [Stage 172 — parallel product banks](experiments/stage172/)
+- [Stage 173 — assignment collisions and transfer](experiments/stage173/)
+- [Stage 174 — quantized learned heads](experiments/stage174/)
+- [Stage 175 — exact duplicate elimination](experiments/stage175/)
+- [Stage 176 — on-chip assignments and winner selection](experiments/stage176/)
+- [Stage 177 — reserved identity groups](experiments/stage177/)
 
 ## Findings and limitations
 

@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -431,6 +431,28 @@ def main():
         if r['mode']=='baseline':
             ref = narrowed[r['bits'],'16',r['input']]
             assert r['changed']==ref['changed_float'] and r['observed']==ref['peak']
+    original = lookup(153,'seed k metric input')
+    for stage in (170,171,173,174,177):
+        for r in data[stage]:
+            if stage==173 or r.get('dataset')=='stage112':
+                expected = int(baseline[r['input'],'global','0']['tokens'])*95//96
+            else:
+                ref = original[r['seed'],'0','dense',r['input']]
+                expected = int(ref['tokens'])
+                if r.get('method')=='dense':
+                    assert ref['nll']==r['nll'] and ref['correct']==r['correct']
+            assert int(r['tokens'])==expected and 0<=int(r['correct'])<=expected
+    for r in data[172]:
+        assert r['lanes']==r['ram'] and int(r['cycles'])==387+49152//int(r['lanes'])
+    with (root/'stage173/codes.csv').open() as f:
+        codes = {(r['seed'],r['warm']):int(r['unique_codes']) for r in csv.DictReader(f)}
+    assert len(codes)==6
+    for r in data[175]+data[176]:
+        assert int(r['classes'])==codes[r['seed'],r['warm']]
+    for r in data[175]:
+        assert int(r['winner_errors'])==0 and float(r['peak_logp_error'])<1e-10
+    for r in data[176]:
+        assert int(r['cycles'])==390+6*int(r['classes']) and int(r['ram'])<=32
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
