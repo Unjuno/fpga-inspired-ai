@@ -1,0 +1,74 @@
+"""Audit recorded continuation tables without rerunning timing jobs."""
+from pathlib import Path
+import csv
+import json
+
+root = Path(__file__).resolve().parent
+
+
+def rows(stage, count):
+    folder = root/f'stage{stage}'
+    if stage==37:
+        data = [json.loads(line) for line in (folder/'raw.jsonl').read_text().splitlines()]
+    else:
+        with (folder/'raw.csv').open() as f:
+            data = list(csv.DictReader(f))
+    assert len(data)==count, (stage,len(data))
+    for r in data:
+        assert None not in r and None not in r.values()
+        assert all(str(v).lower() not in ('nan','inf','-inf') for v in r.values())
+    return data
+
+
+def main():
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54]
+    data = {i:rows(i,n) for i,n in enumerate(counts,35)}
+    for i in (35,36):
+        for r in data[i]:
+            assert int(r['bytes'])<=1024*int(r.get('cap',r.get('cap_kib')))
+    for r in data[37]:
+        assert len(r['ns'])==len(r['losses'])==12 and r['grad_rel']<1e-5
+    for limit in ('0','2'):
+        ref = next(r for r in data[38] if (r['family'],r['bits'],r['signed'],r['limit'])
+                   ==('both','8','1',limit))
+        total = sum(int(r['partial'])+int(r['accumulation']) for r in data[39]
+                    if r['limit']==limit and r['normalize']=='1' and r['tile']=='1')
+        assert total==int(ref['adds'])
+    for divisor in ('2','4','8'):
+        baseline = next(r for r in data[40] if (r['family'],r['divisor'],r['banks'],
+                        r['layout'],r['balanced'])==('both',divisor,'4','cyclic','0'))
+        total = sum(int(r['cycles']) for r in data[41] if r['width']=='1'
+                    and r['broadcast']=='0' and r['divisor']==divisor)
+        assert total==int(baseline['cycles'])
+    assert all(int(r['cycles'])>=int(r['lower']) for r in data[42])
+    lut = {(r['matrix'],r['column']):r['lut4'] for r in data[43] if r['mode']=='csd'}
+    for r in data[44]:
+        if r['k']=='4' and r['mode']=='csd':
+            assert lut[r['matrix'],r['column']]==r['luts']
+    assert all(int(r['registers'])<=int(r['unshared']) for r in data[45])
+    for r in data[46]:
+        if float(r['fraction'])==0:
+            assert r['nll']==r['ref']
+    for r in data[48]:
+        assert float(r['max_pair_error'])<1e-4
+        if r['variant'].startswith('compact'):
+            ref = next(a for a in data[47] if a['cal_seed']=='34101' and
+                       a['group']=='8' and a['order']=='native' and a['policy']=='static'
+                       and a['removed']==r['variant'][7:])
+            assert abs(float(r['nll'])-float(ref['nll']))<1e-6
+    for r in data[50]:
+        if r['fit']=='none' and r['split']!='archive':
+            doc = [a for a in data[49] if a['kind']==r['split'] and a['rule']=='static'
+                   and a['removed']==r['removed']]
+            nll = sum(float(a['nll'])*int(a['tokens']) for a in doc)/sum(int(a['tokens']) for a in doc)
+            assert abs(nll-float(r['nll']))<1e-6
+    for r in data[51]:
+        if r['seed']=='34101' and r['tokens']=='2304':
+            match = next(a for a in data[52] if a['domain']==r['split']
+                         and a['width']==r['width'] and a['repair']=='1')
+            assert abs(float(r['nll'])-float(r['ref'])-float(match['delta_nll']))<1e-6
+    print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
+
+
+if __name__=='__main__':
+    main()

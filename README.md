@@ -35,39 +35,36 @@ The verifier checks the original 458 files against their recorded SHA-256 digest
 
 ## Continued experiments
 
-[Stage 35 — layer-specific checkpoint placement and activation buffer reuse](experiments/stage35/README.md) follows the [Stage 34 research reset](experiments/stage34/README.md).
+These CPU and generic logic synthesis experiments follow the [Stage 34 research reset](experiments/stage34/README.md). Run `python experiments/check_continuation.py` to audit recorded table sizes and selected cross-stage identities. Each stage includes its own reproduction instructions.
 
+### Memory scheduling
+
+- [Stage 35 — layer-specific checkpoint placement](experiments/stage35/)
 - [Stage 36 — phase-aware periodic checkpointing](experiments/stage36/)
-
 - [Stage 37 — heterogeneous Transformer mapping](experiments/stage37/)
+
+### Constant arithmetic and sparse memory access
+
 - [Stage 38 — signed-digit constant multipliers](experiments/stage38/)
-
 - [Stage 39 — multiple constant multiplication](experiments/stage39/)
-
 - [Stage 40 — bank-balanced sparse projections](experiments/stage40/)
-
 - [Stage 41 — interleaved banks and broadcast](experiments/stage41/)
-
 - [Stage 42 — bounded sparse issue](experiments/stage42/)
 
+### Generic LUT synthesis and pipeline scheduling
+
 - [Stage 43 — synthesized constant multiplier banks](experiments/stage43/)
-
 - [Stage 44 — shared factors and LUT depth](experiments/stage44/)
-
 - [Stage 45 — pipeline placement and delay lines](experiments/stage45/)
 
+### FFN isolation, pruning and local repair
+
 - [Stage 46 — FFN operand isolation](experiments/stage46/)
-
 - [Stage 47 — fixed-cardinality gating](experiments/stage47/)
-
 - [Stage 48 — compact FFN timing](experiments/stage48/)
-
 - [Stage 49 — transfer reversal on repository text](experiments/stage49/)
-
 - [Stage 50 — local repair after channel removal](experiments/stage50/)
-
 - [Stage 51 — width and calibration sweep](experiments/stage51/)
-
 - [Stage 52 — prediction fidelity after repair](experiments/stage52/)
 
 ## Findings and limitations
