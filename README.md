@@ -189,6 +189,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 134 — bit-plane subset sums](experiments/stage134/)
 - [Stage 135 — input serialization cost](experiments/stage135/)
 - [Stage 136 — serializer sharing](experiments/stage136/)
+- [Stage 137 — serializer fanout and output queues](experiments/stage137/)
+- [Stage 138 — output bus width](experiments/stage138/)
+- [Stage 139 — input partition search](experiments/stage139/)
+- [Stage 140 — exhaustive mapped plane checks](experiments/stage140/)
+- [Stage 141 — per-row mapping feedback](experiments/stage141/)
 
 ## Findings and limitations
 

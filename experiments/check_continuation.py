@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -341,6 +341,21 @@ def main():
     for r in data[136]:
         if r['rows']=='0':
             assert r['cells']==serial['blocks.0.ff.pack.weight','4','1',r['seed']]['cells']
+    for stage in (137,138,139,141):
+        routes = lookup(stage,'rows lanes mode seed')
+        for key,r in routes.items():
+            assert int(r['rows'])<=8*int(r['lanes'])
+            assert float(r['MHz'])>0 and r['cells']==routes[key[:-1]+('1',)]['cells']
+    planes = lookup(140,'row mode')
+    for r in data[140]:
+        assert int(r['patterns'])==65536
+        assert int(planes[r['row'],'lut']['functions'])<=int(r['functions'])
+    with (root/'stage139/cost.csv').open() as f:
+        costs = list(csv.DictReader(f))
+    assert len(costs)==24
+    for r in costs:
+        assert sorted(json.loads(r['indices']))==list(range(16))
+        assert r['functions']==planes[r['row'],r['mode']]['functions']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
