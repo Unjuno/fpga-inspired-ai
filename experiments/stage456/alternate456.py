@@ -18,9 +18,8 @@ def encoded(data,order,codes):
     return pack([c[x] for c,x in zip(codes,fields(data,order))])
 
 
-def costs(words):
+def costs(words,pop=np.bitwise_count):
     # [position, group, permutation, beat]. Same schedule for all positions.
-    pop = np.bitwise_count
     cost = pop(words[:,:,:,1:] ^ words[:,:,:,:-1]).sum((0,3),dtype=np.int64)
     first,last = words[:,:,:,0],words[:,:,:,-1]
     cost[0] += pop(first[0,0])

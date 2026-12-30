@@ -528,6 +528,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 458 — Optimize input, link and MAC changes together](experiments/stage458/)
 - [Stage 459 — Check combined activity against integrated RTL](experiments/stage459/)
 - [Stage 460 — Select schedule restarts on calibration alone](experiments/stage460/)
+- [Stage 461 — Trace logical registers through HX8K routing](experiments/stage461/)
+- [Stage 462 — Schedule by fanout or routed wire count](experiments/stage462/)
+- [Stage 463 — Rotate held-out placements for scheduling](experiments/stage463/)
 
 ## Findings and limitations
 
