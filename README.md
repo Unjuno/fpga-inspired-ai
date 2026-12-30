@@ -570,6 +570,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 500 — Does returning ready data early help?](experiments/stage500/)
 - [Stage 501 — Store one tag per four tickets](experiments/stage501/)
 - [Stage 502 — Gate replay across response reordering and slot reuse](experiments/stage502/)
+- [Stage 503 — Let independent four-word jobs pass delayed reads](experiments/stage503/)
+- [Stage 504 — RTL oldest-ready selection with tagged completion](experiments/stage504/)
+- [Stage 505 — Price oldest-ready selection after placement](experiments/stage505/)
+- [Stage 506 — Bound and restore output order](experiments/stage506/)
+- [Stage 507 — Include ordered delivery in physical cost](experiments/stage507/)
+- [Stage 508 — Gate replay of ordered completions](experiments/stage508/)
 
 ## Findings and limitations
 
