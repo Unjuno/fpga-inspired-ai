@@ -500,6 +500,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 430 — Checking ownership across interrupted traffic](experiments/stage430/)
 - [Stage 431 — Direct slot recycling with a bitmap](experiments/stage431/)
 - [Stage 432 — Bit transitions in allocator state](experiments/stage432/)
+- [Stage 433 — Suppressing idle Transformer lanes](experiments/stage433/)
+- [Stage 434 — Lane work versus native decode latency](experiments/stage434/)
+- [Stage 435 — Lane compaction inside parallel inference](experiments/stage435/)
+- [Stage 436 — Mapping active masks to source lanes in RTL](experiments/stage436/)
+- [Stage 437 — Choosing a kernel before observing any generated token](experiments/stage437/)
+- [Stage 438 — Routing a registered consumer of the lane map](experiments/stage438/)
 
 ## Findings and limitations
 

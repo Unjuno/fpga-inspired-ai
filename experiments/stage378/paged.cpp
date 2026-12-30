@@ -3,9 +3,16 @@
 
 // 8 to 64 requests, eight lanes. Layout zero keeps the same issue
 // schedule and allocation bookkeeping but uses the dense attention path.
+#ifdef COMPACT_LANES
+extern "C" int gated_chunk(const Config* c,int n,int page,int budget,int layout,int stop,
+                    const int* limits,float* prefix,float* pool,float* y,
+                    int* out,float* trace,int* stats,int mode,int* histogram) {
+    if(mode<0 || mode>3 || layout<7) return -6;
+#else
 extern "C" int paged_chunk(const Config* c,int n,int page,int budget,int layout,int stop,
                     const int* limits,float* prefix,float* pool,float* y,
                     int* out,float* trace,int* stats) {
+#endif
     if(n<8 || n>64 || (page!=4 && page!=8 && page!=16) || budget<32 || budget>256 ||
        budget%page || layout<0 || layout>8) return -1;
     int free_list[64],frames[64][8],address[64][32],nfree=budget/page;
@@ -80,8 +87,36 @@ extern "C" int paged_chunk(const Config* c,int n,int page,int budget,int layout,
         }
         ++ticks;
         peak=std::max(peak,budget-page*nfree);
+#ifdef COMPACT_LANES
+        // Keep persistent ownership and KV addresses in original lane space.
+        int original[8],live=0;
+        for(int b=0;b<8;++b) {
+            if(issued[b]==64) continue;
+            original[live]=b;
+            if(mode) {
+                ids[live]=ids[b];
+                pos[live]=pos[b];
+                issued[live]=issued[b];
+            }
+            ++live;
+        }
+        if(!live) return -7;
+        if(histogram) ++histogram[live-1];
+        int width=mode==0 ? 8 : mode==1 ? (live<=1 ? 1 : live<=2 ? 2 : live<=4 ? 4 : 8) : live;
+        if(mode) for(int b=live;b<8;++b) {
+            issued[b]=64; ids[b]=0; pos[b]=0;
+        }
+        int tile=mode==3 && width<=4 ? 96 : 32;
+        #define ISSUE(W) case W: batch_step<W,true>(c,ids,0,nullptr,hidden,tile,pos,issued,access); break
+        switch(width) {
+            ISSUE(1); ISSUE(2); ISSUE(3); ISSUE(4);
+            ISSUE(5); ISSUE(6); ISSUE(7); ISSUE(8);
+        }
+        #undef ISSUE
+#else
         if(layout) batch_step<8,true>(c,ids,0,nullptr,hidden,32,pos,issued,access);
         else batch_step<8,true>(c,ids,0,prefix,hidden,32,pos,issued);
+#endif
         for(int b=0;b<8;++b) {
             int r=issued[b];
             if(r==64) continue;
@@ -90,13 +125,25 @@ extern "C" int paged_chunk(const Config* c,int n,int page,int budget,int layout,
             out[32*r+len[r]++]=token;
             if(token==stop || len[r]==limits[r]) {
                 while(owned[r]) free_list[nfree++]=frames[r][--owned[r]];
+#ifdef COMPACT_LANES
+                slots[mode ? original[b] : b]=64;
+#else
                 slots[b]=64;
+#endif
             }
         }
     }
     stats[0]=blocked; stats[1]=peak; stats[2]=allocs;
     return nfree==budget/page ? ticks : -4;
 }
+
+#ifdef COMPACT_LANES
+extern "C" int paged_chunk(const Config* c,int n,int page,int budget,int layout,int stop,
+                    const int* limits,float* prefix,float* pool,float* y,
+                    int* out,float* trace,int* stats) {
+    return gated_chunk(c,n,page,budget,layout,stop,limits,prefix,pool,y,out,trace,stats,0,nullptr);
+}
+#endif
 
 extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
                     const int* limits,float* prefix,float* pool,float* y,
