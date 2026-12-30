@@ -1,0 +1,9 @@
+depth,policy,seed,cycles,changed,ram
+8,strict,44,1384,20,2
+8,bypass,44,1202,38,2
+8,round,44,1202,38,2
+8,empty,44,1202,38,2
+16,strict,44,1088,36,2
+16,bypass,44,1079,36,2
+16,round,44,1079,36,2
+16,empty,44,1079,36,2

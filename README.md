@@ -583,6 +583,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 513 — Price interleaving under matched placements](experiments/stage513/)
 - [Stage 514 — Mapped replay of flow ownership and interleaving](experiments/stage514/)
 - [Stage 515 — Move the same slow reads between producers](experiments/stage515/)
+- [Stage 516 — Can a second writer hide a full read ring?](experiments/stage516/)
+- [Stage 517 — Replay independent writers against three frozen heads](experiments/stage517/)
+- [Stage 518 — Price the shared request arbiter](experiments/stage518/)
+- [Stage 519 — Concentrate slow words in one writer](experiments/stage519/)
+- [Stage 520 — Check independent writers after iCE40 mapping](experiments/stage520/)
 
 ## Findings and limitations
 
