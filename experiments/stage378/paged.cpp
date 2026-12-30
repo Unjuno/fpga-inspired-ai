@@ -7,7 +7,7 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
                     const int* limits,float* prefix,float* pool,float* y,
                     int* out,float* trace,int* stats) {
     if((page!=4 && page!=8 && page!=16) || budget<32 || budget>256 ||
-       budget%page || layout<0 || layout>7) return -1;
+       budget%page || layout<0 || layout>8) return -1;
     int free_list[64],frames[64][8],address[64][32],nfree=budget/page;
     for(int i=0;i<nfree;++i) free_list[i]=nfree-1-i;
     int len[64],queue[64],count=0,next=0,owned[64]={},slots[8];
@@ -21,7 +21,16 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
     }
     // Stage 384 uses the largest declared cap, never a realized stop.
     // Keep the guarantee valid even when the next owner is longer.
-    const int reserve=layout==7 ? (*std::max_element(limits,limits+64)-2+page)/page : 32/page;
+    int reserve=layout==7 ? (*std::max_element(limits,limits+64)-2+page)/page : 32/page;
+    // Stage 388. Every live set is a subset of at most eight requests.
+    if(layout==8) {
+        int pages[64],bound=0;
+        for(int i=0;i<64;++i) pages[i]=(limits[i]+page-2)/page;
+        std::partial_sort(pages,pages+8,pages+64,[](int a,int b){return a>b;});
+        for(int i=0;i<8;++i) bound+=pages[i];
+        if(bound>nfree) return -5;
+        reserve=0;
+    }
     int ticks=0,blocked=0,peak=0,allocs=0;
     alignas(64) float hidden[8*96],scratch[4*96*24];
     auto access=[&](int,int r,int layer,float* q,const float* rope,int t,float* a){

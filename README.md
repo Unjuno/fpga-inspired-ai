@@ -455,6 +455,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 385 — Separating pool size from the progress reserve](experiments/stage385/)
 - [Stage 386 — Reusing one layer of key scratch](experiments/stage386/)
 - [Stage 387 — Combining layer scratch with cap-sized pools](experiments/stage387/)
+- [Stage 388 — Sizing mixed-cap pools by the eight largest requests](experiments/stage388/)
+- [Stage 389 — Mixed caps in native SIMD decode](experiments/stage389/)
+- [Stage 390 — Resident memory high-water marks for KV policies](experiments/stage390/)
+- [Stage 391 — Prefill microbatch size and peak RSS](experiments/stage391/)
+- [Stage 392 — Warm timing and numerical checks for prefill widths](experiments/stage392/)
 
 ## Findings and limitations
 
