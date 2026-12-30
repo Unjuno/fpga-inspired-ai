@@ -269,6 +269,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 211 — integrated LUT decoder RTL](experiments/stage211/)
 - [Stage 212 — correlation-aware code selection](experiments/stage212/)
 - [Stage 213 — winner-based exception gating](experiments/stage213/)
+- [Stage 214 — quantization-aware exception training](experiments/stage214/)
+- [Stage 215 — direct-mapped successor history](experiments/stage215/)
+- [Stage 216 — tagged successor RAM](experiments/stage216/)
+- [Stage 217 — integrated cached heads](experiments/stage217/)
+- [Stage 218 — cache and correction controls](experiments/stage218/)
 
 ## Findings and limitations
 

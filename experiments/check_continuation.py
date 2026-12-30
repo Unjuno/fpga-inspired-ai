@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -654,6 +654,36 @@ def main():
         assert r['vectors']=='51' and int(r['tie'])==9846
         assert 0<float(r['MHz']) and 0<int(r['ram'])<int(circuits[207][method,route]['ram'])
         assert all(24*5072<=int(r[k])<=24*9846 for k in ('text','negated'))
+    for (seed,d,bits,mode),r in lookup(214,'seed dataset bits mode').items():
+        assert int(r['correct'])==int(r['baseline'])+int(r['hits'])-int(r['lost'])
+        if mode=='frozen':
+            ref = compressed[seed,d,'direct','lut'+bits]
+            assert all(r[k]==ref[k] for k in ('tokens','baseline','hits','lost','correct','taken'))
+    history = lookup(215,'seed dataset context entries confirm')
+    for (seed,d,k,size,confirm),r in history.items():
+        assert r['baseline']==compressed[seed,d,'direct','byte']['baseline']
+        assert int(r['correct'])==int(r['baseline'])+int(r['hits'])-int(r['lost'])
+        assert int(r['bank_hits'])<=int(r['hits'])<=int(r['taken'])<=int(r['matches'])
+        assert int(r['matches'])<=int(history[seed,d,k,size,'0']['matches'])
+    for (d,route),r in lookup(216,'dataset route').items():
+        assert r['ram']=='2' and float(r['MHz'])>0
+        for seed in ('116','117','118'):
+            ref = history[seed,d,'2','256','0']
+            assert r['hits']==ref['matches'] and r['tokens']==ref['tokens']
+    for (mode,route),r in lookup(217,'mode route').items():
+        assert r['tokens']=='95' and int(r['ram'])<=32 and float(r['MHz'])>0
+        assert int(r['cycles'])>=95*3336
+        if mode=='base':
+            assert int(r['cycles'])==95*3336
+    control = lookup(218,'seed dataset mode rule')
+    for (seed,d,mode,rule),r in control.items():
+        orig = control[seed,d,mode,'none']
+        assert int(r['correct'])==int(orig['correct'])+int(r['gained'])-int(r['lost'])
+        if mode=='base' and rule in ('cache','confirm'):
+            ref = history[seed,d,'2','256',str(int(rule=='confirm'))]
+            assert r['correct']==ref['correct'] and r['bank_hits']==ref['bank_hits']
+        if mode=='direct' and rule=='none':
+            assert r['correct']==compressed[seed,d,'direct','lut4']['correct']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

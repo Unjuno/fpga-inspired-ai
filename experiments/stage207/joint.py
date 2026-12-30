@@ -41,8 +41,8 @@ def stalled(m,n):
     return src[:src.index('    if(valid[3] &&')]+'  end\nend\nendmodule\n'
 
 
-def build(path,method,mode='high15_packed',encoder=None):
-    act,proj,qb,mult,qa,z,ids,mask,q,m,index = data(method)
+def build(path,method,mode='high15_packed',encoder=None,vectors=None):
+    act,proj,qb,mult,qa,z,ids,mask,q,m,index = data(method,vectors)
     if encoder is not None:
         qa,decode = encoder(qa)
     words = ordered(index,ids,mask)

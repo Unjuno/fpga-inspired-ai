@@ -11,13 +11,15 @@ from bundle import bundled
 from lane_bench import T,features,targets,read,banks,quantize,inputs,packed,score,place,hexfile
 
 
-def data(method):
+def data(method,vectors=None):
     h,y,test = features()
     ids,mask = targets(y)
     c,index = read(117,128,4,188)
     _,q,s = packed(c,index)
     x = T.cat([doc[1][:1] for doc in test])
     x = T.cat([x,-x,T.zeros_like(x[:1]),T.ones_like(x[:1]),-T.ones_like(x[:1])])
+    if vectors is not None:
+        x = vectors
     _,m,v,_ = inputs(x,q,s)
     z = score(v,index)
     act = (x/(x.abs().amax(1,keepdim=True).clamp_min(1e-12)/127)).round().int()
