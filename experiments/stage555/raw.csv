@@ -1,0 +1,6 @@
+policy,span,pair,seed,cycles,closed,ram
+once,1,BF,156,1258,0,2
+wide16,1,SB,149,1224,10,2
+wide64,16,BS,156,1291,6,2
+tight16,1,SB,150,1310,10,2
+tight64,1,FB,150,1269,7,2

@@ -618,6 +618,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 548 — Retest reversible release at routed clocks](experiments/stage548/)
 - [Stage 549 — Exercise refused offers across recovery edges](experiments/stage549/)
 - [Stage 550 — Verify mapped recovery under backpressure](experiments/stage550/)
+- [Stage 551 — Swap latency regimes halfway through each stream](experiments/stage551/)
+- [Stage 552 — Price phase changes at routed clocks](experiments/stage552/)
+- [Stage 553 — Alternate address regions at five job spans](experiments/stage553/)
+- [Stage 554 — Check release state across long and short phases](experiments/stage554/)
+- [Stage 555 — Replay phase changes after mapping](experiments/stage555/)
 
 ## Findings and limitations
 
