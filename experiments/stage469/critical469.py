@@ -16,7 +16,7 @@ HEADER = 'head mode placement cells regs mhz wires source sink route_ns delay_ns
 
 def critical(job):
     row,m,report = run(job,details=True)
-    path, = [r['path'] for r in report['critical_paths'] if r['from']==r['to']]
+    path, = [r['path'] for r in report['critical_paths'] if r['from']==r['to'] and r['from']!='<async>']
     delay = sum(x['delay'] for x in path)
     assert abs(delay-1000/row[4])<1e-4
     route = sum(x['delay'] for x in path if x['type']=='routing')

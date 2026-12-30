@@ -544,6 +544,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 474 — Lockstep gating under resets and input gaps](experiments/stage474/)
 - [Stage 475 — Retest early enables and delay operand isolation](experiments/stage475/)
 - [Stage 476 — Account for early-enable switching](experiments/stage476/)
+- [Stage 477 — Fold four dot products onto fewer multipliers](experiments/stage477/)
+- [Stage 478 — Stationary accumulator banks versus rotating sums](experiments/stage478/)
+- [Stage 479 — Measure switching caused by accumulator rotation](experiments/stage479/)
+- [Stage 480 — Replay paced and bursty sources through folded RTL](experiments/stage480/)
 
 ## Findings and limitations
 
