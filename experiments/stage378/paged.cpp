@@ -7,7 +7,7 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
                     const int* limits,float* prefix,float* pool,float* y,
                     int* out,float* trace,int* stats) {
     if((page!=4 && page!=8 && page!=16) || budget<32 || budget>256 ||
-       budget%page || layout<0 || layout>6) return -1;
+       budget%page || layout<0 || layout>7) return -1;
     int free_list[64],frames[64][8],address[64][32],nfree=budget/page;
     for(int i=0;i<nfree;++i) free_list[i]=nfree-1-i;
     int len[64],queue[64],count=0,next=0,owned[64]={},slots[8];
@@ -19,6 +19,9 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
         out[32*i]=predict(c,nullptr,nullptr,y+96*i,0,63,banned);
         if(limits[i]>1 && out[32*i]!=stop) queue[count++]=i;
     }
+    // Stage 384 uses the largest declared cap, never a realized stop.
+    // Keep the guarantee valid even when the next owner is longer.
+    const int reserve=layout==7 ? (*std::max_element(limits,limits+64)-2+page)/page : 32/page;
     int ticks=0,blocked=0,peak=0,allocs=0;
     alignas(64) float hidden[8*96],scratch[4*96*24];
     auto access=[&](int,int r,int layer,float* q,const float* rope,int t,float* a){
@@ -50,7 +53,7 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
         for(int h=0;h<active;++h) {
             int b=order[h],r=slots[b],k=len[r]-1;
             if(k%page==0) {
-                if(nfree<1 || (h && nfree<=32/page-owned[oldest])) {
+                if(nfree<1 || (h && nfree<=reserve-owned[oldest])) {
                     if(!h) return -3;
                     ++blocked;
                     continue;

@@ -451,6 +451,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 381 — Split prefix scans and position-parallel attention](experiments/stage381/)
 - [Stage 382 — Measuring the cost of transposing prefix keys](experiments/stage382/)
 - [Stage 383 — Full pipeline crossover on a second prompt set](experiments/stage383/)
+- [Stage 384 — Direct transposed prefill and cap-aware reservation](experiments/stage384/)
+- [Stage 385 — Separating pool size from the progress reserve](experiments/stage385/)
+- [Stage 386 — Reusing one layer of key scratch](experiments/stage386/)
+- [Stage 387 — Combining layer scratch with cap-sized pools](experiments/stage387/)
 
 ## Findings and limitations
 

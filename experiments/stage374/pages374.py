@@ -13,9 +13,10 @@ def traces():
                     yield (stage,r['profile'],r['block']),list(map(int,r['lengths'].split())),int(r['ticks'])
 
 
-def replay(lens,page,budget,policy,observe=None):
+def replay(lens,page,budget,policy,observe=None,*,max_length=32):
     capacity=budget//page
-    full=(31+page-1)//page
+    assert max(lens)<=max_length<=32
+    full=(max_length-1+page-1)//page
     assert capacity>=full
     free=list(reversed(range(capacity)))
     queue=iter(i for i,n in enumerate(lens) if n>1)
