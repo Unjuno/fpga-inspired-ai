@@ -257,6 +257,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 199 — dynamic column ordering](experiments/stage199/)
 - [Stage 200 — streamed early termination RTL](experiments/stage200/)
 - [Stage 201 — pipelined exception multiplier](experiments/stage201/)
+- [Stage 202 — resident exception bank and bounds](experiments/stage202/)
+- [Stage 203 — reuse the scoring multiplier](experiments/stage203/)
+- [Stage 204 — conservative threshold narrowing](experiments/stage204/)
+- [Stage 205 — pack projection and threshold RAM](experiments/stage205/)
 
 ## Findings and limitations
 
