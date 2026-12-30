@@ -5,9 +5,9 @@ import csv
 ROOT = Path(__file__).resolve().parent
 
 
-def report(root,count):
+def report(root,count,windows=319):
     parts = [(root/f'rows_{s}.csv').read_text() for s in (116,117,118)]
-    assert all(len(p.splitlines())==319*count for p in parts)
+    assert all(len(p.splitlines())==windows*count for p in parts)
     path = root/'raw.csv'
     fields = 'tokens correct prefix unique repeat4 longest_run matches uses changes'.split()
     path.write_text('seed,mode,input,window,'+','.join(fields)+'\n'+''.join(parts))
@@ -16,9 +16,9 @@ def report(root,count):
         for row in csv.DictReader(f):
             totals[row['mode']].update({k:int(row[k]) for k in fields})
     for mode,r in totals.items():
-        assert r['tokens']==319*3*32
+        assert r['tokens']==windows*3*32
         print(mode,r['correct'],r['prefix'],r['uses'],r['changes'],
-              *[round(r[k]/957,2) for k in ('unique','repeat4','longest_run')])
+              *[round(r[k]/(windows*3),2) for k in ('unique','repeat4','longest_run')])
 
 
 if __name__=='__main__':

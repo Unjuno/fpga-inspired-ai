@@ -49,8 +49,8 @@ MODES = ['global_freeze','global_self','global_shadow','local_freeze','local_sel
 
 
 @T.no_grad()
-def evaluate(seed,root,modes,factory,*,rank=None):
-    names,truth = corpus()
+def evaluate(seed,root,modes,factory,*,rank=None,dataset=corpus):
+    names,truth = dataset()
     logits = scorer(seed)
     with (root/f'rows_{seed}.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')

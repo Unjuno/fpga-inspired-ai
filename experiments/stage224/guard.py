@@ -56,8 +56,8 @@ def allow(mode,seq,streak,alt):
     return True
 
 
-def corpus():
-    with np.load(ROOT.parent/'stage124/tokens.npz',allow_pickle=False) as archive:
+def corpus(source=ROOT.parent/'stage124'):
+    with np.load(source/'tokens.npz',allow_pickle=False) as archive:
         names = [(k,i) for k in archive.files for i in range(len(archive[k]))]
         truth = T.tensor(np.concatenate([archive[k] for k in archive.files]),dtype=T.long)
     return names,truth

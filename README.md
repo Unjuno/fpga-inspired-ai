@@ -295,6 +295,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 237 — Saturating successor counters in RTL](experiments/stage237/)
 - [Stage 238 — Pair scan on the integrated integer head](experiments/stage238/)
 - [Stage 239 — Selective neural pair comparison](experiments/stage239/)
+- [Stage 240 — Write admission for two successors](experiments/stage240/)
+- [Stage 241 — Delayed write visibility](experiments/stage241/)
+- [Stage 242 — Transfer delayed writes to newer text](experiments/stage242/)
+- [Stage 243 — Paired variation across repository stages](experiments/stage243/)
 
 ## Findings and limitations
 
