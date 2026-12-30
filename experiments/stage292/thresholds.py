@@ -47,7 +47,7 @@ def main(mode):
     verify(ROOT,mode,limits,design(limits))
 
 
-def verify(root,mode,limits,src,order=None,router=route):
+def verify(root,mode,limits,src,order=None,router=route,extra_cycles=0):
     w = len(limits)
     rng = random.Random(292)
     words,expected,flags,answers = [],[],[],[]
@@ -86,19 +86,21 @@ task tick; begin #1 clk=1; #1 clk=0; end endtask
 initial begin
   $readmemh("words",words); $readmemh("expected",expected);
   $readmemh("answers",answers); $readmemh("flags",flags);
-  repeat(2) tick;
+  repeat({2+extra_cycles}) tick;
   for(i=0;i<512;i=i+1) begin
     {{first,ins}}=flags[i];
     for(j=0;j<{w//8};j=j+1) begin
       valid=1; addr=j; last=j=={w//8-1}; p=i*{w//8}+j; x=words[p]; tick;
       if(done!==0 || dut.bits!==expected[p]) $fatal(1,"beat %d",p);
     end
-    valid=0; tick;
+    valid=0;
+    repeat({extra_cycles}) begin tick; if(done!==0) $fatal(1,"early result %d",i); end
+    tick;
     if(done!==1 || (!ins && {{distance,age}}!==answers[i])) $fatal(1,"query %d",i);
   end
 end endmodule"""
         simulate(path,src,tb)
-        router(path,root,mode,'top',[len(expected),flags.count(0),w//8+1])
+        router(path,root,mode,'top',[len(expected),flags.count(0),w//8+1+extra_cycles])
 
 
 if __name__=='__main__':

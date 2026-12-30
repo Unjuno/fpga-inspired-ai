@@ -20,12 +20,12 @@ def sample():
     return {i:rows[int(i)] for i in ids}
 
 
-def router(path,root,mode,top,fields):
+def router(path,root,mode,top,fields,extra=None,seeds=(1,2,3)):
     script = f'read_verilog design.v; synth_ice40 -top {top} -json net.json'
     subprocess.run(['yowasp-yosys','-q','-p',script],cwd=path,check=True)
     with (root/f'rows_{mode}.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
-        for seed in (1,2,3):
+        for seed in seeds:
             args = ['yowasp-nextpnr-ice40','--hx8k','--package','ct256','--json','net.json',
                     '--report','report.json','--seed',str(seed),'--freq','50','--timing-allow-fail',
                     '--pcf-allow-unconstrained','--write','routed.json']
@@ -43,7 +43,8 @@ def router(path,root,mode,top,fields):
             util = report['utilization']
             mhz, = report['fmax'].values()
             out.writerow([mode,seed,util['ICESTORM_LC']['used'],util['ICESTORM_RAM']['used'],
-                          mhz['achieved'],*fields,len(wires)])
+                          mhz['achieved'],*fields,len(wires),
+                          *(extra(report) if extra else [])])
             f.flush()
 
 

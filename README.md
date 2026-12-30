@@ -401,6 +401,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 331 — Expanded calibration frontier](experiments/stage331/)
 - [Stage 332 — Route the expanded frontier](experiments/stage332/)
 - [Stage 333 — Expanded frontier on the same documents](experiments/stage333/)
+- [Stage 334 — Critical paths in nearest-tag arbitration](experiments/stage334/)
+- [Stage 335 — Register cuts and query latency](experiments/stage335/)
+- [Stage 336 — Age-free comparisons and speculative selection](experiments/stage336/)
+- [Stage 337 — Overlapped tag transactions](experiments/stage337/)
+- [Stage 338 — Timing transfer across placements](experiments/stage338/)
+- [Stage 339 — Formal rank equivalence](experiments/stage339/)
 
 ## Findings and limitations
 
