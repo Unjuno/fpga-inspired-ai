@@ -1,0 +1,7 @@
+# Stage 574 — Store suffix probabilities as a scaled prior plus overrides
+
+Source `../stage34/env.sh` from each Stage 574–578 directory. Run `python sparse574.py` with g++, NumPy and PyTorch. Use the Stage 562 training split and Stage 568 gates. At each interpolation step a suffix with N observations and D successors multiplies the previous distribution by D/(N+D), then contributes observed counts divided by N+D. Store the product of scales and absolute FP64 values for the union of all observed successor IDs along the suffix chain. Construct one transient full row at a time. Keep exact peak, runner-up probability and winning ID for later decisions.
+
+At inference the longest matching suffix selects a row. A C++ kernel scales the shared unigram vector then overwrites sorted exceptions. Numeric arrays occupy 25452648 bytes (24.27 MiB) for 27865 rows and 2421020 overrides, 79.0% below Stage 572. This includes metadata, 32-bit offsets, 16-bit IDs and FP64 values. It excludes the Python index, training dictionary, network and working buffers.
+
+Domain 0 compares all rows, including first and second order statistics, against Stage 569. Domains 329 and 364 compare count gate weights at levels 564/2 and 565/8. All winners and gate weights agree. The largest absolute probability difference is 1.39e−17 due to regrouping multiplication and division. The representation is numerically close, without a bitwise guarantee.

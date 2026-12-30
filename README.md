@@ -644,6 +644,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 571 — Verify suffix lookup and writable output isolation](experiments/stage571/)
 - [Stage 572 — Share equal columns for unobserved successors](experiments/stage572/)
 - [Stage 573 — Include column expansion in selective inference timing](experiments/stage573/)
+- [Stage 574 — Store suffix probabilities as a scaled prior plus overrides](experiments/stage574/)
+- [Stage 575 — Return full probabilities from sparse count storage](experiments/stage575/)
+- [Stage 576 — Certify a winning token before running the neural expert](experiments/stage576/)
+- [Stage 577 — Rotate expanded, streamed and margin-based top-one inference](experiments/stage577/)
+- [Stage 578 — Stress the margin with a maximal rival vote](experiments/stage578/)
 
 ## Findings and limitations
 
