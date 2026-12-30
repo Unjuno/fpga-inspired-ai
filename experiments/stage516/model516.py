@@ -11,7 +11,7 @@ POLICIES = ('strict','bypass','round','empty')
 
 
 def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,block_override=None,
-        release_after=None):
+        release_after=None,arm='reset'):
     assert depth in DEPTHS and policy in POLICIES
     rng = np.random.default_rng(seed)
     n = 256
@@ -40,6 +40,8 @@ def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,bloc
     writing = [False,False]
     priority = 0
     locked = None
+    assert arm in ('reset','response','pop')
+    armed = arm=='reset'
     drought = released = 0
     if release_after is not None:
         assert release_after>0 and limit is not None and policy=='bypass'
@@ -104,11 +106,13 @@ def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,bloc
                 due[t+8] = (taken[selected]//4-1)*2+selected
                 turn = 1-selected
         assert all(0<=sent[i]-taken[i]<=size for i in (0,1))
-        if release_after is not None and not released:
+        if armed and release_after is not None and not released:
             drought = 0 if valid else drought+1
             if drought==release_after:
                 released = t+1
                 limit = None
+        if (arm=='response' and response) or (arm=='pop' and pop):
+            armed = True
         t += 1
     for i in (0,1):
         assert [j for j in order if j%2==i]==list(range(i,64,2))

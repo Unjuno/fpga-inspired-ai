@@ -608,6 +608,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 538 — Check the release edge in RTL](experiments/stage538/)
 - [Stage 539 — Check adaptive arbitration after mapping](experiments/stage539/)
 - [Stage 540 — Separate the timeout decision from clock variation](experiments/stage540/)
+- [Stage 541 — Arm the timeout after a reply or a compute pop](experiments/stage541/)
+- [Stage 542 — Route four startup guards](experiments/stage542/)
+- [Stage 543 — Recheck startup guards at placement clocks](experiments/stage543/)
+- [Stage 544 — Check guard and release edges in RTL](experiments/stage544/)
+- [Stage 545 — Replay delayed first heads after mapping](experiments/stage545/)
 
 ## Findings and limitations
 
