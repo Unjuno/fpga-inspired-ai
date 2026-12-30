@@ -279,6 +279,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 221 — two-way FIFO tiers in RTL](experiments/stage221/)
 - [Stage 222 — two-tier head bypass](experiments/stage222/)
 - [Stage 223 — self-fed greedy rollout](experiments/stage223/)
+- [Stage 224 — cache streak and repetition guards](experiments/stage224/)
+- [Stage 225 — two-hit cap RTL](experiments/stage225/)
+- [Stage 226 — veto repeated outputs on both paths](experiments/stage226/)
+- [Stage 227 — recent trigram filter RTL](experiments/stage227/)
+- [Stage 228 — paired rollout analysis by window and source](experiments/stage228/)
 
 ## Findings and limitations
 

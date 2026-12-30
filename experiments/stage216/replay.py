@@ -26,7 +26,7 @@ def independent(seq):
     return out
 
 
-def main(root=ROOT,lookup=None,clear=256,latency=3):
+def main(root=ROOT,lookup=None,clear=256,latency=3,source=None):
     _,_,test = features()
     checks = []
     for dataset,_,t in datasets(test):
@@ -58,7 +58,7 @@ initial begin
     if(hit!==(alt[i]!=4095) || (hit && suggestion!==alt[i])) $fatal(1,"cache %d",i);
   end
 end endmodule"""
-            simulate(path,(root/'cache.v').read_text(),tb)
+            simulate(path,source or (root/'cache.v').read_text(),tb)
             checks.append((dataset,len(t),int((alt>=0).sum())))
             if dataset=='stage124':
                 route(path,root,'cache','cache',[])
