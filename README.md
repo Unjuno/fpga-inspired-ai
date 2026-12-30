@@ -414,6 +414,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 344 — Native fused integer head](experiments/stage344/)
 - [Stage 345 — Share the quantized activation](experiments/stage345/)
 - [Stage 346 — Differential native replay](experiments/stage346/)
+- [Stage 347 — Output tiles for incremental Transformer A](experiments/stage347/)
+- [Stage 348 — Paired rollout timing by output tile](experiments/stage348/)
+- [Stage 349 — Tiled trajectory replay](experiments/stage349/)
+- [Stage 350 — Fuse activation projection and scoring](experiments/stage350/)
+- [Stage 351 — Fused trajectory verification](experiments/stage351/)
+- [Stage 352 — Paired holdout rollout benchmark](experiments/stage352/)
 
 ## Findings and limitations
 

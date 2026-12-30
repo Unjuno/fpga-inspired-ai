@@ -24,7 +24,7 @@ def build(folder):
     return api
 
 
-def decode(api,model,q,s,arrays,batch,mode,path,shared=False):
+def decode(api,model,q,s,arrays,batch,mode,path,shared=False,stepper=backbone):
     caches = model.caches(1,96)
     seq = batch[:,:64]
     ptrs = [a.data_ptr() for a in arrays]
@@ -38,7 +38,7 @@ def decode(api,model,q,s,arrays,batch,mode,path,shared=False):
     start = perf_counter_ns()
     try:
         for t in range(32):
-            hidden = backbone(model,seq,caches)
+            hidden = stepper(model,seq,caches)
             a = perf_counter_ns()
             if shared:
                 x = cluster.quantize(hidden).contiguous()
