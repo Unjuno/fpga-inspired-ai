@@ -62,12 +62,13 @@ class Net(nn.Module):
         return self.out(self.features(x))
 
 
-def train(job,steps=400,builder=Net):
+def train(job,steps=400,builder=Net,trainset=None):
     seed,split,kind,mode = job
     assert T.get_num_threads()==1
     T.manual_seed(seed)
     net = builder(split,kind,mode)
-    trainset = data(352)
+    if trainset is None:
+        trainset = data(352)
     rng = T.Generator().manual_seed(seed+500)
     opt = T.optim.AdamW(net.parameters(),lr=.025,weight_decay=.01)
     for _ in range(steps):

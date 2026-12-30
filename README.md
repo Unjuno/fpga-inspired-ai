@@ -632,6 +632,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 559 — Verify the two-level lookup and measure thresholding loss](experiments/stage559/)
 - [Stage 560 — Audit exact context reuse and a count baseline](experiments/stage560/)
 - [Stage 561 — Combine interpolated counts and learned tables](experiments/stage561/)
+- [Stage 562 — Calibrate a token expert mixer on separate documents](experiments/stage562/)
+- [Stage 563 — Train a four-input selector for each context](experiments/stage563/)
+- [Stage 564 — Quantize mixture weights to dyadic grids](experiments/stage564/)
+- [Stage 565 — Override the mixer on confident count predictions](experiments/stage565/)
+- [Stage 566 — Map calibrated selectors to iCE40 LUTs](experiments/stage566/)
+- [Stage 567 — Execute selected neural rows on CPU](experiments/stage567/)
 
 ## Findings and limitations
 
