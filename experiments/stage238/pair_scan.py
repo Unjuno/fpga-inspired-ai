@@ -11,7 +11,7 @@ from hybrid import T,features,read,packed,inputs,score,unique,program,connected,
 from dual import trace
 
 
-def head(path,q,m,codes,inv):
+def head(path,q,m,codes,inv,*,model_only=False):
     words = program(codes,inv)
     hexfile(path,'program.hex',T.tensor(words),13)
     base = connected(path,q,m,words)
@@ -51,6 +51,8 @@ wire [13:0] length = two ? 16 : 2944;
   id_word <= {1'b1,pc[3] ? older : recent};''')
     base = base.replace('pc<2944','pc<length').replace('pc==2943','pc==length-1')
     base = base.replace('score==peak && id3<winner','score==peak && !two && id3<winner')
+    if model_only:
+        return base
     return base+(ROOT.parent/'stage237/dual.v').read_text()+(ROOT/'wrapper.v').read_text()
 
 

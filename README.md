@@ -304,6 +304,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 246 — Two-clock prompt lookup with valid bits](experiments/stage246/)
 - [Stage 247 — Serial clearing of prompt RAM](experiments/stage247/)
 - [Stage 248 — Projected scan cost on greedy histories](experiments/stage248/)
+- [Stage 249 — Greedy feedback through the integrated head](experiments/stage249/)
+- [Stage 250 — Bit-parallel prompt matching](experiments/stage250/)
 
 ## Findings and limitations
 
