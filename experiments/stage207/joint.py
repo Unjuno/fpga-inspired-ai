@@ -41,8 +41,10 @@ def stalled(m,n):
     return src[:src.index('    if(valid[3] &&')]+'  end\nend\nendmodule\n'
 
 
-def build(path,method,mode='high15_packed'):
+def build(path,method,mode='high15_packed',encoder=None):
     act,proj,qb,mult,qa,z,ids,mask,q,m,index = data(method)
+    if encoder is not None:
+        qa,decode = encoder(qa)
     words = ordered(index,ids,mask)
     hexfile(path,'program.hex',T.tensor(words),13)
     src = project(path,act,proj,qb,mult)
@@ -53,6 +55,8 @@ def build(path,method,mode='high15_packed'):
         bank = full_bank(path,qa,'full')
     else:
         bank = bundled(path,qa,mode)
+    if encoder is not None:
+        bank = decode(path,bank)
     src += bank.replace('module top','module bank')
     src += (ROOT/'joint.v').read_text()
     gap = z[:,ids]-z[:,~mask].amax(1,keepdim=True)

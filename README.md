@@ -265,6 +265,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 207 — combined integer head with backpressure](experiments/stage207/)
 - [Stage 208 — exhaustive combined reference](experiments/stage208/)
 - [Stage 209 — combined latency distributions](experiments/stage209/)
+- [Stage 210 — narrow coefficient codes](experiments/stage210/)
+- [Stage 211 — integrated LUT decoder RTL](experiments/stage211/)
+- [Stage 212 — correlation-aware code selection](experiments/stage212/)
+- [Stage 213 — winner-based exception gating](experiments/stage213/)
 
 ## Findings and limitations
 

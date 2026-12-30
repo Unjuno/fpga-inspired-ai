@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -633,6 +633,27 @@ def main():
                 assert sum(int(r[field]) for r in bins)==int(ref[field])
             assert sum(int(r['baseline']) for r in bins)==sum(int(r['correct']) for r in data[189]
                 if (r['seed'],r['dataset'],r['budget'],r['factor'])==('117',dataset,'128','4'))
+    compressed = lookup(210,'seed dataset method policy')
+    for stage in (210,212,213):
+        for key,r in lookup(stage,'seed dataset method '+('percent' if stage==213 else 'policy')).items():
+            seed,d,method,variant = key
+            ref = reference[seed,method,d,'natural','1']
+            assert int(r['correct'])==int(r['baseline'])+int(r['hits'])-int(r['lost'])
+            assert int(r['hits'])+int(r['lost'])<=int(r['taken'])<=int(r.get('calls',r['tokens']))
+            assert r['tokens']==ref['tokens'] and r['baseline']==compressed[seed,d,method,'byte']['baseline']
+            if variant=='byte':
+                assert r['taken']==ref['flips'] and int(r['flips'])==0
+                assert r['hits']==ref['hits'] and r['correct']==ref['correct']
+            if stage==212:
+                assert 0<=float(r['ratio'])<=1
+            if stage==213 and variant=='100':
+                assert r['calls']==r['tokens']
+                for col in ('taken','hits','lost','correct'):
+                    assert r[col]==compressed[seed,d,method,'lut4'][col]
+    for (method,route,policy),r in lookup(211,'method route policy').items():
+        assert r['vectors']=='51' and int(r['tie'])==9846
+        assert 0<float(r['MHz']) and 0<int(r['ram'])<int(circuits[207][method,route]['ram'])
+        assert all(24*5072<=int(r[k])<=24*9846 for k in ('text','negated'))
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
