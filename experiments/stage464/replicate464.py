@@ -27,23 +27,29 @@ def split(sinks,placed,mode):
     return sorted(sinks,key=lambda k:(coords[k][axis],coords[k][1-axis],k))[:(len(sinks)+1)//2]
 
 
-def replicate(design,placed,mode):
+def replicate(design,placed,mode,targets=None,operand="b"):
     net = deepcopy(design)
     n = net['modules']['head']
     cells = n['cells']
     new = max(b for c in cells.values() for bits in c['connections'].values()
               for b in bits if isinstance(b,int))+1
     copies = {}
-    for lane in range(4):
-        for bit,b in enumerate(n['netnames'][f'mac.lane[{lane}].b']['bits']):
-            if mode!='all' and bit not in (2,5):
+    for lane in ([-1] if operand=='bus' else range(4)):
+        signal = 'bus' if lane==-1 else f'mac.lane[{lane}].{operand}'
+        for bit,b in enumerate(n['netnames'][signal]['bits']):
+            if targets is not None:
+                if (lane,bit) not in targets:
+                    continue
+            elif mode!='all' and bit not in (2,5):
                 continue
             driver, = [c for c in cells.values() if c['connections'].get('Q')==[b]]
             assert driver['type']=='SB_DFFESR'
             sinks = [(k,p) for k,c in cells.items() for p,v in c['connections'].items()
                      if b in v and c['port_directions'][p]=='input']
-            assert all(cells[k]['type']=='SB_LUT4' for k,p in sinks)
-            name = f'copy_{lane}_{bit}'
+            if operand=='bus':
+                sinks = [(k,p) for k,p in sinks if cells[k]['type']=='SB_LUT4']
+            assert sinks and all(cells[k]['type']=='SB_LUT4' for k,p in sinks)
+            name = f'copy_{lane}_{bit}' if lane>=0 else f'copy_bus_{bit}'
             cells[name] = deepcopy(driver)
             cells[name]['connections']['Q'] = [new]
             n['netnames'][name] = dict(hide_name=0,bits=[new],attributes={})
@@ -68,7 +74,7 @@ def replicate(design,placed,mode):
     return net
 
 
-def run(job):
+def run(job,details=False):
     design,seed,mode = job
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
@@ -85,6 +91,8 @@ def run(job):
                     if (s:=n['attributes'].get('ROUTING','')).strip())
         regs = sum(int(c['parameters']['DFF_ENABLE'],2) for c in m['cells'].values()
                    if c['type']=='ICESTORM_LC')
+        if details:
+            return (mode,seed,cells,regs,mhz,wires),m,report
         return (mode,seed,cells,regs,mhz,wires),m if mode=='base' and seed==1 else None
 
 

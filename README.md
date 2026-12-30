@@ -536,6 +536,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 466 — Transfer a fixed spatial split to fresh placements](experiments/stage466/)
 - [Stage 467 — Retrospective selection of register replication](experiments/stage467/)
 - [Stage 468 — Fresh placement test of the replication rule](experiments/stage468/)
+- [Stage 469 — Clone the critical launch register](experiments/stage469/)
+- [Stage 470 — Register signed multiplier partial products](experiments/stage470/)
+- [Stage 471 — Exhaustive operand pairs and pipeline bubbles](experiments/stage471/)
+- [Stage 472 — Register the parity decoder after splitting multiplication](experiments/stage472/)
 
 ## Findings and limitations
 
