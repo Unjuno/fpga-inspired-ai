@@ -506,6 +506,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 436 — Mapping active masks to source lanes in RTL](experiments/stage436/)
 - [Stage 437 — Choosing a kernel before observing any generated token](experiments/stage437/)
 - [Stage 438 — Routing a registered consumer of the lane map](experiments/stage438/)
+- [Stage 439 — Zero masks in the integer output projection](experiments/stage439/)
+- [Stage 440 — Autoregressive amplification of approximate head errors](experiments/stage440/)
+- [Stage 441 — Cost of broadcast skips and weight masking](experiments/stage441/)
+- [Stage 442 — Certifying a winner after skipping small inputs](experiments/stage442/)
+- [Stage 443 — Native certification with exact fallback](experiments/stage443/)
+- [Stage 444 — Exact fallback in free-running decoding](experiments/stage444/)
 
 ## Findings and limitations
 
