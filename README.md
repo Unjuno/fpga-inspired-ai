@@ -477,6 +477,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 407 — Pipelined decisions with delayed feedback](experiments/stage407/)
 - [Stage 408 — Transferring time formats to other workloads](experiments/stage408/)
 - [Stage 409 — Looking past busy history contexts](experiments/stage409/)
+- [Stage 410 — Streaming lookahead queue with context interlocks](experiments/stage410/)
+- [Stage 411 — Timing and area of the compacting window](experiments/stage411/)
+- [Stage 412 — Queue and 14-bit dispatch controller together](experiments/stage412/)
+- [Stage 413 — From issue cycles to estimated wall time](experiments/stage413/)
+- [Stage 414 — Predecoding each queued context](experiments/stage414/)
 
 ## Findings and limitations
 
