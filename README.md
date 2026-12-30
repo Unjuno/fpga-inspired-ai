@@ -468,6 +468,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 398 — Testing adaptive dispatch on separate prompts](experiments/stage398/)
 - [Stage 399 — Sensitivity to charging for CPU time](experiments/stage399/)
 - [Stage 400 — Stallable dispatch selector on iCE40](experiments/stage400/)
+- [Stage 401 — Learning worker counts under shifting CPU availability](experiments/stage401/)
+- [Stage 402 — Exploration period and feedback smoothing replay](experiments/stage402/)
+- [Stage 403 — Fixed-point history controller and timing failure](experiments/stage403/)
+- [Stage 404 — Transferring history between affinity schedules](experiments/stage404/)
+- [Stage 405 — Replicating the update logic across context banks](experiments/stage405/)
 
 ## Findings and limitations
 
