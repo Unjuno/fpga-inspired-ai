@@ -460,6 +460,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 390 — Resident memory high-water marks for KV policies](experiments/stage390/)
 - [Stage 391 — Prefill microbatch size and peak RSS](experiments/stage391/)
 - [Stage 392 — Warm timing and numerical checks for prefill widths](experiments/stage392/)
+- [Stage 393 — Double-buffered prefill and chunk-local refill](experiments/stage393/)
+- [Stage 394 — When overlap pays for a group boundary](experiments/stage394/)
+- [Stage 395 — Cap ordering across double-buffer boundaries](experiments/stage395/)
+- [Stage 396 — Removing barriers between independent decoders](experiments/stage396/)
 
 ## Findings and limitations
 

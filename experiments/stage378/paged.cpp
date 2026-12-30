@@ -1,19 +1,19 @@
 #include "../stage370/refill.cpp"
 #include "prefix.h"
 
-// Exactly 64 requests, eight lanes. Layout zero keeps the same issue
+// 8 to 64 requests, eight lanes. Layout zero keeps the same issue
 // schedule and allocation bookkeeping but uses the dense attention path.
-extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
+extern "C" int paged_chunk(const Config* c,int n,int page,int budget,int layout,int stop,
                     const int* limits,float* prefix,float* pool,float* y,
                     int* out,float* trace,int* stats) {
-    if((page!=4 && page!=8 && page!=16) || budget<32 || budget>256 ||
+    if(n<8 || n>64 || (page!=4 && page!=8 && page!=16) || budget<32 || budget>256 ||
        budget%page || layout<0 || layout>8) return -1;
     int free_list[64],frames[64][8],address[64][32],nfree=budget/page;
     for(int i=0;i<nfree;++i) free_list[i]=nfree-1-i;
     int len[64],queue[64],count=0,next=0,owned[64]={},slots[8];
     std::fill_n(slots,8,64);
     uint8_t banned[2048]={};
-    for(int i=0;i<64;++i) {
+    for(int i=0;i<n;++i) {
         if(limits[i]<1 || limits[i]>32) return -2;
         len[i]=1;
         out[32*i]=predict(c,nullptr,nullptr,y+96*i,0,63,banned);
@@ -21,12 +21,12 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
     }
     // Stage 384 uses the largest declared cap, never a realized stop.
     // Keep the guarantee valid even when the next owner is longer.
-    int reserve=layout==7 ? (*std::max_element(limits,limits+64)-2+page)/page : 32/page;
+    int reserve=layout==7 ? (*std::max_element(limits,limits+n)-2+page)/page : 32/page;
     // Stage 388. Every live set is a subset of at most eight requests.
     if(layout==8) {
         int pages[64],bound=0;
-        for(int i=0;i<64;++i) pages[i]=(limits[i]+page-2)/page;
-        std::partial_sort(pages,pages+8,pages+64,[](int a,int b){return a>b;});
+        for(int i=0;i<n;++i) pages[i]=(limits[i]+page-2)/page;
+        std::partial_sort(pages,pages+8,pages+n,[](int a,int b){return a>b;});
         for(int i=0;i<8;++i) bound+=pages[i];
         if(bound>nfree) return -5;
         reserve=0;
@@ -96,4 +96,10 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
     }
     stats[0]=blocked; stats[1]=peak; stats[2]=allocs;
     return nfree==budget/page ? ticks : -4;
+}
+
+extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
+                    const int* limits,float* prefix,float* pool,float* y,
+                    int* out,float* trace,int* stats) {
+    return paged_chunk(c,64,page,budget,layout,stop,limits,prefix,pool,y,out,trace,stats);
 }
