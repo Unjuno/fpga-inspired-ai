@@ -243,6 +243,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 185 — train within prefix budgets](experiments/stage185/)
 - [Stage 186 — routed budget sweep](experiments/stage186/)
 - [Stage 187 — small dictionaries and rare targets](experiments/stage187/)
+- [Stage 188 — frequency-weighted training](experiments/stage188/)
+- [Stage 189 — integer accuracy and rare recall](experiments/stage189/)
+- [Stage 190 — coverage by frequency band](experiments/stage190/)
+- [Stage 191 — balance prefix loads](experiments/stage191/)
 
 ## Findings and limitations
 

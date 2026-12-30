@@ -1,7 +1,7 @@
 # Stage 186 — Route the constrained heads
 
 Run `source ../stage34/env.sh` with Stage 184 tools, then
-`for b in 128 256 512; do python route.py "$b"; done`
+`for b in 128 256 512; do python budget_route.py "$b"; done`
 and `python collect_routes.py`. Use the Stage 185 hot heads for seed
 117. Stage 184 checks every signed integer score, ID, winner and
 completion cycle on 27 vectors per design. All passed.

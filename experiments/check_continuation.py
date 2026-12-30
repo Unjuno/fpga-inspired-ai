@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -495,6 +495,42 @@ def main():
     for r in data[186]:
         assert int(r['cycles'])==2440+7*sizes[r['seed'],r['budget'],'hot']
         assert int(r['vectors'])==27 and 0<int(r['ram'])<=32 and float(r['MHz'])>0
+    for seed in (116,117,118):
+        assert (root/f'stage185/{seed}_128_hot.bin').read_bytes()==(root/f'stage188/{seed}_128_1.bin').read_bytes()
+    heads = lookup(185,'seed budget policy dataset input')
+    small = lookup(187,'seed budget policy dataset input')
+    weighted = lookup(188,'seed budget factor dataset input')
+    for stage in (188,189):
+        for key,r in lookup(stage,'seed budget factor dataset input').items():
+            seed,b,f,d,k = key
+            control = small[seed,'64','hot',d,k]
+            assert all(control[col]==r[col] for col in ('tokens','rare'))
+            assert int(r['rare_hits'])<=min(int(r[col]) for col in ('rare','rare_predictions','correct'))
+            if stage==188 and f=='1':
+                ref = control if b=='64' else heads[seed,b,'hot',d,k]
+                assert r['correct']==ref['correct'] and r['nll']==ref['nll']
+            if stage==189:
+                ref = weighted[key] if b=='128' else heads[seed,b,'hot',d,k]
+                assert r['classes']==ref['classes']
+                assert abs(int(r['correct'])-int(ref['correct']))<=int(r['flips'])<=int(r['tokens'])
+    bands = lookup(190,'seed factor dataset precision band')
+    labels = ('top64','private','shared_seen','unseen')
+    for seed,f,d,prec,label in bands:
+        if label!='top64':
+            continue
+        stats = [bands[seed,f,d,prec,k] for k in labels]
+        refs = [r for r in data[188 if prec=='fp32' else 189]
+                if (r['seed'],r['factor'],r['dataset'],r['budget'])==(seed,f,d,'128')]
+        assert sum(int(r['ids']) for r in stats)==2048
+        for k,col in [('hits','correct'),('predictions','tokens'),('tokens','tokens')]:
+            assert sum(int(r[k]) for r in stats)==sum(int(r[col]) for r in refs)
+        assert sum(int(r['hits']) for r in stats[1:])==sum(int(r['rare_hits']) for r in refs)
+    for (seed,policy,d,k),r in lookup(191,'seed policy dataset input').items():
+        assert sum(int(r[label]) for label in labels)==int(r['correct'])
+        ref = weighted[seed,'128','4',d,k]
+        assert r['tokens']==ref['tokens'] and int(r['classes'])<=128
+        if policy=='private':
+            assert r['correct']==ref['correct'] and r['nll']==ref['nll']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

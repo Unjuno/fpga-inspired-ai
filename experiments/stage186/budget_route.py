@@ -13,8 +13,8 @@ from split import unique,packed
 from generalize import decode
 
 
-def read(seed,budget,policy):
-    buf = (ROOT.parent/f'stage185/{seed}_{budget}_{policy}.bin').read_bytes()
+def read(seed,budget,policy,stage=185):
+    buf = (ROOT.parent/f'stage{stage}/{seed}_{budget}_{policy}.bin').read_bytes()
     assert len(buf)==27648
     c = T.from_numpy(np.frombuffer(buf[:6144],dtype='<f4').copy()).reshape(24,16,4)
     x = T.arange(2048)
