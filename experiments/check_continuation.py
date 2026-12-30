@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -478,6 +478,23 @@ def main():
         assert int(r['vectors'])==27 and int(r['ram'])<=32
     lookup(183,'lanes route')
     lookup(184,'seed route')
+    baseline = lookup(177,'seed dataset input')
+    sizes = {}
+    for stage in (185,187):
+        lookup(stage,'seed budget policy dataset input')
+        for r in data[stage]:
+            assert r['tokens']==baseline[r['seed'],r['dataset'],r['input']]['tokens']
+            n = int(r['classes'])
+            assert 1<=n<=int(r['budget'])
+            assert sizes.setdefault((r['seed'],r['budget'],r['policy']),n)==n
+            if stage==185:
+                assert int(r['words'])==7*n+2048
+            else:
+                assert 0<=int(r['rare_hits'])<=min(int(r[k]) for k in ('rare','rare_predictions','correct'))
+    lookup(186,'budget route')
+    for r in data[186]:
+        assert int(r['cycles'])==2440+7*sizes[r['seed'],r['budget'],'hot']
+        assert int(r['vectors'])==27 and 0<int(r['ram'])<=32 and float(r['MHz'])>0
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

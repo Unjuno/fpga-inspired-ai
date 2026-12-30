@@ -240,6 +240,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 182 — partial ROM spill](experiments/stage182/)
 - [Stage 183 — product generator folding](experiments/stage183/)
 - [Stage 184 — integrated integer head](experiments/stage184/)
+- [Stage 185 — train within prefix budgets](experiments/stage185/)
+- [Stage 186 — routed budget sweep](experiments/stage186/)
+- [Stage 187 — small dictionaries and rare targets](experiments/stage187/)
 
 ## Findings and limitations
 
