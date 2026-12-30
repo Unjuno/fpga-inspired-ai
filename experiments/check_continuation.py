@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18,57870,30,46296,39,15,34470,24,24]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18,57870,30,46296,39,15,34470,24,24,34470,30,36,36,41364]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -1066,7 +1066,7 @@ def main():
     fields = 'seed mode input window policy'
     previous = lookup(291,fields)
     sliced = lookup(293,fields)
-    for stage in (293,295,298):
+    for stage in (293,295,298,301,305):
         for key,r in lookup(stage,fields).items():
             p = key[-1]
             assert r['bounds']==r['tries']=='31' and r['rescued']=='0'
@@ -1088,7 +1088,7 @@ def main():
         if p not in ('identity','ordered'):
             cuts = [r['cut'] for r in group]
             assert cuts==cuts[:8]*4
-    for stage in (294,296,297,299):
+    for stage in (294,296,297,299,302,303,304):
         for (mode,route),r in lookup(stage,'mode route').items():
             assert (r['beats'],r['queries'],r['cycles'],r['ram'])==('2048','403','5','0')
             assert float(r['MHz'])>0 and int(r['cells'])>0
@@ -1099,6 +1099,40 @@ def main():
         delta = scale*(total('floor4')-total(control))/36768
         assert abs(delta-float(r['delta']))<1e-10
         assert float(r['lo'])<=delta<=float(r['hi']) and 0<=int(r['positive_stages'])<=12
+    with (root/'stage301/layout.csv').open() as f:
+        mixed = list(csv.DictReader(f))
+    assert len(mixed)==320
+    levels = {}
+    for p in {r['policy'] for r in data[301]}:
+        group = [r for r in mixed if r['policy']==p]
+        assert [int(r['channel']) for r in group]==list(range(0,96,3))
+        widths = [int(r['width']) for r in group]
+        assert sorted(widths)==([3]*32 if p.endswith('3') else [2]*16+[4]*16)
+        if p.endswith('lane'):
+            assert widths==widths[:8]*4
+        levels[p] = [int(r['cut']) for r in group]
+        assert all(-128<=c<128 and c%(1<<(8-w))==0 for w,c in zip(widths,levels[p]))
+    assert set(levels)=={r['mode'] for r in data[302]}
+    with (root/'stage291/medians.csv').open() as f:
+        levels['exact'] = [int(r['threshold']) for r in csv.DictReader(f)][::3]
+    levels['floor4'] = [v//16*16 for v in levels['exact']]
+    with (root/'stage303/layout.csv').open() as f:
+        packing = list(csv.DictReader(f))
+    assert len(packing)==384
+    assert lookup(303,'mode route').keys()==lookup(304,'mode route').keys()
+    for m in {r['mode'] for r in data[303]}:
+        group = [r for r in packing if r['mode']==m]
+        assert [int(r['beat'])*8+int(r['lane']) for r in group]==list(range(32))
+        assert sorted(int(r['channel']) for r in group)==list(range(0,96,3))
+        for r in group:
+            j = int(r['channel'])//3
+            assert j//8==int(r['beat']) and int(r['cut'])==levels[m.split('_')[0]][j]
+    for stage,n in ((301,10),(305,12)):
+        expected = {tuple(r[k] for k in fields.split()[:-1]) for r in data[298]}
+        coverage = {}
+        for r in data[stage]:
+            coverage.setdefault(r['policy'],set()).add(tuple(r[k] for k in fields.split()[:-1]))
+        assert len(coverage)==n and all(keys==expected for keys in coverage.values())
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

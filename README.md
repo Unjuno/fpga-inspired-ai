@@ -368,6 +368,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 298 — Frozen threshold transfer](experiments/stage298/)
 - [Stage 299 — Factoring rounded thresholds](experiments/stage299/)
 - [Stage 300 — Paired source bootstrap](experiments/stage300/)
+- [Stage 301 — Mixed precision at 96 nominal bits](experiments/stage301/)
+- [Stage 302 — Pairwise LUT cost of mixed precision](experiments/stage302/)
+- [Stage 303 — Beat-local constant packing](experiments/stage303/)
+- [Stage 304 — Charging the byte permutation](experiments/stage304/)
+- [Stage 305 — Random allocation sensitivity](experiments/stage305/)
 
 ## Findings and limitations
 

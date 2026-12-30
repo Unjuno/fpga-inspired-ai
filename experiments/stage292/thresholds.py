@@ -47,7 +47,7 @@ def main(mode):
     verify(ROOT,mode,limits,design(limits))
 
 
-def verify(root,mode,limits,src):
+def verify(root,mode,limits,src,order=None):
     w = len(limits)
     rng = random.Random(292)
     words,expected,flags,answers = [],[],[],[]
@@ -56,7 +56,8 @@ def verify(root,mode,limits,src):
         if t%64==0:
             stored = []
         row = [t-128]*w if t<256 else [rng.randrange(-128,128) for _ in range(w)]
-        tag = [int(x>=cut) for x,cut in zip(row,limits)]
+        ordered = row if order is None else [row[i] for i in order]
+        tag = [int(x>=cut) for x,cut in zip(ordered,limits)]
         if t%64==0 or t%5==0:
             stored = [tag]+stored[:3]
             flags.append(3 if t%64==0 else 1)
