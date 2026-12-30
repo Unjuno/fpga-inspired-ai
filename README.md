@@ -437,6 +437,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 367 — Backpressured batch grant RTL](experiments/stage367/)
 - [Stage 368 — Grant controller safety proofs](experiments/stage368/)
 - [Stage 369 — Switching width under changing arrivals](experiments/stage369/)
+- [Stage 370 — Independent KV banks for variable-length lanes](experiments/stage370/)
+- [Stage 371 — Refill under known output budgets](experiments/stage371/)
+- [Stage 372 — Token-triggered termination and oracle ordering](experiments/stage372/)
+- [Stage 373 — Bounding the in-order retirement window](experiments/stage373/)
 
 ## Findings and limitations
 
