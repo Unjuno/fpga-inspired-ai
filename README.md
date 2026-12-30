@@ -373,6 +373,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 303 — Beat-local constant packing](experiments/stage303/)
 - [Stage 304 — Charging the byte permutation](experiments/stage304/)
 - [Stage 305 — Random allocation sensitivity](experiments/stage305/)
+- [Stage 306 — Search by certified scan skips](experiments/stage306/)
+- [Stage 307 — Frozen allocation transfer](experiments/stage307/)
+- [Stage 308 — Routed cost of search winners](experiments/stage308/)
+- [Stage 309 — Search rank transfer](experiments/stage309/)
+- [Stage 310 — Source sensitivity of lane allocation](experiments/stage310/)
 
 ## Findings and limitations
 
