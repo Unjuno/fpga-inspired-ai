@@ -576,6 +576,13 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 506 — Bound and restore output order](experiments/stage506/)
 - [Stage 507 — Include ordered delivery in physical cost](experiments/stage507/)
 - [Stage 508 — Gate replay of ordered completions](experiments/stage508/)
+- [Stage 509 — Split the read window into two local rings](experiments/stage509/)
+- [Stage 510 — Verify two local word rings against native projections](experiments/stage510/)
+- [Stage 511 — Route distributed selection and a shared arithmetic context](experiments/stage511/)
+- [Stage 512 — Interleave terms using two accumulator contexts](experiments/stage512/)
+- [Stage 513 — Price interleaving under matched placements](experiments/stage513/)
+- [Stage 514 — Mapped replay of flow ownership and interleaving](experiments/stage514/)
+- [Stage 515 — Move the same slow reads between producers](experiments/stage515/)
 
 ## Findings and limitations
 

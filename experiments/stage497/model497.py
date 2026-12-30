@@ -10,7 +10,7 @@ SEEDS = (41,42,43,44)
 JOBS = 64
 
 
-def model(depth,profile,seed,jobs=JOBS,policy="due",period=1):
+def model(depth,profile,seed,jobs=JOBS,policy="due",period=1,delay_override=None):
     assert depth in DEPTHS and jobs%2==0
     assert policy in ("due","ordered","oldest") and period>=1
     rng = np.random.default_rng(seed)
@@ -18,6 +18,9 @@ def model(depth,profile,seed,jobs=JOBS,policy="due",period=1):
     delay = {'fast':np.ones(n,int),'fixed':np.full(n,12),
              'jitter':rng.integers(1,25,n),'tail':np.where(rng.random(n)<0.08,64,3)}[profile]
     # Each transaction sees the same number of refused cycles at every depth.
+    if delay_override is not None:
+        delay = np.asarray(delay_override)
+        assert delay.shape==(n,) and np.all(delay>=1)
     blocks = np.zeros(n,int) if profile in ('fast','fixed') else rng.integers(0,4,n)
     pending = []
     filled = set()

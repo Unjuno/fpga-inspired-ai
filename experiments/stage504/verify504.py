@@ -19,12 +19,12 @@ def design(codes,d,policy):
 
 
 @T.inference_mode()
-def main(path):
+def main(path,root=ROOT,builder=design,policies=POLICIES,model=run):
     assert T.get_num_threads()==1
     api = build(path)
     _,train = corpus(ROOT.parent/'stage352')
     _,test = corpus(ROOT.parent/'stage364')
-    with (ROOT/'raw.csv').open('w') as f:
+    with (root/'raw.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
         out.writerow('head profile seed depth policy cycles jobs'.split())
         for head in (116,117,118):
@@ -32,12 +32,12 @@ def main(path):
             order,codes = frozen(head,operands(dec,train,4))
             memory(path,dec,order,test)
             for d in DEPTHS:
-                for policy in POLICIES:
+                for policy in policies:
                     for profile in PROFILES:
-                        trace,stats = run(d,profile,41,policy)
+                        trace,stats = model(d,profile,41,policy)
                         np.savetxt(path/'events.hex',list(events(trace)),fmt='%012x')
                         tb = TB.replace('TICKS',str(len(trace))).replace('WIDTH',str((d-1).bit_length()))
-                        simulate(path,design(codes,d,policy),tb)
+                        simulate(path,builder(codes,d,policy),tb)
                         out.writerow([head,profile,41,d,policy,stats[0],64])
                         f.flush()
 
