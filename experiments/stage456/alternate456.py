@@ -18,7 +18,7 @@ def encoded(data,order,codes):
     return pack([c[x] for c,x in zip(codes,fields(data,order))])
 
 
-def solve(words):
+def costs(words):
     # [position, group, permutation, beat]. Same schedule for all positions.
     pop = np.bitwise_count
     cost = pop(words[:,:,:,1:] ^ words[:,:,:,:-1]).sum((0,3),dtype=np.int64)
@@ -26,6 +26,14 @@ def solve(words):
     cost[0] += pop(first[0,0])
     edges = pop(last[:,:-1,:,None] ^ first[:,1:,None,:]).sum(0,dtype=np.int64)
     wrap = pop(last[:-1,-1,:,None] ^ first[1:,0,None,:]).sum(0,dtype=np.int64)
+    return cost,edges,wrap
+
+
+def solve(words):
+    return shortest(*costs(words))
+
+
+def shortest(cost,edges,wrap):
     n = cost.shape[1]
     dp = np.full((n,n),10**15,dtype=np.int64)
     np.fill_diagonal(dp,cost[0])

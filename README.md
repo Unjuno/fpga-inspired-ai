@@ -525,6 +525,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 455 — Route the coded link into the integer head](experiments/stage455/)
 - [Stage 456 — Alternate exact scheduling and link coding](experiments/stage456/)
 - [Stage 457 — When optimizing the link increases MAC activity](experiments/stage457/)
+- [Stage 458 — Optimize input, link and MAC changes together](experiments/stage458/)
+- [Stage 459 — Check combined activity against integrated RTL](experiments/stage459/)
+- [Stage 460 — Select schedule restarts on calibration alone](experiments/stage460/)
 
 ## Findings and limitations
 
