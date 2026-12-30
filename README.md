@@ -299,6 +299,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 241 — Delayed write visibility](experiments/stage241/)
 - [Stage 242 — Transfer delayed writes to newer text](experiments/stage242/)
 - [Stage 243 — Paired variation across repository stages](experiments/stage243/)
+- [Stage 244 — Gate writes separately by context length](experiments/stage244/)
+- [Stage 245 — Direct mapping of the prompt tables](experiments/stage245/)
+- [Stage 246 — Two-clock prompt lookup with valid bits](experiments/stage246/)
+- [Stage 247 — Serial clearing of prompt RAM](experiments/stage247/)
+- [Stage 248 — Projected scan cost on greedy histories](experiments/stage248/)
 
 ## Findings and limitations
 
