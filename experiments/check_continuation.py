@@ -22,7 +22,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18,57870,30,46296,39,15,34470,24,24,34470,30,36,36,41364,583,28890,30,583,30,4656,240,10008,24,280,5820,300,10854,27,30]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18,57870,30,46296,39,15,34470,24,24,34470,30,36,36,41364,583,28890,30,583,30,4656,240,10008,24,280,5820,300,10854,27,30,5820,300,9558,27,9312,480]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -1067,7 +1067,7 @@ def main():
     fields = 'seed mode input window policy'
     previous = lookup(291,fields)
     sliced = lookup(293,fields)
-    for stage in (293,295,298,301,305,307,313,318):
+    for stage in (293,295,298,301,305,307,313,318,323):
         for key,r in lookup(stage,fields).items():
             p = key[-1]
             assert r['bounds']==r['tries']=='31' and r['rescued']=='0'
@@ -1089,7 +1089,7 @@ def main():
         if p not in ('identity','ordered'):
             cuts = [r['cut'] for r in group]
             assert cuts==cuts[:8]*4
-    for stage in (294,296,297,299,302,303,304,308,314,319):
+    for stage in (294,296,297,299,302,303,304,308,314,319,324):
         for (mode,route),r in lookup(stage,'mode route').items():
             assert (r['beats'],r['queries'],r['cycles'],r['ram'])==('2048','403','5','0')
             assert float(r['MHz'])>0 and int(r['cells'])>0
@@ -1256,6 +1256,72 @@ def main():
         contrast = {'locking':(b-a+d-c)/2,'rollback':(c-a+d-b)/2,'interaction':d-c-b+a,
                     'both_vs_hill':d-h,'both_vs_walk':d-a}
         assert abs(float(r['mean'])-contrast[effect])<1e-9
+    with (root/'stage321/groups.csv').open() as f:
+        groups = list(csv.DictReader(f))
+    assert len(groups)==1152
+    partitions = {}
+    for r in groups:
+        key = r['method'],r['seed'],int(r['width'])
+        parts = partitions.setdefault(key,[])
+        assert int(r['group'])==len(parts)
+        parts.append(int(r['mask']))
+    for (method,seed,width),parts in partitions.items():
+        assert len(parts)*width==32 and sum(parts)==2**32-1
+        initial = int(walks['greedy',seed,'0']['mask'])
+        seen = 0
+        for g in parts:
+            assert g.bit_count()==width and not g&seen and g&initial in (0,g)
+            seen |= g
+            if width==4:
+                assert sum(p for p in partitions[method,seed,2] if p&g)==g
+    base = lookup(321,'method seed step')
+    for stage,methods in ((321,('hill','shuffle','adjacent','similar','distant')),
+                          (325,[m+str(n) for m in ('similar','distant') for n in (1,2,4,8)])):
+        runs = lookup(stage,'method seed step')
+        held = lookup(stage+1,'method seed budget')
+        for method in methods:
+            group,span = (method,8) if stage==321 else (method[:-1],int(method[-1]))
+            for seed in map(str,range(12)):
+                current = int(walks['greedy',seed,'0']['mask'])
+                value = best = -1
+                for t in range(25):
+                    steps = range(4*t-3,4*t+1) if t else [0]
+                    block = [runs[method,seed,str(i)] for i in steps]
+                    width = 1 if group=='hill' or t>2*span else 4 if t<=span else 2
+                    assert len({r['mask'] for r in block})==len(block)
+                    for r in block:
+                        assert int(r['round'])==t and int(r['before'])==current
+                        mask = int(r['mask'])
+                        assert 0<mask<2**32 and mask.bit_count()==16
+                        assert (mask^current).bit_count()==(2*width if t else 0)
+                        if width>1:
+                            assert all(mask&g in (0,g) for g in partitions[group,seed,width])
+                        assert int(r['total'])==sum(int(r[m]) for m in modes)
+                        if group=='hill':
+                            assert r==passes[group,seed,r['step']]
+                        if stage==325 and span==8:
+                            assert r==dict(base[group,seed,r['step']],method=method)
+                    winner = max(block,key=lambda r:int(r['total']))
+                    assert [r for r in block if r['selected']=='1']==[winner]
+                    score = int(winner['total'])
+                    if score>=value:
+                        current,value = int(winner['mask']),score
+                    assert all(int(r['after'])==current for r in block)
+                    if score>best:
+                        best,top = score,winner
+                    if t in (0,4,8,16,24):
+                        b = held[method,seed,str(4*t)]
+                        assert b['mask']==top['mask'] and b['step']==top['step']
+                        assert int(b['calibration'])==best and sum(int(b[m]) for m in modes)==int(b['total'])
+                        if group=='hill':
+                            assert b==transfer[group,seed,str(4*t)]
+    with (root/'stage323/chosen.csv').open() as f:
+        chosen = list(csv.DictReader(f))
+    assert len(chosen)==5
+    for r in chosen:
+        top = max((a for a in data[321] if a['method']==r['method']),key=lambda a:int(a['total']))
+        assert all(top[k]==v for k,v in r.items())
+    assert {r['mode'] for r in data[324]}=={r['policy'] for r in data[323]}
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

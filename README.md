@@ -388,6 +388,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 318 — Frozen pass winners on new documents](experiments/stage318/)
 - [Stage 319 — Routed pass winners](experiments/stage319/)
 - [Stage 320 — Paired effects of locking and rollback](experiments/stage320/)
+- [Stage 321 — Multilevel precision placement](experiments/stage321/)
+- [Stage 322 — Transfer at each split](experiments/stage322/)
+- [Stage 323 — Frozen multilevel finalists](experiments/stage323/)
+- [Stage 324 — Routed cost of multilevel finalists](experiments/stage324/)
+- [Stage 325 — Coarse search duration](experiments/stage325/)
+- [Stage 326 — Transfer versus coarse search duration](experiments/stage326/)
 
 ## Findings and limitations
 

@@ -43,15 +43,16 @@ class Walk:
             self.prefix = self.value,self.mask
 
 
-def main():
-    jobs = {(m,s):Walk(m,s) for m in METHODS for s in SEEDS}
+def run_search(root,jobs,prepare=None):
     Trace.traces.clear()
-    cluster.MAPS = {'check':(T.arange(32),cuts(jobs['walk',0].mask))}
+    cluster.MAPS = {'check':(T.arange(32),cuts(next(iter(jobs.values())).mask))}
     with tempfile.TemporaryDirectory() as tmp:
         cluster.run(116,Path(tmp),['check'],Trace,calibration)
         with (Path(tmp)/'rows_116.csv').open() as f:
             expected = [int(r[8]) for r in csv.reader(f)]
-    with (ROOT/'raw.csv').open('w') as f:
+    if prepare is not None:
+        prepare(jobs,Trace.traces)
+    with (root/'raw.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
         out.writerow(['method','seed','step','round','before','mask',*MODES,'total','selected','after'])
         for t in range(25):
@@ -71,4 +72,4 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    run_search(ROOT,{(m,s):Walk(m,s) for m in METHODS for s in SEEDS})
