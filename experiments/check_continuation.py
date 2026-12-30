@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -531,6 +531,24 @@ def main():
         assert r['tokens']==ref['tokens'] and int(r['classes'])<=128
         if policy=='private':
             assert r['correct']==ref['correct'] and r['nll']==ref['nll']
+    banks = lookup(192,'seed factor dataset input')
+    for stage,fields in [(192,'factor'),(193,'method'),(194,'method rank'),(195,'precision rank')]:
+        lookup(stage,'seed '+fields+' dataset input')
+        for r in data[stage]:
+            seed,d,k = r['seed'],r['dataset'],r['input']
+            bypass = banks[seed,'0',d,k]
+            assert r['targets']==bypass['targets'] and r['tokens']==bypass['tokens']
+            assert 0<=int(r['hits'])<=min(int(r[col]) for col in ('targets','predictions','correct'))
+            if stage==192 and r['factor']=='0':
+                base = weighted[seed,'128','4',d,k]
+                assert r['correct']==base['correct'] and r['nll']==base['nll'] and int(r['predictions'])==0
+            if stage==194:
+                assert int(r['bytes'])==530*int(r['rank'])+8
+    for seed in (116,117,118):
+        for factor in (1,4,16,64):
+            assert (root/f'stage192/{seed}_{factor}.bin').stat().st_size==434*96*4
+        for rank in (2,4,8,12,16,32):
+            assert (root/f'stage195/{seed}_{rank}.bin').stat().st_size==530*rank*4
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

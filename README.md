@@ -247,6 +247,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 189 — integer accuracy and rare recall](experiments/stage189/)
 - [Stage 190 — coverage by frequency band](experiments/stage190/)
 - [Stage 191 — balance prefix loads](experiments/stage191/)
+- [Stage 192 — residual exception bank](experiments/stage192/)
+- [Stage 193 — sparse and clustered exceptions](experiments/stage193/)
+- [Stage 194 — activation-aware exception factors](experiments/stage194/)
+- [Stage 195 — directly trained exception factors](experiments/stage195/)
 
 ## Findings and limitations
 
