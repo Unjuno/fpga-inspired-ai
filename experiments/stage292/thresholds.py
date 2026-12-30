@@ -44,6 +44,11 @@ def main(mode):
     with (ROOT.parent/'stage291/medians.csv').open() as f:
         levels = [int(r['threshold']) for r in csv.DictReader(f)][::96//w]
     limits = levels if kind=='median' else [0]*w
+    verify(ROOT,mode,limits,design(limits))
+
+
+def verify(root,mode,limits,src):
+    w = len(limits)
     rng = random.Random(292)
     words,expected,flags,answers = [],[],[],[]
     stored = []
@@ -91,8 +96,8 @@ initial begin
     if(done!==1 || (!ins && {{distance,age}}!==answers[i])) $fatal(1,"query %d",i);
   end
 end endmodule"""
-        simulate(path,design(limits),tb)
-        route(path,ROOT,mode,'top',[len(expected),flags.count(0),w//8+1])
+        simulate(path,src,tb)
+        route(path,root,mode,'top',[len(expected),flags.count(0),w//8+1])
 
 
 if __name__=='__main__':

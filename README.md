@@ -360,6 +360,14 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 290 — Price packed sign traffic on newer text](experiments/stage290/)
 - [Stage 291 — Center binary tags on per-channel medians](experiments/stage291/)
 - [Stage 292 — Signed byte thresholds before the rotating selector](experiments/stage292/)
+- [Stage 293 — High-bit threshold sweep](experiments/stage293/)
+- [Stage 294 — Narrow signed comparators](experiments/stage294/)
+- [Stage 295 — Threshold sharing across beats](experiments/stage295/)
+- [Stage 296 — Cost of fixed input order](experiments/stage296/)
+- [Stage 297 — LUT4 threshold factoring](experiments/stage297/)
+- [Stage 298 — Frozen threshold transfer](experiments/stage298/)
+- [Stage 299 — Factoring rounded thresholds](experiments/stage299/)
+- [Stage 300 — Paired source bootstrap](experiments/stage300/)
 
 ## Findings and limitations
 

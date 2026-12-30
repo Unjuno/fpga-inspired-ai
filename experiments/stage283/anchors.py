@@ -68,12 +68,12 @@ class Cache:
 
 
 @T.no_grad()
-def run(seed,root=ROOT,policies=POLICIES,factory=Cache):
+def run(seed,root=ROOT,policies=POLICIES,factory=Cache,dataset=both):
     model = trial.make('A',34101,'eager').eval()
     c,index = read(seed,128,4,188)
     _,q,s = packed(c,index)
     codes,inv,*_ = unique(index[:21])
-    names,rows = both()
+    names,rows = dataset()
     with (root/f'rows_{seed}.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
         for offset in range(0,len(rows),64):
