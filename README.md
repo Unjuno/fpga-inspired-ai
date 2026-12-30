@@ -512,6 +512,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 442 — Certifying a winner after skipping small inputs](experiments/stage442/)
 - [Stage 443 — Native certification with exact fallback](experiments/stage443/)
 - [Stage 444 — Exact fallback in free-running decoding](experiments/stage444/)
+- [Stage 445 — Zero operand isolation in a four-lane head](experiments/stage445/)
+- [Stage 446 — Route operand isolation variants](experiments/stage446/)
+- [Stage 447 — Exhaustive within-group term ordering](experiments/stage447/)
+- [Stage 448 — RTL replay of frozen term schedules](experiments/stage448/)
+- [Stage 449 — Route a registered activation selector](experiments/stage449/)
 
 ## Findings and limitations
 
