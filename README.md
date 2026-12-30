@@ -554,6 +554,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 484 — Stress inferred prefetch RAM at gate level](experiments/stage484/)
 - [Stage 485 — Increase burst capacity within two RAM blocks](experiments/stage485/)
 - [Stage 486 — Check automatically inferred queue storage after mapping](experiments/stage486/)
+- [Stage 487 — Reserve capacity and arbitrate two competing producers](experiments/stage487/)
+- [Stage 488 — Compact tagged descriptors in RTL](experiments/stage488/)
+- [Stage 489 — Route two-flow quota and arbitration logic](experiments/stage489/)
+- [Stage 490 — Connect tagged dispatch to a folded head](experiments/stage490/)
+- [Stage 491 — Locate the bottleneck after connecting the dispatcher](experiments/stage491/)
 
 ## Findings and limitations
 
