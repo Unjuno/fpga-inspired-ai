@@ -255,6 +255,8 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 197 — pre-execution gates](experiments/stage197/)
 - [Stage 198 — exact integer early termination](experiments/stage198/)
 - [Stage 199 — dynamic column ordering](experiments/stage199/)
+- [Stage 200 — streamed early termination RTL](experiments/stage200/)
+- [Stage 201 — pipelined exception multiplier](experiments/stage201/)
 
 ## Findings and limitations
 
