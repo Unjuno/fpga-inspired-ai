@@ -1,0 +1,5 @@
+mode,depth,beats,burst,peak,stalls,cycles
+stored2,4,768,16,4,336,3374
+implicit2,4,768,16,4,336,3374
+stored1,6,768,16,6,1008,4064
+implicit1,6,768,16,6,1008,4064

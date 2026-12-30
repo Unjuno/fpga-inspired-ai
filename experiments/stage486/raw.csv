@@ -1,0 +1,5 @@
+mode,depth,beats,burst,peak,stalls,cycles,ram
+ring2,4,768,16,4,336,3374,0
+shift2,4,768,16,4,336,3374,0
+ring1,6,768,16,6,1008,4064,3
+shift1,6,768,16,6,1008,4064,0

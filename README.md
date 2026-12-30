@@ -548,6 +548,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 478 — Stationary accumulator banks versus rotating sums](experiments/stage478/)
 - [Stage 479 — Measure switching caused by accumulator rotation](experiments/stage479/)
 - [Stage 480 — Replay paced and bursty sources through folded RTL](experiments/stage480/)
+- [Stage 481 — Hardware FIFO for the folded head](experiments/stage481/)
+- [Stage 482 — Route shifts and circular pointers with the MAC](experiments/stage482/)
+- [Stage 483 — Synchronous RAM prefetch and implicit framing](experiments/stage483/)
+- [Stage 484 — Stress inferred prefetch RAM at gate level](experiments/stage484/)
+- [Stage 485 — Increase burst capacity within two RAM blocks](experiments/stage485/)
+- [Stage 486 — Check automatically inferred queue storage after mapping](experiments/stage486/)
 
 ## Findings and limitations
 
