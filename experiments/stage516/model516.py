@@ -10,7 +10,7 @@ SEEDS = range(41,45)
 POLICIES = ('strict','bypass','round','empty')
 
 
-def run(depth,profile,seed,policy,delay_override=None,limit=None):
+def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True):
     assert depth in DEPTHS and policy in POLICIES
     rng = np.random.default_rng(seed)
     n = 256
@@ -45,7 +45,7 @@ def run(depth,profile,seed,policy,delay_override=None,limit=None):
         if t>=free and not pop and filled:
             stalls += 1
         used = [sent[i]-taken[i] for i in (0,1)]
-        space = [used[i]<size or (pop and selected==i) for i in (0,1)]
+        space = [used[i]<size or (reuse and pop and selected==i) for i in (0,1)]
         if limit is not None:
             assert limit>=1 and abs(sent[0]-sent[1])<=limit
             space = [space[i] and sent[i]-sent[1-i]<limit for i in (0,1)]

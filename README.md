@@ -592,6 +592,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 522 — Test bounded arbitration on held-out delay seeds](experiments/stage522/)
 - [Stage 523 — Does the credit counter pay for itself?](experiments/stage523/)
 - [Stage 524 — Verify mapped credit counters](experiments/stage524/)
+- [Stage 525 — Break the same-cycle ring refill path](experiments/stage525/)
+- [Stage 526 — Measure the cycle cost of waiting for space](experiments/stage526/)
+- [Stage 527 — Replay mapped refill variants](experiments/stage527/)
+- [Stage 528 — Check path changes on six fresh placements](experiments/stage528/)
+- [Stage 529 — Delay refill in the two unbounded controls](experiments/stage529/)
+- [Stage 530 — Compare delayed refill with and without credits](experiments/stage530/)
 
 ## Findings and limitations
 

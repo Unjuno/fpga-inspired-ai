@@ -1,0 +1,4 @@
+depth,policy,seed,cycles,changed,ram
+16,parallel,44,1063,44,2
+16,defer,44,1066,50,2
+16,both,44,1066,50,2

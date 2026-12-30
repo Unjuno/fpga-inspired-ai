@@ -1,0 +1,54 @@
+"""Move a fixed number of long reads between flows with matched randomness."""
+from pathlib import Path
+import csv
+import sys
+import tempfile
+import numpy as np
+from statistics import median
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT.parent/'stage525'))
+from path525 import design, POLICIES
+from credit522 import T, Decoder, build, corpus, operands, frozen, memory, simulate, events, TB, model, delays
+
+
+def run(d,profile,seed,m,delay_override=None):
+    return model(d,profile,seed,'bypass',delay_override,3,m in ('base','parallel'))
+
+
+@T.inference_mode()
+def main(path,root=ROOT,policies=POLICIES[1:],builder=design,runner=run):
+    assert T.get_num_threads()==1
+    _,train = corpus(ROOT.parent/'stage352')
+    _,test = corpus(ROOT.parent/'stage364')
+    dec = Decoder(build(path),116)
+    order,codes = frozen(116,operands(dec,train,4))
+    memory(path,dec,order,test)
+    with (root/'raw.csv').open('w') as f:
+        out = csv.writer(f,lineterminator='\n')
+        out.writerow('skew seed policy cycles last0 last1 gap0 gap1'.split())
+        for skew in ('even','0','1'):
+            for seed in range(83,99):
+                delay = delays(seed,skew)
+                for m in policies:
+                    trace,_ = runner(16,'tail',seed,m,delay_override=delay)
+                    src = builder(codes,16,m)
+                    times = [[t for t,r in enumerate(trace) if r[-1]>=0 and r[-1]//512==i]
+                             for i in (0,1)]
+                    assert all(len(v)==32 for v in times)
+                    np.savetxt(path/'events.hex',list(events(trace)),fmt='%012x')
+                    simulate(path,src,TB.replace('TICKS',str(len(trace))).replace('WIDTH','4'))
+                    out.writerow([skew,seed,m,len(trace),*(v[-1]+1 for v in times),
+                                  *(int(np.diff(v).max()) for v in times)])
+                f.flush()
+    with (root/'raw.csv').open() as f:
+        rows = list(csv.DictReader(f))
+    for skew in ('even','0','1'):
+        for m in policies:
+            g = [r for r in rows if r['skew']==skew and r['policy']==m]
+            print(skew,m,*(median(int(r[k]) for r in g) for k in ('cycles','gap0','gap1')))
+
+
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as tmp:
+        main(Path(tmp))
