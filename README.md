@@ -521,6 +521,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 451 — Route both endpoints of a coded link](experiments/stage451/)
 - [Stage 452 — Self-inverse XOR codes with unchanged references](experiments/stage452/)
 - [Stage 453 — Physical cost of self-inverse link codes](experiments/stage453/)
+- [Stage 454 — Refit link codes after MAC scheduling](experiments/stage454/)
+- [Stage 455 — Route the coded link into the integer head](experiments/stage455/)
+- [Stage 456 — Alternate exact scheduling and link coding](experiments/stage456/)
+- [Stage 457 — When optimizing the link increases MAC activity](experiments/stage457/)
 
 ## Findings and limitations
 
