@@ -649,6 +649,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 576 — Certify a winning token before running the neural expert](experiments/stage576/)
 - [Stage 577 — Rotate expanded, streamed and margin-based top-one inference](experiments/stage577/)
 - [Stage 578 — Stress the margin with a maximal rival vote](experiments/stage578/)
+- [Stage 579 — Share sparse updates along suffix chains](experiments/stage579/)
+- [Stage 580 — Measure parent traversal and full-row reconstruction](experiments/stage580/)
+- [Stage 581 — Fuse local increments into winning-token selection](experiments/stage581/)
+- [Stage 582 — Probe mixed scores at the rounding boundary](experiments/stage582/)
+- [Stage 583 — Price the near-tie replay guard](experiments/stage583/)
 
 ## Findings and limitations
 
