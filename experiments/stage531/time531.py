@@ -34,7 +34,7 @@ def design(codes,m):
     return capped(codes,16,m)
 
 
-def trace_for(m,mhz,tail,skew,seed,spread=0):
+def demands(mhz,tail,skew,seed,spread=0):
     rng = np.random.default_rng(seed)
     rng.integers(1,25,256)
     rng.random(256)  # Match the Stage 516 draw order before refusal counts.
@@ -46,10 +46,15 @@ def trace_for(m,mhz,tail,skew,seed,spread=0):
         latency = latency+noise.integers(-spread,spread+1,256)
     def ticks(ns):
         return np.ceil(ns*mhz/1000).astype(int)
+    return ticks(latency),ticks(wait)
+
+
+def trace_for(m,mhz,tail,skew,seed,spread=0):
+    delay,blocks = demands(mhz,tail,skew,seed,spread)
     mode = m.removeprefix('wait_')
     cap = None if mode in ('strict','bypass') else 3
-    return model(16,'tail',seed,'bypass' if cap else mode,ticks(latency),
-                 limit=cap,reuse=m in ('strict','base','parallel'),block_override=ticks(wait))[0]
+    return model(16,'tail',seed,'bypass' if cap else mode,delay,
+                 limit=cap,reuse=m in ('strict','base','parallel'),block_override=blocks)[0]
 
 
 def evaluate(job):

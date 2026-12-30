@@ -10,7 +10,8 @@ SEEDS = range(41,45)
 POLICIES = ('strict','bypass','round','empty')
 
 
-def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,block_override=None):
+def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,block_override=None,
+        release_after=None):
     assert depth in DEPTHS and policy in POLICIES
     rng = np.random.default_rng(seed)
     n = 256
@@ -39,6 +40,9 @@ def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,bloc
     writing = [False,False]
     priority = 0
     locked = None
+    drought = released = 0
+    if release_after is not None:
+        assert release_after>0 and limit is not None and policy=='bypass'
     while len(order)<64:
         assert t<100000
         heads = [i*size+taken[i]%size for i in (0,1)]
@@ -100,10 +104,18 @@ def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,bloc
                 due[t+8] = (taken[selected]//4-1)*2+selected
                 turn = 1-selected
         assert all(0<=sent[i]-taken[i]<=size for i in (0,1))
+        if release_after is not None and not released:
+            drought = 0 if valid else drought+1
+            if drought==release_after:
+                released = t+1
+                limit = None
         t += 1
     for i in (0,1):
         assert [j for j in order if j%2==i]==list(range(i,64,2))
-    return trace,[t,stalls,full_stalls,sum(i!=j for i,j in enumerate(order))]
+    stats = [t,stalls,full_stalls,sum(i!=j for i,j in enumerate(order))]
+    if release_after is not None:
+        stats.append(released)
+    return trace,stats
 
 
 if __name__=='__main__':

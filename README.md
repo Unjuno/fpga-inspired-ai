@@ -602,6 +602,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 532 — Sweep a common clock across a sampling boundary](experiments/stage532/)
 - [Stage 533 — Verify fixed-time traces at both latency extremes](experiments/stage533/)
 - [Stage 534 — Perturb word deadlines near the clock boundary](experiments/stage534/)
+- [Stage 535 — Release credits after consecutive missing heads](experiments/stage535/)
+- [Stage 536 — Price a sticky timeout in the read arbiter](experiments/stage536/)
+- [Stage 537 — Test adaptive issue on fresh word patterns](experiments/stage537/)
+- [Stage 538 — Check the release edge in RTL](experiments/stage538/)
+- [Stage 539 — Check adaptive arbitration after mapping](experiments/stage539/)
+- [Stage 540 — Separate the timeout decision from clock variation](experiments/stage540/)
 
 ## Findings and limitations
 
