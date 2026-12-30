@@ -343,6 +343,15 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 279 — Fit certificate checkpoints by dynamic programming](experiments/stage279/)
 - [Stage 280 — Compress intermediate cutoffs conservatively](experiments/stage280/)
 
+### Temporal certificates during decoding
+
+- [Stage 281 — Progressive certificates on generated suffixes](experiments/stage281/)
+- [Stage 282 — Certificates with changing token eligibility](experiments/stage282/)
+- [Stage 283 — Multiple full-scan anchors](experiments/stage283/)
+- [Stage 284 — Select one anchor by signature](experiments/stage284/)
+- [Stage 285 — Four-way signature selection in RTL](experiments/stage285/)
+- [Stage 286 — Sensitivity to serialized lookup overhead](experiments/stage286/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.

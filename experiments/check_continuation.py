@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -992,6 +992,45 @@ def main():
         if seed=='116' and shift=='0':
             for field in ('tokens','skips','candidates','checks','cost'):
                 assert sum(int(compressed[s,w,shift][field]) for s in ('116','117','118'))==int(schedules[w,'5','fit'][field])
+    traces = {stage:lookup(stage,'seed mode input window') for stage in (281,282)}
+    base_traces = {stage:lookup(stage,'seed mode input window') for stage in (224,242)}
+    for n,group in traces.items():
+        for key,r in group.items():
+            seed,m,source,w = key
+            hist = [int(r[k]) for k in ('r3','r11','r19','r32','failed')]
+            assert min(hist)>=0 and sum(hist)==31
+            cost = sum(a*(8*b+5*c) for a,b,c in zip(hist,[3,11,19,32,32],[1,2,3,4,4]))
+            assert int(r['cost'])==cost+2944*(1+hist[-1])
+            if n==282 and m=='greedy':
+                ref = traces[281][key]
+                assert all(r[k]==ref[k] for k in ref)
+                stage,base = (224,'base') if int(source.split('_')[0])<124 else (242,'-1')
+                prev = base_traces[stage][seed,base,source,w]
+                assert r['correct']==prev['correct'] and r['repeat4']==prev['repeat4']
+            if m in ('full3','full4'):
+                assert r['repeat4']=='0'
+    aggregates = {}
+    for n in (283,284):
+        for key,r in lookup(n,'seed mode input window policy').items():
+            seed,m,source,w,p = key
+            skips,tries,checks,candidates,cost = [int(r[f]) for f in ('skips','tries','checks','candidates','cost')]
+            assert 0<=int(r['rescued'])<=skips<=31<=tries<=int(r['bounds'])<=124
+            assert tries<=checks<=4*tries and 3*tries<=candidates<=32*tries
+            assert cost==(32-skips)*2944+8*candidates+5*checks
+            if p in ('recent','last4'):
+                ref = traces[282 if m=='full3' else 281][key[:4]]
+                assert cost==int(ref['cost']) and skips==31-int(ref['failed'])
+            totals = aggregates.setdefault((str(n),m,p),[0,0,0])
+            totals[0] += cost
+            totals[1] += 32-skips
+            totals[2] += int(r['bounds'])-31
+    for r in lookup(285,'mode route').values():
+        assert int(r['queries'])==12*95 and int(r['inserts'])==12*23
+    for key,r in lookup(286,'stage mode policy').items():
+        score_cost,scans,extra = aggregates[key]
+        assert int(r['scoring'])==score_cost and int(r['scans'])==scans and int(r['extra_bounds'])==extra
+        overhead = 386*extra+(97*(31*1929+scans) if key[2] in ('byte4','sign4') else 0)
+        assert int(r['serial'])==score_cost+overhead
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
