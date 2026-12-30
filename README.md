@@ -407,6 +407,13 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 337 — Overlapped tag transactions](experiments/stage337/)
 - [Stage 338 — Timing transfer across placements](experiments/stage338/)
 - [Stage 339 — Formal rank equivalence](experiments/stage339/)
+- [Stage 340 — Cached decoding and exact replay](experiments/stage340/)
+- [Stage 341 — CPU rollout timing](experiments/stage341/)
+- [Stage 342 — Actual full-scan bypass on CPU](experiments/stage342/)
+- [Stage 343 — Whole-rollout timing sensitivity](experiments/stage343/)
+- [Stage 344 — Native fused integer head](experiments/stage344/)
+- [Stage 345 — Share the quantized activation](experiments/stage345/)
+- [Stage 346 — Differential native replay](experiments/stage346/)
 
 ## Findings and limitations
 
