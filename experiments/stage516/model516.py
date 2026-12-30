@@ -11,7 +11,7 @@ POLICIES = ('strict','bypass','round','empty')
 
 
 def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,block_override=None,
-        release_after=None,arm='reset'):
+        release_after=None,arm='reset',controller=None):
     assert depth in DEPTHS and policy in POLICIES
     rng = np.random.default_rng(seed)
     n = 256
@@ -55,6 +55,10 @@ def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,bloc
             stalls += 1
         used = [sent[i]-taken[i] for i in (0,1)]
         space = [used[i]<size or (reuse and pop and selected==i) for i in (0,1)]
+        if controller is not None:
+            assert limit is None and policy=='bypass'
+            cap = controller(valid)
+            space = [space[i] and (locked==i or sent[i]-sent[1-i]<cap) for i in (0,1)]
         if limit is not None:
             assert limit>=1 and abs(sent[0]-sent[1])<=limit
             space = [space[i] and sent[i]-sent[1-i]<limit for i in (0,1)]

@@ -1,0 +1,5 @@
+policy,tail_ns,skew,seed,cycles,exceptions,ram
+wide16,960,0,112,1251,8,2
+wide64,960,1,102,1319,4,2
+tight16,960,1,108,1363,6,2
+tight64,960,0,103,1268,3,2

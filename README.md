@@ -613,6 +613,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 543 — Recheck startup guards at placement clocks](experiments/stage543/)
 - [Stage 544 — Check guard and release edges in RTL](experiments/stage544/)
 - [Stage 545 — Replay delayed first heads after mapping](experiments/stage545/)
+- [Stage 546 — Restore the lead limit after sustained recovery](experiments/stage546/)
+- [Stage 547 — Route a reversible lead counter](experiments/stage547/)
+- [Stage 548 — Retest reversible release at routed clocks](experiments/stage548/)
+- [Stage 549 — Exercise refused offers across recovery edges](experiments/stage549/)
+- [Stage 550 — Verify mapped recovery under backpressure](experiments/stage550/)
 
 ## Findings and limitations
 
