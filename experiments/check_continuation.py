@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -953,6 +953,45 @@ def main():
             assert int(r['scores'])==2048*int(r['frames'])==147456
             assert int(r['winners'])==32*int(r['frames'])
             assert float(r['MHz'])>0 and int(r['ram'])>0
+    local = lookup(270,'seed dataset k layout')
+    placed = lookup(271,'seed dataset k layout')
+    for (seed,d,k,m),r in lookup(276,'seed dataset k layout').items():
+        w,policy = m.split('_')
+        if policy=='low' or w=='1':
+            ref = local[seed,d,k,w] if policy=='low' else placed[seed,d,k,policy]
+            assert all(r[f]==ref[f] for f in ('skips','absent','words'))
+    for r in lookup(277,'ways route').values():
+        assert int(r['scores'])==2048*int(r['frames'])==147456
+        assert int(r['winners'])==32*int(r['frames'])
+        assert float(r['MHz'])>0 and int(r['ram'])==0
+    ranks = lookup(278,'seed dataset ways first_rank')
+    totals = {}
+    for (seed,d,w,j),r in ranks.items():
+        assert 0<=int(j)<=int(w) and int(r['positions'])>=0
+        if j!='0':
+            continue
+        skipped = sum(int(ranks[seed,d,w,str(i)]['positions']) for i in range(1,int(w)+1))
+        t = int(events[seed,d,'dense']['tokens'])
+        assert skipped+int(r['positions'])==t-t//95
+        if int(w)<=8:
+            assert skipped==int(local[seed,d,'32',w]['skips'])
+        if w=='32':
+            assert skipped==int(plans[seed,d,'32']['skips'])
+        if d=='newer':
+            totals[w] = totals.get(w,0)+skipped
+    schedules = lookup(279,'ways delay policy')
+    for (w,delay,policy),r in schedules.items():
+        assert int(r['skips'])==totals[w]
+        assert r['plan'].split('-')[-1]==w
+        assert int(r['cost'])==(int(r['tokens'])-totals[w])*2944+8*int(r['candidates'])+int(delay)*int(r['checks'])
+    compressed = lookup(280,'seed ways shift')
+    for (seed,w,shift),r in compressed.items():
+        assert int(r['bits'])==84-3*int(shift)
+        assert int(r['skips'])==int(r['tokens'])//95*94-int(ranks[seed,'newer',w,'0']['positions'])
+        assert int(r['cost'])==(int(r['tokens'])-int(r['skips']))*2944+8*int(r['candidates'])+5*int(r['checks'])
+        if seed=='116' and shift=='0':
+            for field in ('tokens','skips','candidates','checks','cost'):
+                assert sum(int(compressed[s,w,shift][field]) for s in ('116','117','118'))==int(schedules[w,'5','fit'][field])
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

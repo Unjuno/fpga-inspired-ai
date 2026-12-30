@@ -337,6 +337,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 273 — Search sparse XOR bank addresses](experiments/stage273/)
 - [Stage 274 — Register the rejected score](experiments/stage274/)
 - [Stage 275 — Parallel insertion for multiple winners per bank](experiments/stage275/)
+- [Stage 276 — Combine placement and local depth](experiments/stage276/)
+- [Stage 277 — Systolic rank selection](experiments/stage277/)
+- [Stage 278 — Earliest certified bank rank](experiments/stage278/)
+- [Stage 279 — Fit certificate checkpoints by dynamic programming](experiments/stage279/)
+- [Stage 280 — Compress intermediate cutoffs conservatively](experiments/stage280/)
 
 ## Findings and limitations
 
