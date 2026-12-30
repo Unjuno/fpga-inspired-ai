@@ -540,6 +540,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 470 — Register signed multiplier partial products](experiments/stage470/)
 - [Stage 471 — Exhaustive operand pairs and pipeline bubbles](experiments/stage471/)
 - [Stage 472 — Register the parity decoder after splitting multiplication](experiments/stage472/)
+- [Stage 473 — Move zero detection ahead of parity decoding](experiments/stage473/)
+- [Stage 474 — Lockstep gating under resets and input gaps](experiments/stage474/)
+- [Stage 475 — Retest early enables and delay operand isolation](experiments/stage475/)
+- [Stage 476 — Account for early-enable switching](experiments/stage476/)
 
 ## Findings and limitations
 
