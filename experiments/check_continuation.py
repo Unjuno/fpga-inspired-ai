@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -684,6 +684,32 @@ def main():
             assert r['correct']==ref['correct'] and r['bank_hits']==ref['bank_hits']
         if mode=='direct' and rule=='none':
             assert r['correct']==compressed[seed,d,'direct','lut4']['correct']
+    for stage,probe in [(219,3),(222,4)]:
+        for r in lookup(stage,'route').values():
+            n = int(r['tokens'])
+            assert n==285 and 0<int(r['ram'])<=32 and float(r['MHz'])>0
+            assert int(r['cycles'])==probe*n+3336*(n-int(r['matches']))
+    tiers = lookup(220,'seed dataset layout ways policy')
+    for (seed,d,layout,ways,policy),r in tiers.items():
+        assert sum(int(t.split('x')[1]) for t in layout.split('-'))==256
+        ref = history[seed,d,'2','256','0']
+        assert int(r['correct'])==int(r['baseline'])+int(r['hits'])-int(r['lost'])
+        assert r['baseline']==ref['baseline'] and r['tokens']==ref['tokens']
+        if layout=='2x256' and ways=='1':
+            assert all(r[k]==ref[k] for k in ('matches','hits','lost','correct','bank_hits'))
+    for (d,route),r in lookup(221,'dataset route').items():
+        assert r['ram']=='5' and float(r['MHz'])>0
+        for seed in ('116','117','118'):
+            ref = tiers[seed,d,'3x128-2x128','2','fifo']
+            assert r['tokens']==ref['tokens'] and r['hits']==ref['matches']
+    for (seed,mode,key),r in lookup(223,'seed mode input').items():
+        assert 0<=int(r['prefix'])<=int(r['correct'])<=32
+        assert 0<=int(r['overrides'])<=int(r['hits'])<=32
+        assert 1<=int(r['unique'])<=32 and 0<=int(r['repeat4'])<=28
+        if mode=='base':
+            assert int(r['hits'])==0
+        if mode=='cap2':
+            assert int(r['hits'])<=22
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

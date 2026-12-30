@@ -274,6 +274,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 216 — tagged successor RAM](experiments/stage216/)
 - [Stage 217 — integrated cached heads](experiments/stage217/)
 - [Stage 218 — cache and correction controls](experiments/stage218/)
+- [Stage 219 — skip head evaluation on a tagged hit](experiments/stage219/)
+- [Stage 220 — cache associativity and longest matches](experiments/stage220/)
+- [Stage 221 — two-way FIFO tiers in RTL](experiments/stage221/)
+- [Stage 222 — two-tier head bypass](experiments/stage222/)
+- [Stage 223 — self-fed greedy rollout](experiments/stage223/)
 
 ## Findings and limitations
 

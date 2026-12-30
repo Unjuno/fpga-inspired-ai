@@ -26,13 +26,16 @@ def independent(seq):
     return out
 
 
-def main():
+def main(root=ROOT,lookup=None,clear=256,latency=3):
     _,_,test = features()
     checks = []
     for dataset,_,t in datasets(test):
-        alt,_ = trace(t,2,256)
-        expected = T.tensor([v for seq in t.view(-1,95).tolist() for v in independent(seq)])
-        assert T.equal(alt,expected)
+        if lookup is None:
+            alt,_ = trace(t,2,256)
+            expected = T.tensor([v for seq in t.view(-1,95).tolist() for v in independent(seq)])
+            assert T.equal(alt,expected)
+        else:
+            alt = lookup(t)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             hexfile(path,'tokens',t,12)
@@ -51,17 +54,17 @@ initial begin
   for(i=0;i<{len(t)};i=i+1) begin
     first=i%95==0; observed=first ? 0 : tokens[i-1];
     start=1; tick; start=0;
-    if(first) repeat(256) tick; else repeat(2) tick;
+    if(first) repeat({clear}) tick; else repeat({latency-1}) tick;
     if(hit!==(alt[i]!=4095) || (hit && suggestion!==alt[i])) $fatal(1,"cache %d",i);
   end
 end endmodule"""
-            simulate(path,(ROOT/'cache.v').read_text(),tb)
+            simulate(path,(root/'cache.v').read_text(),tb)
             checks.append((dataset,len(t),int((alt>=0).sum())))
             if dataset=='stage124':
-                route(path,ROOT,'cache','cache',[])
-    with (ROOT/'rows_cache.csv').open() as f:
+                route(path,root,'cache','cache',[])
+    with (root/'rows_cache.csv').open() as f:
         routes = list(csv.reader(f))
-    with (ROOT/'raw.csv').open('w') as f:
+    with (root/'raw.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
         out.writerow('method route cells ram MHz dataset tokens hits'.split())
         for row in routes:
