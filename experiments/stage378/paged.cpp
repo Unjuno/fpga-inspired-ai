@@ -1,4 +1,5 @@
 #include "../stage370/refill.cpp"
+#include "prefix.h"
 
 // Exactly 64 requests, eight lanes. Layout zero keeps the same issue
 // schedule and allocation bookkeeping but uses the dense attention path.
@@ -6,7 +7,7 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
                     const int* limits,float* prefix,float* pool,float* y,
                     int* out,float* trace,int* stats) {
     if((page!=4 && page!=8 && page!=16) || budget<32 || budget>256 ||
-       budget%page || layout<0 || layout>3) return -1;
+       budget%page || layout<0 || layout>6) return -1;
     int free_list[64],frames[64][8],address[64][32],nfree=budget/page;
     for(int i=0;i<nfree;++i) free_list[i]=nfree-1-i;
     int len[64],queue[64],count=0,next=0,owned[64]={},slots[8];
@@ -22,6 +23,14 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
     alignas(64) float hidden[8*96],scratch[4*96*24];
     auto access=[&](int,int r,int layer,float* q,const float* rope,int t,float* a){
         if(r==64) return attention(q,rope,t,scratch,a);
+        // Layouts 4–6 retain lane rotation and specialize prefix access.
+        if(layout>=4) {
+            auto pre=prefix+(12*r+layer*4)*64*24;
+            auto tail=pool+layer*4*budget*24;
+            if(layout==4) return prefix_attention<1,false>(q,rope,t,a,pre,tail,budget,address[r]);
+            if(layout==5) return prefix_attention<2,false>(q,rope,t,a,pre,tail,budget,address[r]);
+            return prefix_attention<2,true>(q,rope,t,a,pre,tail,budget,address[r]);
+        }
         attention_at(q,rope,t,[&](int plane,int j){
             int p=layer*4+plane;
             if(j<64) return prefix+((12*r+p)*64+j)*24;
@@ -51,7 +60,7 @@ extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
             }
             int addr=frames[r][k/page]*page+k%page,span=std::min(page,8);
             if(layout==2) addr^=(addr/8)&7;
-            if(layout==3) addr=addr-addr%span+(addr+b)%span;
+            if(layout>=3) addr=addr-addr%span+(addr+b)%span;
             address[r][k]=addr;
             issued[b]=r;
             pos[b]=64+k;

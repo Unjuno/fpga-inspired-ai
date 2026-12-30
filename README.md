@@ -448,6 +448,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 378 — Shared paged KV in native greedy decoding](experiments/stage378/)
 - [Stage 379 — CPU cost of physical KV indexing](experiments/stage379/)
 - [Stage 380 — Payload savings versus unlimited dense refill](experiments/stage380/)
+- [Stage 381 — Split prefix scans and position-parallel attention](experiments/stage381/)
+- [Stage 382 — Measuring the cost of transposing prefix keys](experiments/stage382/)
+- [Stage 383 — Full pipeline crossover on a second prompt set](experiments/stage383/)
 
 ## Findings and limitations
 
