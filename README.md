@@ -638,6 +638,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 565 — Override the mixer on confident count predictions](experiments/stage565/)
 - [Stage 566 — Map calibrated selectors to iCE40 LUTs](experiments/stage566/)
 - [Stage 567 — Execute selected neural rows on CPU](experiments/stage567/)
+- [Stage 568 — Time prediction from token IDs through probability output](experiments/stage568/)
+- [Stage 569 — Precompute the training suffix distributions](experiments/stage569/)
+- [Stage 570 — Reuse the gathered count buffer for output](experiments/stage570/)
+- [Stage 571 — Verify suffix lookup and writable output isolation](experiments/stage571/)
+- [Stage 572 — Share equal columns for unobserved successors](experiments/stage572/)
+- [Stage 573 — Include column expansion in selective inference timing](experiments/stage573/)
 
 ## Findings and limitations
 
