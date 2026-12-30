@@ -1,3 +1,4 @@
+#include <type_traits>
 #include "../stage350/fuse.cpp"
 #include <immintrin.h>
 
@@ -52,9 +53,9 @@ void linear(const float* x,const float*& p,float* y,int n,int m,int tile) {
     p+=n*m;
 }
 
-template<int S,bool ragged=false>
+template<int S,bool ragged=false,class Access=decltype(nullptr)>
 void batch_step(const Config* c,const int* ids,int pos,float* kv,float* y,int tile,
-                const int* positions=nullptr,const int* slots=nullptr) {
+                const int* positions=nullptr,const int* slots=nullptr,Access access=nullptr) {
     const float* p=c->weights;
     alignas(64) float x[S][96],z[S*96],qkv[S*192],a[S*96],d[S*96],ff[S*384],mid[S*192];
     for(int b=0;b<S;++b) std::copy_n(c->embedding+96*ids[b],96,x[b]);
@@ -71,7 +72,9 @@ void batch_step(const Config* c,const int* ids,int pos,float* kv,float* y,int ti
         for(int b=0;b<S;++b) {
             int offset=ragged ? positions[b] : pos;
             int slot=ragged ? slots[b] : b;
-            attention(qkv+b*192,c->cis+offset*24,offset,kv+(slot*3+layer)*4*96*24,a+b*96);
+            if constexpr (!std::is_same_v<Access,decltype(nullptr)>)
+                access(b,slot,layer,qkv+b*192,c->cis+offset*24,offset,a+b*96);
+            else attention(qkv+b*192,c->cis+offset*24,offset,kv+(slot*3+layer)*4*96*24,a+b*96);
         }
         linear<S>(a,p,d,96,96,tile);
         for(int b=0;b<S;++b) for(int i=0;i<96;++i) x[b][i]+=d[b*96+i];

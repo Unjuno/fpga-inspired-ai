@@ -445,6 +445,9 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 375 — Bank rotation for paged KV reads](experiments/stage375/)
 - [Stage 376 — Independent ordered KV read streams](experiments/stage376/)
 - [Stage 377 — Live KV ownership under page reuse](experiments/stage377/)
+- [Stage 378 — Shared paged KV in native greedy decoding](experiments/stage378/)
+- [Stage 379 — CPU cost of physical KV indexing](experiments/stage379/)
+- [Stage 380 — Payload savings versus unlimited dense refill](experiments/stage380/)
 
 ## Findings and limitations
 

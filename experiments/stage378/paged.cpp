@@ -1,0 +1,78 @@
+#include "../stage370/refill.cpp"
+
+// Exactly 64 requests, eight lanes. Layout zero keeps the same issue
+// schedule and allocation bookkeeping but uses the dense attention path.
+extern "C" int paged(const Config* c,int page,int budget,int layout,int stop,
+                    const int* limits,float* prefix,float* pool,float* y,
+                    int* out,float* trace,int* stats) {
+    if((page!=4 && page!=8 && page!=16) || budget<32 || budget>256 ||
+       budget%page || layout<0 || layout>3) return -1;
+    int free_list[64],frames[64][8],address[64][32],nfree=budget/page;
+    for(int i=0;i<nfree;++i) free_list[i]=nfree-1-i;
+    int len[64],queue[64],count=0,next=0,owned[64]={},slots[8];
+    std::fill_n(slots,8,64);
+    uint8_t banned[2048]={};
+    for(int i=0;i<64;++i) {
+        if(limits[i]<1 || limits[i]>32) return -2;
+        len[i]=1;
+        out[32*i]=predict(c,nullptr,nullptr,y+96*i,0,63,banned);
+        if(limits[i]>1 && out[32*i]!=stop) queue[count++]=i;
+    }
+    int ticks=0,blocked=0,peak=0,allocs=0;
+    alignas(64) float hidden[8*96],scratch[4*96*24];
+    auto access=[&](int,int r,int layer,float* q,const float* rope,int t,float* a){
+        if(r==64) return attention(q,rope,t,scratch,a);
+        attention_at(q,rope,t,[&](int plane,int j){
+            int p=layer*4+plane;
+            if(j<64) return prefix+((12*r+p)*64+j)*24;
+            return pool+(p*budget+address[r][j-64])*24;
+        },a);
+    };
+    while(true) {
+        int order[8],active=0,pos[8]={},ids[8]={},issued[8];
+        std::fill_n(issued,8,64);
+        for(int b=0;b<8;++b) {
+            if(slots[b]==64 && next<count) slots[b]=queue[next++];
+            if(slots[b]!=64) order[active++]=b;
+        }
+        if(!active) break;
+        std::sort(order,order+active,[&](int a,int b){return slots[a]<slots[b];});
+        int oldest=slots[order[0]];
+        for(int h=0;h<active;++h) {
+            int b=order[h],r=slots[b],k=len[r]-1;
+            if(k%page==0) {
+                if(nfree<1 || (h && nfree<=32/page-owned[oldest])) {
+                    if(!h) return -3;
+                    ++blocked;
+                    continue;
+                }
+                frames[r][owned[r]++]=free_list[--nfree];
+                ++allocs;
+            }
+            int addr=frames[r][k/page]*page+k%page,span=std::min(page,8);
+            if(layout==2) addr^=(addr/8)&7;
+            if(layout==3) addr=addr-addr%span+(addr+b)%span;
+            address[r][k]=addr;
+            issued[b]=r;
+            pos[b]=64+k;
+            ids[b]=out[32*r+k];
+        }
+        ++ticks;
+        peak=std::max(peak,budget-page*nfree);
+        if(layout) batch_step<8,true>(c,ids,0,nullptr,hidden,32,pos,issued,access);
+        else batch_step<8,true>(c,ids,0,prefix,hidden,32,pos,issued);
+        for(int b=0;b<8;++b) {
+            int r=issued[b];
+            if(r==64) continue;
+            if(trace) std::copy_n(hidden+96*b,96,trace+(31*r+len[r]-1)*96);
+            int token=predict(c,nullptr,nullptr,hidden+96*b,0,63,banned);
+            out[32*r+len[r]++]=token;
+            if(token==stop || len[r]==limits[r]) {
+                while(owned[r]) free_list[nfree++]=frames[r][--owned[r]];
+                slots[b]=64;
+            }
+        }
+    }
+    stats[0]=blocked; stats[1]=peak; stats[2]=allocs;
+    return nfree==budget/page ? ticks : -4;
+}
