@@ -318,6 +318,16 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 260 — Delay-line qualification and cooldown RTL](experiments/stage260/)
 - [Stage 261 — Stress the observed token equality](experiments/stage261/)
 
+### Temporal reuse in integer output heads
+
+- [Stage 262 — Event-driven projection updates](experiments/stage262/)
+- [Stage 263 — Event detector width](experiments/stage263/)
+- [Stage 264 — Temporal top-K certificate](experiments/stage264/)
+- [Stage 265 — Conservative anchor compression](experiments/stage265/)
+- [Stage 266 — Double-buffered bound RTL](experiments/stage266/)
+- [Stage 267 — Count unsuccessful certificate attempts](experiments/stage267/)
+- [Stage 268 — Progressive candidate expansion](experiments/stage268/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.

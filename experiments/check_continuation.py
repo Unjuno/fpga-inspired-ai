@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -890,6 +890,50 @@ def main():
         first,diff = int(r['first_diff']),int(r['token_diff'])
         assert 0<=first<=32 and 0<=diff<=32-first and (first==32)==(diff==0)
         assert abs(int(r['correct'])-int(r['ctx_correct']))<=diff
+    events = lookup(262,'seed dataset mode')
+    for stage in (262,263):
+        for (seed,d,m),r in lookup(stage,'seed dataset mode').items():
+            base = events[seed,d,'dense']
+            t = int(base['tokens'])
+            assert r['tokens']==base['tokens'] and t in (30305,30780)
+            assert abs(int(r['correct'])-int(base['correct']))<=int(r['flips'])<=t
+            assert 24*(t//95)<=int(r['writes'])<=24*t
+            if m in ('dense','0'):
+                assert r['flips']==r['max_error']=='0'
+            else:
+                assert int(r['max_error'])<=int(m.split('_')[-1])
+            if stage==263:
+                assert int(r['scans'])<=int(r['writes'])<=24*int(r['scans'])
+                assert int(r['writes'])<=int(r['lanes'])<=4*int(r['writes'])
+                if m.startswith('4_') or m=='dense':
+                    ref = events[seed,d,m.split('_')[-1]]
+                    assert all(r[k]==ref[k] for k in ref if k!='mode')
+    bounds = {str(n):lookup(n,'seed dataset k bound shift') for n in (264,265)}
+    for stage,group in bounds.items():
+        for key,r in group.items():
+            seed,d,k,kind,shift = key
+            base = events[seed,d,'dense']
+            assert r['correct']==base['correct'] and r['tokens']==base['tokens']
+            t = int(r['tokens'])
+            assert 0<=int(r['changed'])<=int(r['skips'])<=t-t//95
+            if k=='1':
+                assert int(r['changed'])==0
+            if stage=='265' and shift=='0':
+                assert r==bounds['264'][key]
+    for (shift,route),r in lookup(266,'shift route').items():
+        assert int(r['tokens'])==11*95 and 0<int(r['skips'])<=11*94
+    budget = lookup(267,'stage seed dataset k bound shift')
+    for (n,*fields),r in budget.items():
+        ref = bounds[n][tuple(fields)]
+        assert r['skips']==ref['skips'] and r['tokens']==ref['tokens']
+        assert int(r['projected_words'])==sum(int(r[k]) for k in ('full_words','candidate_words','bound_words'))
+    plans = lookup(268,'seed dataset plan')
+    for (seed,d,plan),r in plans.items():
+        last = plan.split('-')[-1]
+        assert r['skips']==plans[seed,d,last]['skips']
+        assert int(r['words'])==(int(r['tokens'])-int(r['skips']))*2944+8*int(r['candidates'])
+        if plan=='32':
+            assert r['words']==budget['264',seed,d,'32','independent','0']['projected_words']
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
