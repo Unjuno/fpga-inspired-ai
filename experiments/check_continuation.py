@@ -22,7 +22,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18,57870,30,46296,39,15,34470,24,24,34470,30,36,36,41364,583,28890,30,583,30,4656,240,10008,24,280,5820,300,10854,27,30,5820,300,9558,27,9312,480]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18,57870,30,46296,39,15,34470,24,24,34470,30,36,36,41364,583,28890,30,583,30,4656,240,10008,24,280,5820,300,10854,27,30,5820,300,9558,27,9312,480,583,60,22140,20,18946,18,6642]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -1067,7 +1067,7 @@ def main():
     fields = 'seed mode input window policy'
     previous = lookup(291,fields)
     sliced = lookup(293,fields)
-    for stage in (293,295,298,301,305,307,313,318,323):
+    for stage in (293,295,298,301,305,307,313,318,323,329,333):
         for key,r in lookup(stage,fields).items():
             p = key[-1]
             assert r['bounds']==r['tries']=='31' and r['rescued']=='0'
@@ -1089,7 +1089,7 @@ def main():
         if p not in ('identity','ordered'):
             cuts = [r['cut'] for r in group]
             assert cuts==cuts[:8]*4
-    for stage in (294,296,297,299,302,303,304,308,314,319,324):
+    for stage in (294,296,297,299,302,303,304,308,314,319,324,328,332):
         for (mode,route),r in lookup(stage,'mode route').items():
             assert (r['beats'],r['queries'],r['cycles'],r['ram'])==('2048','403','5','0')
             assert float(r['MHz'])>0 and int(r['cells'])>0
@@ -1322,6 +1322,42 @@ def main():
         top = max((a for a in data[321] if a['method']==r['method']),key=lambda a:int(a['total']))
         assert all(top[k]==v for k,v in r.items())
     assert {r['mode'] for r in data[324]}=={r['policy'] for r in data[323]}
+    for a,b in zip(data[306],data[327]):
+        assert all(b[k]==v for k,v in a.items())
+        assert int(b['pressure'])==int(b['data'])+int(b['address'])
+    for stage in (327,331):
+        score = -1
+        for r in sorted(data[stage],key=lambda a:(int(a['pressure']),-int(a['total']))):
+            assert int(r['front'])==int(int(r['total'])>score)
+            score = max(score,int(r['total']))
+    merged = {}
+    for stage in (306,311,316,321,325):
+        for i,r in enumerate(data[stage]):
+            a = merged.setdefault(r['mask'],(stage,i,r['total']))
+            assert a[2]==r['total']
+    assert len(merged)==len(lookup(331,'mask'))
+    for r in data[331]:
+        assert merged[r['mask']]==(int(r['stage']),int(r['index']),r['total'])
+    for stage in (328,332):
+        assert {r['mode'] for r in data[stage]}=={r['policy'] for r in data[stage+1]}
+        assert all(int(r['wires'])>0 for r in data[stage])
+    assert {r['mode'] for r in data[332]}=={r['pressure'] for r in data[331] if r['front']=='1'}
+    for (key,),r in lookup(330,'id').items():
+        runs = [a for a in data[328] if a['mode']==key]
+        assert len(runs)==3 and {a['cells'] for a in runs}=={r['cells']}
+        assert sorted(int(a['wires']) for a in runs)[1]==int(r['wires'])
+        assert sorted(float(a['MHz']) for a in runs)[1]==float(r['MHz'])
+        assert r['pressure']==data[327][int(key)]['pressure']
+        for k in ('skips','cost'):
+            assert int(r[k])==sum(int(a[k]) for a in data[329] if a['policy']==key)
+    old = lookup(328,'mode route')
+    for (mode,route),r in lookup(332,'mode route').items():
+        if mode=='40':
+            assert r==dict(old['270',route],mode=mode)
+    samples = lookup(329,fields)
+    for key,r in lookup(333,fields).items():
+        if key[-1]=='40':
+            assert r==dict(samples[key[:-1]+('270',)],policy='40')
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

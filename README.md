@@ -394,6 +394,13 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 324 — Routed cost of multilevel finalists](experiments/stage324/)
 - [Stage 325 — Coarse search duration](experiments/stage325/)
 - [Stage 326 — Transfer versus coarse search duration](experiments/stage326/)
+- [Stage 327 — Comparator input pressure](experiments/stage327/)
+- [Stage 328 — Routed wire counts by pressure](experiments/stage328/)
+- [Stage 329 — Replay all routed allocations](experiments/stage329/)
+- [Stage 330 — Predicted pressure versus routed resources](experiments/stage330/)
+- [Stage 331 — Expanded calibration frontier](experiments/stage331/)
+- [Stage 332 — Route the expanded frontier](experiments/stage332/)
+- [Stage 333 — Expanded frontier on the same documents](experiments/stage333/)
 
 ## Findings and limitations
 

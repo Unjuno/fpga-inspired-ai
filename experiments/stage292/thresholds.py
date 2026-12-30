@@ -47,7 +47,7 @@ def main(mode):
     verify(ROOT,mode,limits,design(limits))
 
 
-def verify(root,mode,limits,src,order=None):
+def verify(root,mode,limits,src,order=None,router=route):
     w = len(limits)
     rng = random.Random(292)
     words,expected,flags,answers = [],[],[],[]
@@ -98,7 +98,7 @@ initial begin
   end
 end endmodule"""
         simulate(path,src,tb)
-        route(path,root,mode,'top',[len(expected),flags.count(0),w//8+1])
+        router(path,root,mode,'top',[len(expected),flags.count(0),w//8+1])
 
 
 if __name__=='__main__':
