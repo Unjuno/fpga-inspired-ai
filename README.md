@@ -251,6 +251,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 193 — sparse and clustered exceptions](experiments/stage193/)
 - [Stage 194 — activation-aware exception factors](experiments/stage194/)
 - [Stage 195 — directly trained exception factors](experiments/stage195/)
+- [Stage 196 — matched exception acceptance rates](experiments/stage196/)
+- [Stage 197 — pre-execution gates](experiments/stage197/)
+- [Stage 198 — exact integer early termination](experiments/stage198/)
+- [Stage 199 — dynamic column ordering](experiments/stage199/)
 
 ## Findings and limitations
 
