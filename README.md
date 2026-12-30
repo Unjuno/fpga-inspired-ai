@@ -441,6 +441,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 371 — Refill under known output budgets](experiments/stage371/)
 - [Stage 372 — Token-triggered termination and oracle ordering](experiments/stage372/)
 - [Stage 373 — Bounding the in-order retirement window](experiments/stage373/)
+- [Stage 374 — Demand paging with a progress guarantee](experiments/stage374/)
+- [Stage 375 — Bank rotation for paged KV reads](experiments/stage375/)
+- [Stage 376 — Independent ordered KV read streams](experiments/stage376/)
+- [Stage 377 — Live KV ownership under page reuse](experiments/stage377/)
 
 ## Findings and limitations
 
