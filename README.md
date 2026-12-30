@@ -559,6 +559,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 489 — Route two-flow quota and arbitration logic](experiments/stage489/)
 - [Stage 490 — Connect tagged dispatch to a folded head](experiments/stage490/)
 - [Stage 491 — Locate the bottleneck after connecting the dispatcher](experiments/stage491/)
+- [Stage 492 — Preselect the next flow from opposite queue ends](experiments/stage492/)
+- [Stage 493 — Late arrivals and immutable preselection](experiments/stage493/)
+- [Stage 494 — Register the next service opportunity](experiments/stage494/)
+- [Stage 495 — Hold out three placements for service prediction](experiments/stage495/)
+- [Stage 496 — Reset and contention stress for registered scheduling](experiments/stage496/)
 
 ## Findings and limitations
 

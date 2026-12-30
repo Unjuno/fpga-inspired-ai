@@ -40,6 +40,7 @@ def trial(pattern,seed,reserve,mode,trace=None):
     maximum = [0,0]
     admit = turn = streak = free = t = 0
     peak = [0,0]
+    locked = None
     while sum(map(len,delays))<384:
         assert t<20000
         req = [sent[i]<len(jobs[i]) and jobs[i][sent[i]]<=t for i in (0,1)]
@@ -48,6 +49,8 @@ def trial(pattern,seed,reserve,mode,trace=None):
         if t>=free and sum(sizes):
             if min(sizes)==0:
                 run = int(sizes[1]>0)
+            elif mode=='lock':
+                run = locked
             elif mode=='rr' or (mode=='cap3' and streak>=3):
                 run = turn
             elif mode=='old':
@@ -78,6 +81,8 @@ def trial(pattern,seed,reserve,mode,trace=None):
             queued[push].append((t,ids[push]))
             sent[push] += 1
             admit = 1-push
+        if mode=='lock' and (run>=0 or locked is None):
+            locked = next((i for i in (turn,1-turn) if queued[i]),None)
         assert sum(map(len,queued))<=8
         for i in (0,1):
             peak[i] = max(peak[i],len(queued[i]))

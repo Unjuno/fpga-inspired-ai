@@ -64,12 +64,12 @@ def events(pattern,seed,r,m):
 
 
 @T.inference_mode()
-def main(path):
+def main(path,root=ROOT,builder=joined,policies=None):
     assert T.get_num_threads()==1
     _,train = corpus(ROOT.parent/'stage352')
     _,test = corpus(ROOT.parent/'stage364')
     api = build(path)
-    with (ROOT/'raw.csv').open('w') as f:
+    with (root/'raw.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
         out.writerow('head pattern reserve mode cycles jobs'.split())
         for head in (116,117,118):
@@ -83,11 +83,11 @@ def main(path):
                 answers.extend(((data[2].reshape(-1,4)[:512]&32767)<<(15*np.arange(4))).sum(1))
             np.savetxt(path/'memory.hex',memory,fmt='%08x')
             np.savetxt(path/'answers.hex',answers,fmt='%015x')
-            for r,m in [(4,'rr'),(0,'rr'),(1,'rr'),(1,'long'),(1,'cap3'),(1,'old')]:
+            for r,m in policies or [(4,'rr'),(0,'rr'),(1,'rr'),(1,'long'),(1,'cap3'),(1,'old')]:
                 for pattern in PATTERNS:
-                    words = events(pattern,11,r,m)
+                    words = events(pattern,11,r,m if policies is None or m=='lock' else 'rr')
                     np.savetxt(path/'events.hex',words,fmt='%09x')
-                    simulate(path,joined(codes,r,m),TB.replace('TICKS',str(len(words))))
+                    simulate(path,builder(codes,r,m),TB.replace('TICKS',str(len(words))))
                     out.writerow([head,pattern,r,m,len(words),384])
                 f.flush()
 
