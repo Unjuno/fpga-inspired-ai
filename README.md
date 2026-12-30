@@ -624,6 +624,15 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 554 — Check release state across long and short phases](experiments/stage554/)
 - [Stage 555 — Replay phase changes after mapping](experiments/stage555/)
 
+### Functional decomposition in learned token tables
+
+- [Stage 556 — Learn a binary bottleneck inside four-input token tables](experiments/stage556/)
+- [Stage 557 — Sweep all six bound pairs](experiments/stage557/)
+- [Stage 558 — Compare conventional four-token mixers](experiments/stage558/)
+- [Stage 559 — Verify the two-level lookup and measure thresholding loss](experiments/stage559/)
+- [Stage 560 — Audit exact context reuse and a count baseline](experiments/stage560/)
+- [Stage 561 — Combine interpolated counts and learned tables](experiments/stage561/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
