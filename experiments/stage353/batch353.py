@@ -12,10 +12,10 @@ TILES = (-1,0,16,32,48,96)
 STREAMS = (1,2,4,8)
 
 
-def build(folder,flags=()):
+def build(folder,flags=(),source=ROOT/'reuse.cpp'):
     if 'avx512f' not in Path('/proc/cpuinfo').read_text():
         raise RuntimeError('Requires AVX-512F')
-    api = compile_api(folder,ROOT/'reuse.cpp',flags)
+    api = compile_api(folder,source,flags)
     p,i = C.c_void_p,C.c_int
     api.batch.argtypes = [p,i,i,p,i,p,p,p,p]
     api.batch.restype = i

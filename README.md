@@ -426,6 +426,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 356 — Same-tile SIMD control](experiments/stage356/)
 - [Stage 357 — Batch fill versus queue delay](experiments/stage357/)
 - [Stage 358 — Repeat the noisy two-stream control](experiments/stage358/)
+- [Stage 359 — Double-buffered prefill and decode](experiments/stage359/)
+- [Stage 360 — Buffer depth and pipeline drain](experiments/stage360/)
+- [Stage 361 — Pipeline transfer across feedback modes](experiments/stage361/)
+- [Stage 362 — Native feedback loop](experiments/stage362/)
+- [Stage 363 — One versus two logical CPUs](experiments/stage363/)
+- [Stage 364 — Tail padding and ordered retirement](experiments/stage364/)
 
 ## Findings and limitations
 
