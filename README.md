@@ -495,6 +495,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 425 — Linking the pool to delayed history feedback](experiments/stage425/)
 - [Stage 426 — Do fewer blocked cycles offset allocator delay?](experiments/stage426/)
 - [Stage 427 — Holding external job time fixed across clock rates](experiments/stage427/)
+- [Stage 428 — Sharing FIFO links with a free list](experiments/stage428/)
+- [Stage 429 — Lazy initialization of descriptor links](experiments/stage429/)
+- [Stage 430 — Checking ownership across interrupted traffic](experiments/stage430/)
+- [Stage 431 — Direct slot recycling with a bitmap](experiments/stage431/)
+- [Stage 432 — Bit transitions in allocator state](experiments/stage432/)
 
 ## Findings and limitations
 
