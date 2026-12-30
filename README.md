@@ -306,6 +306,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 248 — Projected scan cost on greedy histories](experiments/stage248/)
 - [Stage 249 — Greedy feedback through the integrated head](experiments/stage249/)
 - [Stage 250 — Bit-parallel prompt matching](experiments/stage250/)
+- [Stage 251 — Require repeated endpoints for long matches](experiments/stage251/)
+- [Stage 252 — Bounded priority selection](experiments/stage252/)
+- [Stage 253 — Streaming prompt scan with parallel reducers](experiments/stage253/)
+- [Stage 254 — Fixed-history truncation audit](experiments/stage254/)
+- [Stage 255 — Share one reducer across suffix lengths](experiments/stage255/)
+- [Stage 256 — Replay only when the selected endpoint set changes](experiments/stage256/)
 
 ## Findings and limitations
 

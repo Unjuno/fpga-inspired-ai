@@ -27,19 +27,23 @@ class ShiftMatch:
         for endpoints in reversed(self.levels[1:]):
             if not endpoints:
                 continue
-            a,b,n,m = -1,-1,0,0
-            while endpoints:
-                bit = endpoints & -endpoints
-                token = self.ids[bit.bit_length()]
-                endpoints ^= bit
-                if token==a:
-                    n = min(3,n+1)
-                elif token==b:
-                    a,n,b,m = b,min(3,m+1),a,n
-                else:
-                    a,n,b,m = token,1,a,n
-            return a,n,b,m
+            return self.reduce_mask(endpoints)
         return -1,0,-1,0
+
+    def reduce_mask(self,endpoints):
+        a,b,n,m = -1,-1,0,0
+        while endpoints:
+            bit = endpoints & -endpoints
+            token = self.ids[bit.bit_length()]
+            endpoints ^= bit
+            if token==a:
+                n = min(3,n+1)
+            elif token==b:
+                a,n,b,m = b,min(3,m+1),a,n
+            else:
+                a,n,b,m = token,1,a,n
+        return a,n,b,m
+
 
     def observe(self,token,base,generated):
         self.advance(token)
