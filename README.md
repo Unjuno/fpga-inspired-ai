@@ -328,6 +328,16 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 267 — Count unsuccessful certificate attempts](experiments/stage267/)
 - [Stage 268 — Progressive candidate expansion](experiments/stage268/)
 
+### Banked shortlist selection and routing
+
+- [Stage 269 — One temporal candidate per bank](experiments/stage269/)
+- [Stage 270 — Trade bank count for local depth](experiments/stage270/)
+- [Stage 271 — Place competing IDs in separate banks](experiments/stage271/)
+- [Stage 272 — Stream winners and the rejected-score cutoff](experiments/stage272/)
+- [Stage 273 — Search sparse XOR bank addresses](experiments/stage273/)
+- [Stage 274 — Register the rejected score](experiments/stage274/)
+- [Stage 275 — Parallel insertion for multiple winners per bank](experiments/stage275/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
