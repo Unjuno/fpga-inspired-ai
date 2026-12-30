@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -763,6 +763,30 @@ def main():
                 assert ref['n'+d[-3:]]==r['tokens']
                 assert ref['accepted'+d[-3:]]==r['accepted']
                 assert ref['hits'+d[-3:]]==r['cache_correct']
+    for stage,control in ((234,'long'),(235,'recent')):
+        policies = lookup(stage,'dataset seed mode')
+        for (d,seed,mode),r in policies.items():
+            ref = tiers[seed,d,'3x128-2x128','2','fifo']
+            assert int(r['correct'])==int(r['baseline'])+int(r['hits'])-int(r['lost'])
+            assert r['baseline']==ref['baseline']
+            if mode==control:
+                assert all(r[k]==ref[k] for k in ('hits','lost','correct','tokens'))
+            if stage==234:
+                assert int(r['long_wins'])+int(r['short_wins'])<=int(r['conflicts'])
+            else:
+                assert int(r['accepted'])==int(ref['matches'])-(int(r['second']) if mode=='unique' else 0)
+    runs = lookup(236,'seed mode input window')
+    for group,control,reference,other in ((runs,'recent',rollout,'tiers'),
+            (lookup(239,'seed mode input window'),'fallback',runs,'unique')):
+        for (seed,mode,key,w),r in group.items():
+            assert 0<=int(r['changes'])<=int(r['uses'])<=int(r['matches'])<=32
+            if mode==control:
+                ref = reference[seed,other,key,w]
+                assert all(r[k]==ref[k] for k in r if k!='mode')
+    for (d,route),r in lookup(237,'dataset route').items():
+        assert r['hits']==policies[d,'117','frequent']['accepted']
+    for r in data[238]:
+        assert int(r['cycles'])==4*int(r['tokens'])+3336*int(r['misses'])+408*int(r['pairs'])
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

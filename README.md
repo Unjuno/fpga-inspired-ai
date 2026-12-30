@@ -289,6 +289,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 231 — global and local confidence RTL](experiments/stage231/)
 - [Stage 232 — early and late cache windows](experiments/stage232/)
 - [Stage 233 — net benefit of confidence gates](experiments/stage233/)
+- [Stage 234 — Tournament arbitration](experiments/stage234/)
+- [Stage 235 — Two distinct successors](experiments/stage235/)
+- [Stage 236 — Arbitration under feedback](experiments/stage236/)
+- [Stage 237 — Saturating successor counters in RTL](experiments/stage237/)
+- [Stage 238 — Pair scan on the integrated integer head](experiments/stage238/)
+- [Stage 239 — Selective neural pair comparison](experiments/stage239/)
 
 ## Findings and limitations
 

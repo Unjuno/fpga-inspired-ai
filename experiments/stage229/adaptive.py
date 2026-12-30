@@ -49,7 +49,7 @@ MODES = ['global_freeze','global_self','global_shadow','local_freeze','local_sel
 
 
 @T.no_grad()
-def evaluate(seed,root,modes,factory):
+def evaluate(seed,root,modes,factory,*,rank=None):
     names,truth = corpus()
     logits = scorer(seed)
     with (root/f'rows_{seed}.csv').open('w') as f:
@@ -63,10 +63,13 @@ def evaluate(seed,root,modes,factory):
                 keys = [(i,tuple(seq)) for i,_,_,seq,_ in jobs]
                 unique = list(dict.fromkeys(keys))
                 inputs = T.tensor([batch[i,:64].tolist()+list(seq) for i,seq in unique])
-                predictions = T.cat([logits(x).argmax(1) for x in inputs.split(64)])
+                scores = T.cat([logits(x) for x in inputs.split(64)])
+                predictions = scores.argmax(1)
+                if rank:
+                    by_key = dict(zip(unique,scores))
                 base = dict(zip(unique,predictions.tolist()))
                 for key,(_,_,state,seq,counts) in zip(keys,jobs):
-                    alt,take = state.choose()
+                    alt,take = rank(state,by_key[key]) if rank else state.choose()
                     token = alt if take else base[key]
                     counts[0] += alt>=0
                     counts[1] += take
