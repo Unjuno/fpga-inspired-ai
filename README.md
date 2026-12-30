@@ -531,6 +531,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 461 — Trace logical registers through HX8K routing](experiments/stage461/)
 - [Stage 462 — Schedule by fanout or routed wire count](experiments/stage462/)
 - [Stage 463 — Rotate held-out placements for scheduling](experiments/stage463/)
+- [Stage 464 — Split high-fanout weight registers after synthesis](experiments/stage464/)
+- [Stage 465 — Replay replicated iCE40 primitives](experiments/stage465/)
+- [Stage 466 — Transfer a fixed spatial split to fresh placements](experiments/stage466/)
+- [Stage 467 — Retrospective selection of register replication](experiments/stage467/)
+- [Stage 468 — Fresh placement test of the replication rule](experiments/stage468/)
 
 ## Findings and limitations
 
