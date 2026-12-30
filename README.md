@@ -473,6 +473,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 403 — Fixed-point history controller and timing failure](experiments/stage403/)
 - [Stage 404 — Transferring history between affinity schedules](experiments/stage404/)
 - [Stage 405 — Replicating the update logic across context banks](experiments/stage405/)
+- [Stage 406 — How many bits does feedback need?](experiments/stage406/)
+- [Stage 407 — Pipelined decisions with delayed feedback](experiments/stage407/)
+- [Stage 408 — Transferring time formats to other workloads](experiments/stage408/)
+- [Stage 409 — Looking past busy history contexts](experiments/stage409/)
 
 ## Findings and limitations
 
