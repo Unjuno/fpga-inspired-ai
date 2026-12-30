@@ -9,18 +9,18 @@ from quorum import Quorum,both
 from projection import route,simulate
 
 
-def expected(rows,d):
+def expected(rows,d,factory=None):
     for row in rows:
-        state = Quorum(row[:64],f'{d}_2')
+        state = factory(row[:64]) if factory else Quorum(row[:64],f'{d}_2')
         for token in row[64:]:
             a,n,b,m = state.pair()
             yield (max(0,a)<<15)|(n<<13)|(max(0,b)<<2)|m
             state.advance(token)
 
 
-def main(d,root=ROOT,shared=False,replay=None):
+def main(d,root=ROOT,shared=False,replay=None,*,factory=None,design=None,label=None):
     rows = both()[1].tolist()
-    ref = list(expected(rows,d))
+    ref = list(expected(rows,d,factory))
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
         (path/'ids').write_text(''.join(f'{x:x}\n' for row in rows for x in row))
@@ -60,12 +60,12 @@ initial begin
     end
   end
 end endmodule"""
-        src = (root/('shared.v' if shared else 'scan.v')).read_text().replace('parameter D=6',f'parameter D={d}')
+        src = design or (root/('shared.v' if shared else 'scan.v')).read_text().replace('parameter D=6',f'parameter D={d}')
         simulate(path,src,tb)
         fields = [len(ref),sum(bool(x) for x in ref),sum(bool(x&3) for x in ref)]
         if shared:
             fields.append(sum(replays))
-        route(path,root,str(d),'scan',fields)
+        route(path,root,label or str(d),'scan',fields)
 
 
 if __name__=='__main__':

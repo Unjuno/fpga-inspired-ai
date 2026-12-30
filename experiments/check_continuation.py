@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -866,6 +866,30 @@ def main():
         assert 0<=int(r['replays'])<=int(shared[key]['replays'])<=int(r['hits'])
         if key[0]=='2':
             assert r['replays']=='0'
+    spaced = lookup(257,'seed mode input window')
+    quorum = lookup(251,'seed mode input window')
+    for (seed,m,key,w),r in spaced.items():
+        if m in ('6_1','32_1'):
+            ref = quorum[seed,m.split('_')[0]+'_2',key,w]
+            assert all(r[k]==ref[k] for k in r if k!='mode')
+    for (seed,d,key,w),r in lookup(258,'seed depth input window').items():
+        assert int(r['token_diff'])==0 and 0<=int(r['path_diff'])<=32
+        for p,suffix in (('','_1'),('ctx_','_context')):
+            full,pair,single = [int(r[p+k]) for k in ('full','pair','single')]
+            assert min(full,pair,single)>=0 and full+pair+single==32
+            assert int(spaced[seed,d+suffix,key,w]['uses'])==pair+single
+    for (seed,m,key,w),r in lookup(259,'seed mode input window').items():
+        if m.startswith('all_'):
+            ref = spaced[seed,m.replace('all_','6_'),key,w]
+            assert all(r[k]==ref[k] for k in r if k!='mode')
+    for (_,route),r in lookup(260,'mode route').items():
+        ref = parallel['6',route]
+        assert r['queries']==ref['queries'] and r['hits']==ref['hits']
+        assert 0<int(r['pairs'])<=int(r['hits'])
+    for r in lookup(261,'seed depth input window').values():
+        first,diff = int(r['first_diff']),int(r['token_diff'])
+        assert 0<=first<=32 and 0<=diff<=32-first and (first==32)==(diff==0)
+        assert abs(int(r['correct'])-int(r['ctx_correct']))<=diff
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

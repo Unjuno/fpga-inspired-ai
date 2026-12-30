@@ -312,6 +312,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 254 — Fixed-history truncation audit](experiments/stage254/)
 - [Stage 255 — Share one reducer across suffix lengths](experiments/stage255/)
 - [Stage 256 — Replay only when the selected endpoint set changes](experiments/stage256/)
+- [Stage 257 — Minimum spacing between matching contexts](experiments/stage257/)
+- [Stage 258 — Compare emitted IDs and scoring paths](experiments/stage258/)
+- [Stage 259 — Filter overlapping successor evidence](experiments/stage259/)
+- [Stage 260 — Delay-line qualification and cooldown RTL](experiments/stage260/)
+- [Stage 261 — Stress the observed token equality](experiments/stage261/)
 
 ## Findings and limitations
 
