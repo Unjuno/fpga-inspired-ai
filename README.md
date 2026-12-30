@@ -420,6 +420,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 350 — Fuse activation projection and scoring](experiments/stage350/)
 - [Stage 351 — Fused trajectory verification](experiments/stage351/)
 - [Stage 352 — Paired holdout rollout benchmark](experiments/stage352/)
+- [Stage 353 — Broadcast one weight tile to multiple streams](experiments/stage353/)
+- [Stage 354 — Tune stream and tile widths](experiments/stage354/)
+- [Stage 355 — Frozen tiles on unseen tuning windows](experiments/stage355/)
+- [Stage 356 — Same-tile SIMD control](experiments/stage356/)
+- [Stage 357 — Batch fill versus queue delay](experiments/stage357/)
+- [Stage 358 — Repeat the noisy two-stream control](experiments/stage358/)
 
 ## Findings and limitations
 

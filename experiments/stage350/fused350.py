@@ -12,10 +12,10 @@ from bench348 import Native,T,config,pack,corpus,MODES,decode,backbone
 from native344 import blocked,cluster
 
 
-def compile_api(folder):
+def compile_api(folder,source=ROOT/'fuse.cpp',flags=()):
     so = str(Path(folder)/'fuse.so')
     subprocess.run(['g++','-O3','-std=c++17','-march=native','-ffp-contract=off','-shared','-fPIC',
-                    str(ROOT/'fuse.cpp'),'-o',so],check=True)
+                    *flags,str(source),'-o',so],check=True)
     api = C.CDLL(so)
     p,i = C.c_void_p,C.c_int
     for name,result,args in [('create_cache',p,[]),('destroy_cache',None,[p]),

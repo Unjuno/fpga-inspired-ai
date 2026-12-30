@@ -32,6 +32,36 @@ void norm(const float* x,const float*& p,float* y) {
     p+=96;
 }
 
+inline void attention(float* qkv,const float* rope,int t,float* kv,float* a) {
+    for(int i=0;i<144;i+=2) {
+        float re=qkv[i],im=qkv[i+1],c=rope[i%24],s=rope[i%24+1];
+        qkv[i]=re*c-im*s;
+        qkv[i+1]=re*s+im*c;
+    }
+    for(int g=0;g<2;++g) {
+        float* k=kv+g*96*24;
+        float* v=k+2*96*24;
+        std::copy_n(qkv+96+24*g,24,k+24*t);
+        std::copy_n(qkv+144+24*g,24,v+24*t);
+        for(int h=2*g;h<2*g+2;++h) {
+            float score[96],peak=-INFINITY,total=0;
+            for(int j=0;j<=t;++j) {
+                float sum=0;
+                for(int i=0;i<24;++i) sum+=qkv[h*24+i]*k[j*24+i];
+                score[j]=sum/std::sqrt(24.f);
+                peak=std::max(peak,score[j]);
+            }
+            for(int j=0;j<=t;++j) total+=(score[j]=std::exp(score[j]-peak));
+            float* out=a+24*h;
+            std::fill_n(out,24,0.f);
+            for(int j=0;j<=t;++j) {
+                float w=score[j]/total;
+                for(int i=0;i<24;++i) out[i]+=w*v[j*24+i];
+            }
+        }
+    }
+}
+
 template<int B>
 void step(const float* p,const float* token,const float* rope,int t,float* kv,float* y) {
     alignas(64) float x[96],z[96],qkv[192],a[96],d[96],ff[384];
@@ -39,33 +69,7 @@ void step(const float* p,const float* token,const float* rope,int t,float* kv,fl
     for(int layer=0;layer<3;++layer) {
         norm(x,p,z);
         project<96,192,B>(z,p,qkv);
-        for(int i=0;i<144;i+=2) {
-            float re=qkv[i],im=qkv[i+1],c=rope[i%24],s=rope[i%24+1];
-            qkv[i]=re*c-im*s;
-            qkv[i+1]=re*s+im*c;
-        }
-        for(int g=0;g<2;++g) {
-            float* k=kv+g*96*24;
-            float* v=k+2*96*24;
-            std::copy_n(qkv+96+24*g,24,k+24*t);
-            std::copy_n(qkv+144+24*g,24,v+24*t);
-            for(int h=2*g;h<2*g+2;++h) {
-                float score[96],peak=-INFINITY,total=0;
-                for(int j=0;j<=t;++j) {
-                    float sum=0;
-                    for(int i=0;i<24;++i) sum+=qkv[h*24+i]*k[j*24+i];
-                    score[j]=sum/std::sqrt(24.f);
-                    peak=std::max(peak,score[j]);
-                }
-                for(int j=0;j<=t;++j) total+=(score[j]=std::exp(score[j]-peak));
-                float* out=a+24*h;
-                std::fill_n(out,24,0.f);
-                for(int j=0;j<=t;++j) {
-                    float w=score[j]/total;
-                    for(int i=0;i<24;++i) out[i]+=w*v[j*24+i];
-                }
-            }
-        }
+        attention(qkv,rope,t,kv,a);
         kv+=4*96*24;
         project<96,96,B>(a,p,d);
         for(int i=0;i<96;++i) x[i]+=d[i];
