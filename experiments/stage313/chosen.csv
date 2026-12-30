@@ -1,0 +1,5 @@
+method,seed,step,mask,total
+random,0,62,3234286263,3512
+greedy,1,90,2576052781,3519
+anneal,1,72,698561447,3518
+reheat,0,69,965423797,3518

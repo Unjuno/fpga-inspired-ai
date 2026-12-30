@@ -378,6 +378,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 308 — Routed cost of search winners](experiments/stage308/)
 - [Stage 309 — Search rank transfer](experiments/stage309/)
 - [Stage 310 — Source sensitivity of lane allocation](experiments/stage310/)
+- [Stage 311 — Placement walks for mixed precision](experiments/stage311/)
+- [Stage 312 — Transfer by search budget](experiments/stage312/)
+- [Stage 313 — New documents for placement finalists](experiments/stage313/)
+- [Stage 314 — Physical cost of placement finalists](experiments/stage314/)
+- [Stage 315 — Exhaustive lane exchange barriers](experiments/stage315/)
 
 ## Findings and limitations
 
