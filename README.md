@@ -588,6 +588,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 518 — Price the shared request arbiter](experiments/stage518/)
 - [Stage 519 — Concentrate slow words in one writer](experiments/stage519/)
 - [Stage 520 — Check independent writers after iCE40 mapping](experiments/stage520/)
+- [Stage 521 — Bound speculative read progress across streams](experiments/stage521/)
+- [Stage 522 — Test bounded arbitration on held-out delay seeds](experiments/stage522/)
+- [Stage 523 — Does the credit counter pay for itself?](experiments/stage523/)
+- [Stage 524 — Verify mapped credit counters](experiments/stage524/)
 
 ## Findings and limitations
 
