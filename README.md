@@ -517,6 +517,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 447 — Exhaustive within-group term ordering](experiments/stage447/)
 - [Stage 448 — RTL replay of frozen term schedules](experiments/stage448/)
 - [Stage 449 — Route a registered activation selector](experiments/stage449/)
+- [Stage 450 — Fit reversible XOR codes to integer head transfers](experiments/stage450/)
+- [Stage 451 — Route both endpoints of a coded link](experiments/stage451/)
+- [Stage 452 — Self-inverse XOR codes with unchanged references](experiments/stage452/)
+- [Stage 453 — Physical cost of self-inverse link codes](experiments/stage453/)
 
 ## Findings and limitations
 
