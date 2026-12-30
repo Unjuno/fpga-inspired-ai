@@ -31,16 +31,17 @@ def cases(block):
 
 
 @T.inference_mode()
-def stream(executor,decoder,rows,caps,stop,width,policy,record=False):
+def stream(executor,decoder,rows,caps,stop,width,policy,record=False,*,workers=2):
     assert width in (8,16,32) and caps.shape==(64,) and caps.dtype==T.int32 and caps.is_contiguous()
     begin=now()
     size=bound(caps.tolist())
     count=64//width
     parallel=policy in ('dual','stripe','queue')
-    slots=2 if policy=='pingpong' or parallel else 1
+    assert workers==2 or (workers==4 and policy in ('stripe','queue') and count>=4)
+    slots=workers if parallel else (2 if policy=='pingpong' else 1)
     n=64 if policy=='bulk' else width
     pre=T.empty(slots,n,3,2,2,64,24)
-    key=T.empty(2 if parallel else 1,width,2,64,24)
+    key=T.empty(workers if parallel else 1,width,2,64,24)
     pool=T.empty(len(key),12,size,24)
     y=T.empty(slots,n,96)
     out=T.full((64,32),-1,dtype=T.int32)
@@ -96,7 +97,7 @@ def stream(executor,decoder,rows,caps,stop,width,policy,record=False):
                 work.put(i)
 
         def worker(owner):
-            for i in range(owner,count,2) if policy=='stripe' else range(count):
+            for i in range(owner,count,workers) if policy=='stripe' else range(count):
                 if policy=='queue':
                     try:
                         i=work.get_nowait()
@@ -104,9 +105,10 @@ def stream(executor,decoder,rows,caps,stop,width,policy,record=False):
                         break
                 events[i]=consume(i,produce(i,owner),owner)
 
-        other=executor.submit(worker,1)
+        pending=[executor.submit(worker,i) for i in range(1,workers)]
         worker(0)
-        other.result()
+        for future in pending:
+            future.result()
         assert all(events)
     else:
         raise ValueError(policy)

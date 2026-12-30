@@ -464,6 +464,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 394 — When overlap pays for a group boundary](experiments/stage394/)
 - [Stage 395 — Cap ordering across double-buffer boundaries](experiments/stage395/)
 - [Stage 396 — Removing barriers between independent decoders](experiments/stage396/)
+- [Stage 397 — Calibrating a four-entry dispatch table](experiments/stage397/)
+- [Stage 398 — Testing adaptive dispatch on separate prompts](experiments/stage398/)
+- [Stage 399 — Sensitivity to charging for CPU time](experiments/stage399/)
+- [Stage 400 — Stallable dispatch selector on iCE40](experiments/stage400/)
 
 ## Findings and limitations
 
