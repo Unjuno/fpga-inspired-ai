@@ -432,6 +432,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 362 — Native feedback loop](experiments/stage362/)
 - [Stage 363 — One versus two logical CPUs](experiments/stage363/)
 - [Stage 364 — Tail padding and ordered retirement](experiments/stage364/)
+- [Stage 365 — Wall-clock dynamic batch dispatch](experiments/stage365/)
+- [Stage 366 — Descriptor credits and upstream wait](experiments/stage366/)
+- [Stage 367 — Backpressured batch grant RTL](experiments/stage367/)
+- [Stage 368 — Grant controller safety proofs](experiments/stage368/)
+- [Stage 369 — Switching width under changing arrivals](experiments/stage369/)
 
 ## Findings and limitations
 

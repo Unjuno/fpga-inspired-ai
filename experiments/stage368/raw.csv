@@ -1,0 +1,11 @@
+mode,case,verified
+fixed4,reset,1
+fixed4,step,1
+fixed8,reset,1
+fixed8,step,1
+ready4,reset,1
+ready4,step,1
+ready8,reset,1
+ready8,step,1
+wait8,reset,1
+wait8,step,1
