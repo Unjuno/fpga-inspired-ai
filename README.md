@@ -482,6 +482,13 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 412 — Queue and 14-bit dispatch controller together](experiments/stage412/)
 - [Stage 413 — From issue cycles to estimated wall time](experiments/stage413/)
 - [Stage 414 — Predecoding each queued context](experiments/stage414/)
+- [Stage 415 — Distributed circular FIFOs with round-robin issue](experiments/stage415/)
+- [Stage 416 — Capacity partitioning versus arbitration](experiments/stage416/)
+- [Stage 417 — Routing matched-capacity queue organizations](experiments/stage417/)
+- [Stage 418 — Distributed issue with 14-bit history updates](experiments/stage418/)
+- [Stage 419 — When frequency compensates for bank imbalance](experiments/stage419/)
+- [Stage 420 — Shared ingress ahead of private queues](experiments/stage420/)
+- [Stage 421 — Routing a shared input and six single-entry banks](experiments/stage421/)
 
 ## Findings and limitations
 

@@ -35,11 +35,11 @@ endmodule
 """
 
 
-def vectors(path,d):
+def vectors(path,d,schedule=reference):
     cycles=grants=0
     with (path/'vectors').open('w') as f:
         for _,jobs in workloads():
-            lines,_=reference(jobs,d)
+            lines,_=schedule(jobs,d)
             print(1,*([0]*12),file=f)
             cycles+=len(lines)+1
             for t,(push,item,done,ready,_) in enumerate(lines):
