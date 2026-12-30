@@ -1,0 +1,7 @@
+depth,mode,cycles,overtakes,ram
+4,full,1870,48,0
+4,compact,1870,48,0
+8,full,1542,100,3
+8,compact,1542,100,2
+16,full,1166,155,3
+16,compact,1166,155,2

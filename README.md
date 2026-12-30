@@ -564,6 +564,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 494 — Register the next service opportunity](experiments/stage494/)
 - [Stage 495 — Hold out three placements for service prediction](experiments/stage495/)
 - [Stage 496 — Reset and contention stress for registered scheduling](experiments/stage496/)
+- [Stage 497 — Credit windows for variable-latency operand reads](experiments/stage497/)
+- [Stage 498 — Check reordered returns against native head results](experiments/stage498/)
+- [Stage 499 — Route the memory window with the dispatcher](experiments/stage499/)
+- [Stage 500 — Does returning ready data early help?](experiments/stage500/)
+- [Stage 501 — Store one tag per four tickets](experiments/stage501/)
+- [Stage 502 — Gate replay across response reordering and slot reuse](experiments/stage502/)
 
 ## Findings and limitations
 
