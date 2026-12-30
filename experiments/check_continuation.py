@@ -22,7 +22,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18,57870,30,46296,39,15,34470,24,24,34470,30,36,36,41364,583,28890,30,583,30,4656,240,10008,24,280]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18,57870,30,46296,39,15,34470,24,24,34470,30,36,36,41364,583,28890,30,583,30,4656,240,10008,24,280,5820,300,10854,27,30]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -1067,7 +1067,7 @@ def main():
     fields = 'seed mode input window policy'
     previous = lookup(291,fields)
     sliced = lookup(293,fields)
-    for stage in (293,295,298,301,305,307,313):
+    for stage in (293,295,298,301,305,307,313,318):
         for key,r in lookup(stage,fields).items():
             p = key[-1]
             assert r['bounds']==r['tries']=='31' and r['rescued']=='0'
@@ -1089,7 +1089,7 @@ def main():
         if p not in ('identity','ordered'):
             cuts = [r['cut'] for r in group]
             assert cuts==cuts[:8]*4
-    for stage in (294,296,297,299,302,303,304,308,314):
+    for stage in (294,296,297,299,302,303,304,308,314,319):
         for (mode,route),r in lookup(stage,'mode route').items():
             assert (r['beats'],r['queries'],r['cycles'],r['ram'])==('2048','403','5','0')
             assert float(r['MHz'])>0 and int(r['cells'])>0
@@ -1203,6 +1203,59 @@ def main():
         assert r['test_start']==lane_test[start][metric] and r['test_end']==lane_test[r['end']][metric]
         assert int(r['target'])==max(int(a[metric]) for a in lane_train.values())
         assert r['end_score']==r['target'] and r['barrier']==r['end_barrier']=='0'
+    passes = lookup(316,'method seed step')
+    transfer = lookup(317,'method seed budget')
+    for method in ('walk','lock','rollback','both','hill'):
+        for seed in map(str,range(12)):
+            current = int(walks['greedy',seed,'0']['mask'])
+            value = best = prefix = -1
+            locked = 0
+            for t in range(25):
+                steps = range(4*t-3,4*t+1) if t else [0]
+                block = [passes[method,seed,str(i)] for i in steps]
+                assert len({r['mask'] for r in block})==len(block)
+                for row in block:
+                    assert int(row['round'])==t and int(row['before'])==current
+                    mask = int(row['mask'])
+                    assert 0<mask<2**32 and mask.bit_count()==16
+                    assert (mask^current).bit_count()==(2 if t else 0) and not (mask^current)&locked
+                    assert int(row['total'])==sum(int(row[m]) for m in modes)
+                winner = max(block,key=lambda r:int(r['total']))
+                assert [r for r in block if r['selected']=='1']==[winner]
+                score = int(winner['total'])
+                if method!='hill' or score>=value:
+                    if method in ('lock','both'):
+                        locked |= current^int(winner['mask'])
+                    current,value = int(winner['mask']),score
+                if value>prefix:
+                    prefix,prefix_mask = value,current
+                if t%8==0:
+                    if method in ('rollback','both'):
+                        current,value = prefix_mask,prefix
+                    prefix,prefix_mask,locked = value,current,0
+                assert all(int(r['after'])==current for r in block)
+                if score>best:
+                    best,top = score,winner
+                if t in (0,4,8,16,24):
+                    b = transfer[method,seed,str(4*t)]
+                    assert b['mask']==top['mask'] and b['step']==top['step']
+                    assert int(b['calibration'])==best and sum(int(b[m]) for m in modes)==int(b['total'])
+    with (root/'stage318/chosen.csv').open() as f:
+        chosen = list(csv.DictReader(f))
+    assert len(chosen)==5
+    for r in chosen:
+        top = max((a for a in data[316] if a['method']==r['method']),key=lambda a:int(a['total']))
+        assert all(top[k]==v for k,v in r.items())
+    assert {r['mode'] for r in data[319]}=={r['policy'] for r in data[318]}
+    for (budget,metric,effect),r in lookup(320,'budget metric effect').items():
+        assert sum(int(r[k]) for k in ('wins','ties','losses'))==12
+        assert float(r['lo'])<=float(r['mean'])<=float(r['hi'])
+        def avg(m):
+            return sum(int(transfer[m,str(s),budget][metric]) for s in range(12))/12
+        a,b,c,d,h = map(avg,('walk','lock','rollback','both','hill'))
+        contrast = {'locking':(b-a+d-c)/2,'rollback':(c-a+d-b)/2,'interaction':d-c-b+a,
+                    'both_vs_hill':d-h,'both_vs_walk':d-a}
+        assert abs(float(r['mean'])-contrast[effect])<1e-9
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

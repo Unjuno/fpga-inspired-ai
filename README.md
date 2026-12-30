@@ -383,6 +383,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 313 — New documents for placement finalists](experiments/stage313/)
 - [Stage 314 — Physical cost of placement finalists](experiments/stage314/)
 - [Stage 315 — Exhaustive lane exchange barriers](experiments/stage315/)
+- [Stage 316 — Locked exchanges and best-prefix rollback](experiments/stage316/)
+- [Stage 317 — Transfer through successive passes](experiments/stage317/)
+- [Stage 318 — Frozen pass winners on new documents](experiments/stage318/)
+- [Stage 319 — Routed pass winners](experiments/stage319/)
+- [Stage 320 — Paired effects of locking and rollback](experiments/stage320/)
 
 ## Findings and limitations
 

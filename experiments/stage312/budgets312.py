@@ -9,8 +9,8 @@ sys.path.insert(0,str(ROOT.parent/'stage306'))
 from search306 import Trace,cluster,T,corpus,cuts,replay,MODES
 
 
-def winners():
-    with (ROOT.parent/'stage311/raw.csv').open() as f:
+def winners(source=ROOT.parent/'stage311'):
+    with (source/'raw.csv').open() as f:
         best = {}
         for row in csv.DictReader(f):
             key = row['method'],row['seed']
@@ -20,8 +20,8 @@ def winners():
                 yield dict(best[key],budget=row['step'])
 
 
-def main():
-    rows = list(winners())
+def main(root=ROOT,source=ROOT.parent/'stage311'):
+    rows = list(winners(source))
     masks = np.array([int(r['mask']) for r in rows],dtype=np.uint32)
     names,tokens = corpus(ROOT.parent/'stage307')
     cluster.MAPS = {'start':(T.arange(32),cuts(int(masks[0])))}
@@ -35,7 +35,7 @@ def main():
             with (Path(tmp)/'rows_116.csv').open() as f:
                 assert results[:,0].flatten().tolist()==[int(r[8]) for r in csv.reader(f)]
             totals += results.sum(2).T
-    with (ROOT/'raw.csv').open('w') as f:
+    with (root/'raw.csv').open('w') as f:
         out = csv.writer(f,lineterminator='\n')
         out.writerow(['method','seed','budget','step','mask','calibration',*MODES,'total'])
         for r,t in zip(rows,totals):
