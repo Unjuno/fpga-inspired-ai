@@ -284,6 +284,11 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 226 — veto repeated outputs on both paths](experiments/stage226/)
 - [Stage 227 — recent trigram filter RTL](experiments/stage227/)
 - [Stage 228 — paired rollout analysis by window and source](experiments/stage228/)
+- [Stage 229 — saturating cache confidence](experiments/stage229/)
+- [Stage 230 — successor write admission](experiments/stage230/)
+- [Stage 231 — global and local confidence RTL](experiments/stage231/)
+- [Stage 232 — early and late cache windows](experiments/stage232/)
+- [Stage 233 — net benefit of confidence gates](experiments/stage233/)
 
 ## Findings and limitations
 
