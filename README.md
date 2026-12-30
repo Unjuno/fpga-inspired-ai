@@ -489,6 +489,12 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 419 — When frequency compensates for bank imbalance](experiments/stage419/)
 - [Stage 420 — Shared ingress ahead of private queues](experiments/stage420/)
 - [Stage 421 — Routing a shared input and six single-entry banks](experiments/stage421/)
+- [Stage 422 — Linked queues drawing from a shared pool](experiments/stage422/)
+- [Stage 423 — Keeping one slot free for concurrent replacement](experiments/stage423/)
+- [Stage 424 — Inspecting live ownership during queue churn](experiments/stage424/)
+- [Stage 425 — Linking the pool to delayed history feedback](experiments/stage425/)
+- [Stage 426 — Do fewer blocked cycles offset allocator delay?](experiments/stage426/)
+- [Stage 427 — Holding external job time fixed across clock rates](experiments/stage427/)
 
 ## Findings and limitations
 
