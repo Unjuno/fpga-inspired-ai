@@ -261,6 +261,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 203 — reuse the scoring multiplier](experiments/stage203/)
 - [Stage 204 — conservative threshold narrowing](experiments/stage204/)
 - [Stage 205 — pack projection and threshold RAM](experiments/stage205/)
+- [Stage 206 — shared input projection RTL](experiments/stage206/)
+- [Stage 207 — combined integer head with backpressure](experiments/stage207/)
+- [Stage 208 — exhaustive combined reference](experiments/stage208/)
+- [Stage 209 — combined latency distributions](experiments/stage209/)
 
 ## Findings and limitations
 

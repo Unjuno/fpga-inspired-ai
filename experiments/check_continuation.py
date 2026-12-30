@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -607,6 +607,32 @@ def main():
                     assert r[field]==separate[field]
                 for field in ('text','negated'):
                     assert int(resident[204]['high16',method,route][field])<=int(r[field])<=int(resident[204]['high12',method,route][field])
+    circuits = {i:lookup(i,'method route') for i in range(206,209)}
+    for stage,table in circuits.items():
+        for (method,route),r in table.items():
+            assert int(r['vectors'])==51 and float(r['MHz'])>0 and 0<int(r['ram'])<=32
+            if stage==206:
+                assert int(r['cycles'])==399 and int(r['mult'])*96*127**2<2**32
+                continue
+            bank = resident[205]['high15_packed',method,route]
+            assert r['changed']==circuits[207][method,route]['changed']
+            assert int(r['tie'])==3336+434*15
+            for field in ('text','negated'):
+                expected = 24*9846 if stage==208 else int(bank[field])+24*(3336-14)
+                assert int(r[field])==expected
+    hist = lookup(209,'method dataset lower')
+    reference = lookup(198,'seed method dataset order step')
+    for method in ('svd','direct'):
+        for dataset in ('stage124','stage112'):
+            bins = [hist[method,dataset,str(k)] for k in range(4600,9900,100)]
+            for r in bins:
+                n,lo = int(r['tokens']),int(r['lower'])
+                assert n*lo<=int(r['cycles'])<=n*(lo+99)
+            ref = reference['117',method,dataset,'natural','1']
+            for field in ('tokens','correct','flips','hits'):
+                assert sum(int(r[field]) for r in bins)==int(ref[field])
+            assert sum(int(r['baseline']) for r in bins)==sum(int(r['correct']) for r in data[189]
+                if (r['seed'],r['dataset'],r['budget'],r['factor'])==('117',dataset,'128','4'))
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 
