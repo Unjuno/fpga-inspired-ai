@@ -21,7 +21,7 @@ def rows(stage, count):
 
 
 def main():
-    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24]
+    counts = [90,180,132,54,240,72,432,864,36,48,480,60,192,375,506,36,288,54,144,81,270,24,24,96,24,48,108,108,90,72,90,72,48,432,216,36,180,288,864,864,756,33,33,15,6,288,27,384,432,69,544,45,24,36,18,96,18,63,36,36,144,24,48,54,72,36,54,54,48,48,12,1360,130,468,2992,1020,680,518,592,76,518,2560,2304,1024,16,45,1152,18,1344,432,12,504,21,864,864,18,12,1008,9,48,24,9,18,9,12,96,6,20,18,18,12,12,15,6,6,44,40,12,504,432,576,36,960,36,1512,45,72,36,72,144,24,12,384,12,192,288,144,15,384,144,144,9,264,72,216,6,90,6,9,3,2376,9,1848,1584,1320,144,792,1320,2640,3168,3168,84,180,96,108,24,24,12,6,12,12,6,6,6,212,84,12,36,72,36,144,6,6,48,3,150,6,3,288,8613,6,4785,3,56,5742,5742,12,7656,30,30,30,7656,6,3,4785,5742,6699,4860,72,7716,13503,15,15,9645,3,13503,15432,17361,9,6162,9,9,15432,3858,15432,12,3456,48,114,72,60,9,132,48,72,72,72,6,72,12,9,72,15,414,72,60,3858,7716,28935,28935,6,24,57870,34722,18,96,69444,18]
     data = {i:rows(i,n) for i,n in enumerate(counts,35)}
     for i in (35,36):
         for r in data[i]:
@@ -1031,6 +1031,38 @@ def main():
         assert int(r['scoring'])==score_cost and int(r['scans'])==scans and int(r['extra_bounds'])==extra
         overhead = 386*extra+(97*(31*1929+scans) if key[2] in ('byte4','sign4') else 0)
         assert int(r['serial'])==score_cost+overhead
+    signatures = lookup(287,'seed mode input window policy')
+    full_sign = lookup(284,'seed mode input window policy')
+    traffic = {}
+    for stage in (287,288,291):
+        tests = signatures if stage==287 else lookup(stage,'seed mode input window policy')
+        for key,r in tests.items():
+            seed,m,source,w,p = key
+            skips,tries,checks,candidates,cost = [int(r[f]) for f in ('skips','tries','checks','candidates','cost')]
+            assert r['rescued']=='0' and r['bounds']=='31' and 0<=skips<=tries==31
+            assert tries<=checks<=4*tries and 3*tries<=candidates<=32*tries
+            assert cost==(32-skips)*2944+8*candidates+5*checks
+            if p=='stride96' or p.endswith('_sign'):
+                ref = full_sign[seed,m,source,w,'sign4'] if stage==287 else signatures[seed,m,source,w,p.split('_')[0]]
+                assert all(r[k]==ref[k] for k in r if k!='policy')
+            if stage!=291:
+                group = 'earlier' if int(source.split('_')[0])<124 else 'newer'
+                agg = traffic.setdefault((group,m,p),[0,0,0])
+                agg[0] += 1
+                agg[1] += skips
+                agg[2] += cost
+    for (width,route),r in lookup(289,'width route').items():
+        assert int(r['cycles'])==int(width)//8+1
+        assert r['queries']=='1140' and r['inserts']=='276'
+    for key,r in lookup(290,'dataset mode policy').items():
+        n,skips,cost = traffic[key]
+        assert [int(r[f]) for f in ('windows','skips','scoring')]==[n,skips,cost]
+        assert int(r['total'])==cost+(63*n-skips)*(int(r['width'])//8+1)
+        assert int(r['baseline'])==32*n*2944
+    for (mode,route),r in lookup(292,'mode route').items():
+        width = int(mode.split('_')[0])
+        assert int(r['cycles'])==width//8+1 and int(r['beats'])==width*64
+        assert int(r['queries'])==403
     print('Validated table lengths and selected cross-stage invariants:',sum(counts),'rows')
 
 

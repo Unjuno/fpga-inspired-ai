@@ -352,6 +352,15 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 285 — Four-way signature selection in RTL](experiments/stage285/)
 - [Stage 286 — Sensitivity to serialized lookup overhead](experiments/stage286/)
 
+### Compact activation signatures
+
+- [Stage 287 — Subsample activation signs](experiments/stage287/)
+- [Stage 288 — Calibrate sign placement with a locality constraint](experiments/stage288/)
+- [Stage 289 — Rotate four packed sign tags](experiments/stage289/)
+- [Stage 290 — Price packed sign traffic on newer text](experiments/stage290/)
+- [Stage 291 — Center binary tags on per-channel medians](experiments/stage291/)
+- [Stage 292 — Signed byte thresholds before the rotating selector](experiments/stage292/)
+
 ## Findings and limitations
 
 - Circuit-inspired decomposition generalizes when the target matches the inductive bias, but fails for unstructured functions and certain noisy targets.
