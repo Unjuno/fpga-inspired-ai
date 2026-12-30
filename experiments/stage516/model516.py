@@ -10,7 +10,7 @@ SEEDS = range(41,45)
 POLICIES = ('strict','bypass','round','empty')
 
 
-def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True):
+def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True,block_override=None):
     assert depth in DEPTHS and policy in POLICIES
     rng = np.random.default_rng(seed)
     n = 256
@@ -20,6 +20,9 @@ def run(depth,profile,seed,policy,delay_override=None,limit=None,reuse=True):
         delay = np.asarray(delay_override)
         assert delay.shape==(n,) and np.all(delay>=1)
     blocks = np.zeros(n,int) if profile in ('fast','fixed') else rng.integers(0,4,n)
+    if block_override is not None:
+        blocks = np.array(block_override,copy=True)
+        assert blocks.shape==(n,) and blocks.dtype.kind in 'iu' and np.all(blocks>=0)
     def tag(j):
         return j%2*512+j//2
     def address(k):

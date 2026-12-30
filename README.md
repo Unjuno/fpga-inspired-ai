@@ -598,6 +598,10 @@ These CPU and generic logic synthesis experiments follow the [Stage 34 research 
 - [Stage 528 — Check path changes on six fresh placements](experiments/stage528/)
 - [Stage 529 — Delay refill in the two unbounded controls](experiments/stage529/)
 - [Stage 530 — Compare delayed refill with and without credits](experiments/stage530/)
+- [Stage 531 — Keep external delays fixed in nanoseconds](experiments/stage531/)
+- [Stage 532 — Sweep a common clock across a sampling boundary](experiments/stage532/)
+- [Stage 533 — Verify fixed-time traces at both latency extremes](experiments/stage533/)
+- [Stage 534 — Perturb word deadlines near the clock boundary](experiments/stage534/)
 
 ## Findings and limitations
 
